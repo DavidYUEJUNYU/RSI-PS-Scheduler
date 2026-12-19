@@ -1,0 +1,19 @@
+{
+  "n_prompts": 30,
+  "char_rate": 1.4963,
+  "char_p10_med_p90": [
+    1.2619,
+    1.5219,
+    1.6769
+  ],
+  "prefill": {
+    "a_ms_per_tok": 0.083491,
+    "b_ms": 9.5315
+  },
+  "decode": {
+    "a_ms_per_req": 0.061955,
+    "b_ms_per_kv_tok": 0.0001119,
+    "c_ms": 16.7977
+  },
+  "idle_w": 29.35
+}
