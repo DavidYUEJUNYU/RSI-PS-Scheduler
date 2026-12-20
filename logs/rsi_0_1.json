@@ -1,0 +1,394 @@
+{
+  "arm": "rsi",
+  "replica": 0,
+  "round": 1,
+  "seed": 200001,
+  "parent": {
+    "cap": 1,
+    "length": 1024,
+    "risk": 0,
+    "rank": "pack",
+    "focus": "energy"
+  },
+  "context": {
+    "parent": {
+      "cap": 1,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    },
+    "mean_J_per_1000": 1867.33611,
+    "max_extra_pp": 0.0,
+    "max_ttft_increase_ms": 0.0,
+    "diagnosis": "energy",
+    "worst": {
+      "load": "low",
+      "e": 4271.297591,
+      "dv": 0.0,
+      "dt": 0.0,
+      "busy": 3.074,
+      "dg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "peak": [
+        112.3161193,
+        58,
+        31504.79,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "complete": true
+    },
+    "last_rounds": []
+  },
+  "query": "Improve this GPU dispatch rule. Minimize J per 1000 tokens while keeping every class extra late-gap rate dv <= 0.50 percentage points, extra P95 first-token delay dt <= 50 ms. Base policy cap=1 always balances. You may pack a new request into a busy server below cap if prompt tokens <= length and predicted share of current clients affected <= risk percent. Otherwise balance. Higher cap and length can save energy at low load but may cause stalls. rank pack prioritizes the fullest, safe the fewest affected, short the shortest context. focus selects the next diagnostic case. Try a different tradeoff if a candidate failed. Feedback fields e=energy, dv=extra risk, dt=extra delay, busy=mean active GPUs, peak=longest gap and request id, time and affected groups. History ordered old to new.\n{\"parent\":{\"cap\":1,\"length\":1024,\"risk\":0,\"rank\":\"pack\",\"focus\":\"energy\"},\"mean_J_per_1000\":1867.33611,\"max_extra_pp\":0.0,\"max_ttft_increase_ms\":0.0,\"diagnosis\":\"energy\",\"worst\":{\"load\":\"low\",\"e\":4271.297591,\"dv\":0.0,\"dt\":0.0,\"busy\":3.074,\"dg\":[0.0,0.0,0.0,0.0],\"peak\":[112.3161193,58,31504.79,[1,1,0,0]],\"complete\":true},\"last_rounds\":[]}\ncap is A=2 B=3 C=4 D=6 E=8 F=12 G=16. length is A=256 B=512 C=1024. risk is A=0 B=25 C=50 D=75 E=100. rank is A=pack B=safe C=short. focus is A=energy B=risk C=delay.\nOutput one option letter per field, in order cap, length, risk, rank, focus.",
+  "logits": [
+    [
+      [
+        15.40625,
+        12.921875,
+        12.7578125,
+        14.0390625,
+        11.4609375,
+        13.9921875,
+        18.390625
+      ],
+      [
+        10.8515625,
+        7.3671875,
+        10.4140625
+      ],
+      [
+        14.21875,
+        13.3046875,
+        10.953125,
+        16.21875,
+        17.890625
+      ],
+      [
+        12.7109375,
+        10.6796875,
+        7.32421875
+      ],
+      [
+        17.453125,
+        9.75,
+        11.265625
+      ]
+    ],
+    [
+      [
+        15.40625,
+        12.921875,
+        12.7578125,
+        14.0390625,
+        11.4609375,
+        13.9921875,
+        18.390625
+      ],
+      [
+        10.8515625,
+        7.3671875,
+        10.4140625
+      ],
+      [
+        14.21875,
+        13.3046875,
+        10.953125,
+        16.21875,
+        17.890625
+      ],
+      [
+        12.7109375,
+        10.6796875,
+        7.32421875
+      ],
+      [
+        15.359375,
+        13.40625,
+        10.484375
+      ]
+    ]
+  ],
+  "entries": [
+    {
+      "policy": {
+        "cap": 16,
+        "length": 1024,
+        "risk": 100,
+        "rank": "safe",
+        "focus": "energy"
+      },
+      "dev": {
+        "e": 1043.8095105,
+        "dv": 3.0615729,
+        "dt": 334.798729,
+        "complete": true,
+        "scenes": [
+          {
+            "load": "low",
+            "e": 1776.851308,
+            "dv": 3.0615729,
+            "dt": 7.101716,
+            "busy": 1.063,
+            "dg": [
+              3.06157,
+              0.68524,
+              0.77983,
+              0.0
+            ],
+            "peak": [
+              113.27584619999999,
+              58,
+              31495.04,
+              [
+                2,
+                6,
+                1,
+                0
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "mid",
+            "e": 872.264128,
+            "dv": 2.00086165,
+            "dt": 13.899548,
+            "busy": 2.528,
+            "dg": [
+              2.00086,
+              0.4179,
+              0.56503,
+              0.0
+            ],
+            "peak": [
+              114.12281549999999,
+              158,
+              22765.33,
+              [
+                2,
+                4,
+                3,
+                6
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "high",
+            "e": 769.7487,
+            "dv": 1.09252466,
+            "dt": 22.791733,
+            "busy": 3.363,
+            "dg": [
+              1.09252,
+              0.2181,
+              0.20987,
+              0.0
+            ],
+            "peak": [
+              114.40133459999998,
+              127,
+              11814.425,
+              [
+                3,
+                5,
+                2,
+                5
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "burst",
+            "e": 756.373906,
+            "dv": 0.41362228,
+            "dt": 334.798729,
+            "busy": 2.438,
+            "dg": [
+              0.41362,
+              0.07526,
+              0.1144,
+              0.0
+            ],
+            "peak": [
+              114.27846839999998,
+              422,
+              37083.195,
+              [
+                5,
+                2,
+                3,
+                5
+              ]
+            ],
+            "complete": true
+          }
+        ],
+        "ok": false
+      },
+      "diff": {
+        "cap": [
+          1,
+          16
+        ],
+        "risk": [
+          0,
+          100
+        ],
+        "rank": [
+          "pack",
+          "safe"
+        ]
+      },
+      "decision": "constraints"
+    },
+    {
+      "policy": {
+        "cap": 16,
+        "length": 1024,
+        "risk": 100,
+        "rank": "pack",
+        "focus": "energy"
+      },
+      "dev": {
+        "e": 1038.52183325,
+        "dv": 4.70936192,
+        "dt": 348.439733,
+        "complete": true,
+        "scenes": [
+          {
+            "load": "low",
+            "e": 1767.438067,
+            "dv": 3.24529994,
+            "dt": 7.228046,
+            "busy": 1.052,
+            "dg": [
+              3.2453,
+              0.72724,
+              0.77983,
+              0.0
+            ],
+            "peak": [
+              113.27584619999999,
+              58,
+              31495.04,
+              [
+                2,
+                6,
+                1,
+                0
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "mid",
+            "e": 878.15511,
+            "dv": 4.70936192,
+            "dt": 15.37424,
+            "busy": 2.514,
+            "dg": [
+              4.70936,
+              1.01862,
+              1.06708,
+              0.0
+            ],
+            "peak": [
+              114.09752609999998,
+              356,
+              45135.451,
+              [
+                5,
+                4,
+                3,
+                3
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "high",
+            "e": 773.589266,
+            "dv": 3.19221533,
+            "dt": 22.51929,
+            "busy": 3.356,
+            "dg": [
+              3.19222,
+              0.5634,
+              0.64886,
+              0.0
+            ],
+            "peak": [
+              114.16500179999998,
+              450,
+              40562.981,
+              [
+                6,
+                5,
+                2,
+                2
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "burst",
+            "e": 734.90489,
+            "dv": 0.94983904,
+            "dt": 348.439733,
+            "busy": 2.335,
+            "dg": [
+              0.94984,
+              0.34867,
+              0.20618,
+              0.0
+            ],
+            "peak": [
+              114.28540619999998,
+              307,
+              31672.927,
+              [
+                2,
+                4,
+                5,
+                4
+              ]
+            ],
+            "complete": true
+          }
+        ],
+        "ok": false
+      },
+      "diff": {
+        "cap": [
+          1,
+          16
+        ],
+        "risk": [
+          0,
+          100
+        ]
+      },
+      "decision": "constraints"
+    }
+  ],
+  "after": {
+    "cap": 1,
+    "length": 1024,
+    "risk": 0,
+    "rank": "pack",
+    "focus": "energy"
+  },
+  "incumbent": 1867.33611,
+  "version": "7770017c56b3"
+}

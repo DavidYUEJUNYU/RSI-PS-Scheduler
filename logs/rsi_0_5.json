@@ -1,0 +1,443 @@
+{
+  "arm": "rsi",
+  "replica": 0,
+  "round": 5,
+  "seed": 200005,
+  "parent": {
+    "cap": 2,
+    "length": 512,
+    "risk": 100,
+    "rank": "safe",
+    "focus": "energy"
+  },
+  "context": {
+    "parent": {
+      "cap": 2,
+      "length": 512,
+      "risk": 100,
+      "rank": "safe",
+      "focus": "energy"
+    },
+    "mean_J_per_1000": 1691.26379475,
+    "max_extra_pp": 0.07084239,
+    "max_ttft_increase_ms": 0.857382,
+    "diagnosis": "energy",
+    "worst": {
+      "load": "low",
+      "e": 3597.651218,
+      "dv": 0.07084239,
+      "dt": -5.103712,
+      "busy": 2.579,
+      "dg": [
+        0.07084,
+        -0.0494,
+        -0.05384,
+        0.0
+      ],
+      "peak": [
+        112.37822379999999,
+        108,
+        51456.241,
+        [
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "complete": true
+    },
+    "last_rounds": [
+      [
+        {
+          "policy": {
+            "cap": 16,
+            "length": 256,
+            "risk": 100,
+            "rank": "pack",
+            "focus": "energy"
+          },
+          "e": 1691.42,
+          "dv": 1.3578,
+          "dt": 150.84,
+          "outcome": "constraints"
+        },
+        {
+          "policy": {
+            "cap": 16,
+            "length": 1024,
+            "risk": 100,
+            "rank": "pack",
+            "focus": "risk"
+          },
+          "e": 1038.52,
+          "dv": 4.7094,
+          "dt": 348.44,
+          "outcome": "constraints"
+        }
+      ],
+      [
+        {
+          "policy": {
+            "cap": 2,
+            "length": 512,
+            "risk": 0,
+            "rank": "safe",
+            "focus": "energy"
+          },
+          "e": 1729.5,
+          "dv": 0.0827,
+          "dt": 0.56,
+          "outcome": "no_gain"
+        },
+        {
+          "policy": {
+            "cap": 2,
+            "length": 512,
+            "risk": 25,
+            "rank": "safe",
+            "focus": "energy"
+          },
+          "e": 1729.5,
+          "dv": 0.0827,
+          "dt": 0.56,
+          "outcome": "no_gain"
+        }
+      ]
+    ]
+  },
+  "query": "Improve this GPU dispatch rule. Minimize J per 1000 tokens while keeping every class extra late-gap rate dv <= 0.50 percentage points, extra P95 first-token delay dt <= 50 ms. Base policy cap=1 always balances. You may pack a new request into a busy server below cap if prompt tokens <= length and predicted share of current clients affected <= risk percent. Otherwise balance. Higher cap and length can save energy at low load but may cause stalls. rank pack prioritizes the fullest, safe the fewest affected, short the shortest context. focus selects the next diagnostic case. Try a different tradeoff if a candidate failed. Feedback fields e=energy, dv=extra risk, dt=extra delay, busy=mean active GPUs, peak=longest gap and request id, time and affected groups. History ordered old to new.\n{\"parent\":{\"cap\":2,\"length\":512,\"risk\":100,\"rank\":\"safe\",\"focus\":\"energy\"},\"mean_J_per_1000\":1691.26379475,\"max_extra_pp\":0.07084239,\"max_ttft_increase_ms\":0.857382,\"diagnosis\":\"energy\",\"worst\":{\"load\":\"low\",\"e\":3597.651218,\"dv\":0.07084239,\"dt\":-5.103712,\"busy\":2.579,\"dg\":[0.07084,-0.0494,-0.05384,0.0],\"peak\":[112.37822379999999,108,51456.241,[0,0,2,0]],\"complete\":true},\"last_rounds\":[[{\"policy\":{\"cap\":16,\"length\":256,\"risk\":100,\"rank\":\"pack\",\"focus\":\"energy\"},\"e\":1691.42,\"dv\":1.3578,\"dt\":150.84,\"outcome\":\"constraints\"},{\"policy\":{\"cap\":16,\"length\":1024,\"risk\":100,\"rank\":\"pack\",\"focus\":\"risk\"},\"e\":1038.52,\"dv\":4.7094,\"dt\":348.44,\"outcome\":\"constraints\"}],[{\"policy\":{\"cap\":2,\"length\":512,\"risk\":0,\"rank\":\"safe\",\"focus\":\"energy\"},\"e\":1729.5,\"dv\":0.0827,\"dt\":0.56,\"outcome\":\"no_gain\"},{\"policy\":{\"cap\":2,\"length\":512,\"risk\":25,\"rank\":\"safe\",\"focus\":\"energy\"},\"e\":1729.5,\"dv\":0.0827,\"dt\":0.56,\"outcome\":\"no_gain\"}]]}\ncap is A=2 B=3 C=4 D=6 E=8 F=12 G=16. length is A=256 B=512 C=1024. risk is A=0 B=25 C=50 D=75 E=100. rank is A=pack B=safe C=short. focus is A=energy B=risk C=delay.\nOutput one option letter per field, in order cap, length, risk, rank, focus.",
+  "logits": [
+    [
+      [
+        15.2890625,
+        12.125,
+        11.3671875,
+        12.8828125,
+        10.7109375,
+        12.046875,
+        15.765625
+      ],
+      [
+        13.5390625,
+        18.0,
+        15.3515625
+      ],
+      [
+        14.4375,
+        14.359375,
+        14.8984375,
+        15.015625,
+        15.9765625
+      ],
+      [
+        11.234375,
+        12.90625,
+        9.5859375
+      ],
+      [
+        14.7578125,
+        8.28125,
+        10.5625
+      ]
+    ],
+    [
+      [
+        15.2890625,
+        12.125,
+        11.3671875,
+        12.8828125,
+        10.7109375,
+        12.046875,
+        15.765625
+      ],
+      [
+        13.5390625,
+        18.0,
+        15.3515625
+      ],
+      [
+        14.4375,
+        14.359375,
+        14.8984375,
+        15.015625,
+        15.9765625
+      ],
+      [
+        12.3046875,
+        14.0859375,
+        10.875
+      ],
+      [
+        15.3125,
+        14.4140625,
+        11.4609375
+      ]
+    ]
+  ],
+  "entries": [
+    {
+      "policy": {
+        "cap": 2,
+        "length": 512,
+        "risk": 50,
+        "rank": "safe",
+        "focus": "energy"
+      },
+      "dev": {
+        "e": 1729.50064775,
+        "dv": 0.08265709,
+        "dt": 0.56239,
+        "complete": true,
+        "scenes": [
+          {
+            "load": "low",
+            "e": 3743.168375,
+            "dv": 0.0,
+            "dt": -2.927043,
+            "busy": 2.685,
+            "dg": [
+              -0.1402,
+              -0.02881,
+              -0.07494,
+              0.0
+            ],
+            "peak": [
+              112.37822379999999,
+              108,
+              51456.241,
+              [
+                0,
+                0,
+                2,
+                0
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "mid",
+            "e": 1234.852231,
+            "dv": 0.08265709,
+            "dt": 0.56239,
+            "busy": 3.941,
+            "dg": [
+              -0.06466,
+              -0.03269,
+              0.08266,
+              0.0
+            ],
+            "peak": [
+              112.99777559999998,
+              161,
+              23107.963,
+              [
+                1,
+                1,
+                2,
+                2
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "high",
+            "e": 873.726609,
+            "dv": 0.03553964,
+            "dt": -0.019393,
+            "busy": 3.961,
+            "dg": [
+              -0.00359,
+              0.03554,
+              -0.01026,
+              0.0
+            ],
+            "peak": [
+              113.50035429999998,
+              216,
+              17336.335,
+              [
+                3,
+                5,
+                1,
+                2
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "burst",
+            "e": 1066.255376,
+            "dv": 0.0,
+            "dt": -24.881207,
+            "busy": 3.742,
+            "dg": [
+              -0.0197,
+              -0.00217,
+              -0.06701,
+              0.0
+            ],
+            "peak": [
+              114.32882339999999,
+              239,
+              28523.578,
+              [
+                3,
+                3,
+                4,
+                5
+              ]
+            ],
+            "complete": true
+          }
+        ],
+        "ok": true
+      },
+      "diff": {
+        "risk": [
+          100,
+          50
+        ]
+      },
+      "decision": "no_gain"
+    },
+    {
+      "policy": {
+        "cap": 2,
+        "length": 512,
+        "risk": 25,
+        "rank": "safe",
+        "focus": "risk"
+      },
+      "dev": {
+        "e": 1729.50064775,
+        "dv": 0.08265709,
+        "dt": 0.56239,
+        "complete": true,
+        "scenes": [
+          {
+            "load": "low",
+            "e": 3743.168375,
+            "dv": 0.0,
+            "dt": -2.927043,
+            "busy": 2.685,
+            "dg": [
+              -0.1402,
+              -0.02881,
+              -0.07494,
+              0.0
+            ],
+            "peak": [
+              112.37822379999999,
+              108,
+              51456.241,
+              [
+                0,
+                0,
+                2,
+                0
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "mid",
+            "e": 1234.852231,
+            "dv": 0.08265709,
+            "dt": 0.56239,
+            "busy": 3.941,
+            "dg": [
+              -0.06466,
+              -0.03269,
+              0.08266,
+              0.0
+            ],
+            "peak": [
+              112.99777559999998,
+              161,
+              23107.963,
+              [
+                1,
+                1,
+                2,
+                2
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "high",
+            "e": 873.726609,
+            "dv": 0.03553964,
+            "dt": -0.019393,
+            "busy": 3.961,
+            "dg": [
+              -0.00359,
+              0.03554,
+              -0.01026,
+              0.0
+            ],
+            "peak": [
+              113.50035429999998,
+              216,
+              17336.335,
+              [
+                3,
+                5,
+                1,
+                2
+              ]
+            ],
+            "complete": true
+          },
+          {
+            "load": "burst",
+            "e": 1066.255376,
+            "dv": 0.0,
+            "dt": -24.881207,
+            "busy": 3.742,
+            "dg": [
+              -0.0197,
+              -0.00217,
+              -0.06701,
+              0.0
+            ],
+            "peak": [
+              114.32882339999999,
+              239,
+              28523.578,
+              [
+                3,
+                3,
+                4,
+                5
+              ]
+            ],
+            "complete": true
+          }
+        ],
+        "ok": true
+      },
+      "diff": {
+        "risk": [
+          100,
+          25
+        ],
+        "focus": [
+          "energy",
+          "risk"
+        ]
+      },
+      "decision": "no_gain"
+    }
+  ],
+  "after": {
+    "cap": 2,
+    "length": 512,
+    "risk": 100,
+    "rank": "safe",
+    "focus": "energy"
+  },
+  "incumbent": 1691.26379475,
+  "version": "b918d7fee400"
+}
