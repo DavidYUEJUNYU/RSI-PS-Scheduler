@@ -1,0 +1,57 @@
+{
+  "repair": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)",
+      "guard": "((pressure / max(peak, floor)) * (queue / max(fast, slow))) / (spread / 100)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)",
+      "guard": "min(0.5, ((max(abs(fast - slow), spread)) / pressure) * 2)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    }
+  ],
+  "fresh": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)",
+      "guard": "((pressure / max(peak, floor)) * (queue / max(fast, slow))) / (spread / 100)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)",
+      "guard": "min(0.5, (abs(fast - slow) + spread)/pressure*2)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)",
+      "guard": "max(0, min(1, 0.5 - spread))"
+    }
+  ]
+}

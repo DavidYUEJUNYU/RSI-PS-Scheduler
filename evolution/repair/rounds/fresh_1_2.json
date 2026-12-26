@@ -1,0 +1,206 @@
+{
+  "arm": "fresh",
+  "rep": 1,
+  "round": 2,
+  "seed": 822104,
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Write a congestion alarm that protects a learned GPU scheduler during traffic surges. A high numeric alarm >=0.5 forces least-loaded routing. Below 0.5 keep the learned energy-saving scheduler. Avoid always overriding at low demand. Only past and present observations are available. pressure=total load/64, peak=highest single GPU load/16, floor=lowest load/16, queue=total queued/16, fast=arrivals in last second/20, slow=arrivals in last five seconds/100, spread=peak minus floor. Values can exceed one. Current request included. Objectives in order: meet scene mean risk increase <=0.5 percentage points and P95 extra delay <=50 ms, minimize number of burst traces with P95 delay increase >50 ms, then minimize energy. Avoid copying a rejected alarm.\nExisting dispatch code: gain - min(2, delay) - max(0, harm)\nCurrent and latest trials: [{\"alarm\":\"off\",\"burst_max\":309.07224,\"burst_violations\":4,\"delay_ms\":131.720203,\"e\":1355.978182,\"ok\":false,\"overrun\":1.63440406,\"risk_pp\":0.3943525}]\nExplain a concrete fix in one short sentence.",
+  "before": {
+    "features": [
+      "max(0, 1 - fill) * pressure",
+      "max(0, wait / 100) * pressure"
+    ],
+    "score": "gain - min(2, delay) - max(0, harm)",
+    "guard": "min(0.5, (abs(fast - slow) + spread)/pressure*2)"
+  },
+  "metrics_before": {
+    "alarm": "min(0.5, (abs(fast - slow) + spread)/pressure*2)",
+    "e": 1814.516864,
+    "risk_pp": 0.0338855,
+    "delay_ms": 12.204539,
+    "burst_violations": 0,
+    "burst_max": 48.64326,
+    "ok": true,
+    "overrun": 0.0
+  },
+  "responses": [
+    {
+      "idea": {
+        "raw": " High congestion (pressure > 1). Implement a congestion-based alert to switch to least-loaded routing for all GPUs when pressure is above 0.6, and revert back to the learned energy-saving schedule below threshold",
+        "tokens": [
+          5124,
+          54046,
+          320,
+          45974,
+          861,
+          220,
+          16,
+          568,
+          31075,
+          264,
+          54046,
+          5980,
+          5115,
+          311,
+          3398,
+          311,
+          3245,
+          78070,
+          29058,
+          369,
+          678,
+          70403,
+          979,
+          7262,
+          374,
+          3403,
+          220,
+          15,
+          13,
+          21,
+          11,
+          323,
+          41128,
+          1182,
+          311,
+          279,
+          9498,
+          4802,
+          57985,
+          9700,
+          3685,
+          12171
+        ]
+      },
+      "code": {
+        "raw": " max(abs(0.6 - pressure), abs(0.6 - peak))",
+        "tokens": [
+          1932,
+          30523,
+          7,
+          15,
+          13,
+          21,
+          481,
+          7262,
+          701,
+          3647,
+          7,
+          15,
+          13,
+          21,
+          481,
+          16162,
+          593
+        ]
+      },
+      "code_prompt": "Write a congestion alarm that protects a learned GPU scheduler during traffic surges. A high numeric alarm >=0.5 forces least-loaded routing. Below 0.5 keep the learned energy-saving scheduler. Avoid always overriding at low demand. Only past and present observations are available. pressure=total load/64, peak=highest single GPU load/16, floor=lowest load/16, queue=total queued/16, fast=arrivals in last second/20, slow=arrivals in last five seconds/100, spread=peak minus floor. Values can exceed one. Current request included. Objectives in order: meet scene mean risk increase <=0.5 percentage points and P95 extra delay <=50 ms, minimize number of burst traces with P95 delay increase >50 ms, then minimize energy. Avoid copying a rejected alarm.\nExisting dispatch code: gain - min(2, delay) - max(0, harm)\nCurrent and latest trials: [{\"alarm\":\"off\",\"burst_max\":309.07224,\"burst_violations\":4,\"delay_ms\":131.720203,\"e\":1355.978182,\"ok\":false,\"overrun\":1.63440406,\"risk_pp\":0.3943525}]\nIdea: High congestion (pressure > 1). Implement a congestion-based alert to switch to least-loaded routing for all GPUs when pressure is above 0.6, and revert back to the learned energy-saving schedule below threshold\nFinish ONE line of Python to predict congestion. Write a new numeric expression with ONLY pressure, peak, floor, queue, fast, slow, spread, decimal numbers, + - * / min max abs and parentheses. Output a number relative to threshold 0.5. End at a newline."
+    },
+    {
+      "idea": {
+        "raw": " The current dispatch code may be too conservative for meeting the objectives. Consider adjusting the alarm thresholds to better align with reducing surge risks while maintaining system performance.",
+        "tokens": [
+          576,
+          1482,
+          6845,
+          2038,
+          1231,
+          387,
+          2238,
+          15332,
+          369,
+          6438,
+          279,
+          25398,
+          13,
+          21144,
+          42368,
+          279,
+          16624,
+          56140,
+          311,
+          2664,
+          5285,
+          448,
+          17719,
+          21781,
+          15276,
+          1393,
+          20337,
+          1849,
+          5068,
+          13
+        ]
+      },
+      "code": {
+        "raw": " (pressure + peak + floor - queue + fast + slow + spread) / 7 - 0.5",
+        "tokens": [
+          320,
+          45974,
+          488,
+          16162,
+          488,
+          6422,
+          481,
+          7177,
+          488,
+          4937,
+          488,
+          6301,
+          488,
+          8865,
+          8,
+          608,
+          220,
+          22,
+          481,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      "code_prompt": "Write a congestion alarm that protects a learned GPU scheduler during traffic surges. A high numeric alarm >=0.5 forces least-loaded routing. Below 0.5 keep the learned energy-saving scheduler. Avoid always overriding at low demand. Only past and present observations are available. pressure=total load/64, peak=highest single GPU load/16, floor=lowest load/16, queue=total queued/16, fast=arrivals in last second/20, slow=arrivals in last five seconds/100, spread=peak minus floor. Values can exceed one. Current request included. Objectives in order: meet scene mean risk increase <=0.5 percentage points and P95 extra delay <=50 ms, minimize number of burst traces with P95 delay increase >50 ms, then minimize energy. Avoid copying a rejected alarm.\nExisting dispatch code: gain - min(2, delay) - max(0, harm)\nCurrent and latest trials: [{\"alarm\":\"off\",\"burst_max\":309.07224,\"burst_violations\":4,\"delay_ms\":131.720203,\"e\":1355.978182,\"ok\":false,\"overrun\":1.63440406,\"risk_pp\":0.3943525}]\nIdea: The current dispatch code may be too conservative for meeting the objectives. Consider adjusting the alarm thresholds to better align with reducing surge risks while maintaining system performance.\nFinish ONE line of Python to predict congestion. Write a new numeric expression with ONLY pressure, peak, floor, queue, fast, slow, spread, decimal numbers, + - * / min max abs and parentheses. Output a number relative to threshold 0.5. End at a newline."
+    }
+  ],
+  "checks": [
+    {
+      "alarm": "max(abs(0.6 - pressure), abs(0.6 - peak))",
+      "e": 1777.132843,
+      "risk_pp": 0.0075791,
+      "delay_ms": 98.543144,
+      "burst_violations": 3,
+      "burst_max": 476.76336,
+      "ok": false,
+      "overrun": 0.97086288
+    },
+    {
+      "alarm": "(pressure + peak + floor - queue + fast + slow + spread) / 7 - 0.5",
+      "e": 1355.978182,
+      "risk_pp": 0.3943525,
+      "delay_ms": 131.720203,
+      "burst_violations": 4,
+      "burst_max": 309.07224,
+      "ok": false,
+      "overrun": 1.63440406
+    }
+  ],
+  "after": {
+    "features": [
+      "max(0, 1 - fill) * pressure",
+      "max(0, wait / 100) * pressure"
+    ],
+    "score": "gain - min(2, delay) - max(0, harm)",
+    "guard": "min(0.5, (abs(fast - slow) + spread)/pressure*2)"
+  },
+  "metrics_after": {
+    "alarm": "min(0.5, (abs(fast - slow) + spread)/pressure*2)",
+    "e": 1814.516864,
+    "risk_pp": 0.0338855,
+    "delay_ms": 12.204539,
+    "burst_violations": 0,
+    "burst_max": 48.64326,
+    "ok": true,
+    "overrun": 0.0
+  }
+}
