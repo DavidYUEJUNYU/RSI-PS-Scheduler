@@ -127,7 +127,9 @@ def make_router(model,p):
             peak,floor=max(loads),min(loads)
             z=(sum(loads)/64,peak/16,floor/16,sum(len(c.queue) for c in cards)/16,
                len(short)/20,len(long)/100,(peak-floor)/16)
-            if guard(z)>=0.5:return loads.index(floor)
+            if guard(z)>=0.5:
+                dispatcher.alarms+=1
+                return loads.index(floor)
         dest=None
         best=0.
         for a,b,x in alternatives(cards,t,L,g,i,thr):
@@ -144,6 +146,7 @@ def make_router(model,p):
                 dest=b
                 best=score
         return dest if dest is not None else min(range(4),key=lambda j:(cards[j].load,j))
+    dispatcher.alarms=0
     return dispatcher
 
 SPLITS=dict(dev=range(3),val=range(10,13),test=range(300,312))
