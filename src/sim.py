@@ -154,7 +154,7 @@ class Device:
             self.busy += dt
             self.now+=dt
 
-def simulate(policy, scene, seed, uniform=False, seconds=60, audit=None):
+def simulate(policy, scene, seed, uniform=False, seconds=60, audit=None, router=None):
     """No reference to future arrivals or future lengths in the routing decision."""
     if policy!='rr' and not legal(policy):
         raise ValueError('illegal policy')
@@ -166,7 +166,9 @@ def simulate(policy, scene, seed, uniform=False, seconds=60, audit=None):
     for i,(t,L,g) in enumerate(arr):
         for c in cards:
             c.advance(t,storage)
-        j=route(cards,L,policy,i,thr)
+        j=route(cards,L,policy,i,thr) if router is None else router(cards,t,L,g,i,thr)
+        if not isinstance(j,int) or not 0<=j<len(cards):
+            raise ValueError('invalid destination')
         c=cards[j]
         if audit is not None:
             audit.append([i,round(t,5),L,g+1,j,*(k.load for k in cards)])
