@@ -1,0 +1,2748 @@
+[
+  {
+    "arm": "feedback",
+    "rep": 0,
+    "predictor": [
+      "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+      "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+      "abs(floor - 3) * min(life, size) * pressure / 16",
+      "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4) * wait / 50"
+    ],
+    "winner": {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+            "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50"
+          ],
+          "score": "max(gain - 2 * delay - 2 * harm, 0)"
+        },
+        "metrics": {
+          "e": 1492.35680375,
+          "dv": 0.1397003,
+          "dt": 16.374703,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2865.136644,
+              "dv": 0.1397003,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1226.98099,
+              "dv": 0.0,
+              "dt": 9.736667,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.255362,
+              "dv": 0.0,
+              "dt": 16.374703,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1017.054219,
+              "dv": 0.0,
+              "dt": -14.484754,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+            "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+            "abs(floor - 3) * min(life, size) * pressure / 16"
+          ],
+          "score": "max(gain - 2 * delay - 2 * harm, 0)"
+        },
+        "metrics": {
+          "e": 1485.54326825,
+          "dv": 0.091979,
+          "dt": 9.554072,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2862.402008,
+              "dv": 0.091979,
+              "dt": -6.73651,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1218.895953,
+              "dv": 0.0,
+              "dt": 0.36721,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.328237,
+              "dv": 0.0,
+              "dt": 7.842357,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1002.546875,
+              "dv": 0.0,
+              "dt": 9.554072,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  },
+  {
+    "arm": "feedback",
+    "rep": 1,
+    "predictor": [
+      "max(0, 1 - fill) * pressure",
+      "max(0, wait / 100) * pressure",
+      "max(0, 1 - fill) * pressure * pressure",
+      "max(0, 1 - fill) * pressure * max(0, wait / 100) * pressure"
+    ],
+    "winner": {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure"
+          ],
+          "score": "gain - max(0, 2 * delay) - max(0, 2 * harm)"
+        },
+        "metrics": {
+          "e": 1486.5830425,
+          "dv": 0.12777,
+          "dt": 29.663421,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2856.146078,
+              "dv": 0.12777,
+              "dt": -4.956431,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1224.455458,
+              "dv": 0.0,
+              "dt": 5.423072,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.93853,
+              "dv": 0.0,
+              "dt": 18.356715,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1006.792104,
+              "dv": 0.0114056,
+              "dt": 29.663421,
+              "group": 3,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure",
+            "max(0, wait / 100) * pressure"
+          ],
+          "score": "gain - min(2, delay) - max(0, harm)"
+        },
+        "metrics": {
+          "e": 1406.42358375,
+          "dv": 0.3994735,
+          "dt": 15.988304,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2599.509507,
+              "dv": 0.3994735,
+              "dt": -1.092159,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1210.634877,
+              "dv": 0.0,
+              "dt": 3.519861,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 857.688425,
+              "dv": 0.0,
+              "dt": 15.988304,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 957.861526,
+              "dv": 0.0,
+              "dt": -1.579346,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure",
+            "max(0, wait / 100) * pressure"
+          ],
+          "score": "max(0, gain - delay * 5/3)"
+        },
+        "metrics": {
+          "e": 1401.95220075,
+          "dv": 0.5353253,
+          "dt": 38.089736,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2572.573731,
+              "dv": 0.5353253,
+              "dt": 0.113528,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1217.040778,
+              "dv": 0.0,
+              "dt": 4.64119,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 857.371248,
+              "dv": 0.0,
+              "dt": 15.726606,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 960.823046,
+              "dv": 0.0,
+              "dt": 38.089736,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": false
+        }
+      }
+    ]
+  },
+  {
+    "arm": "feedback",
+    "rep": 2,
+    "predictor": [
+      "16 * (abs(life - 0.5) ** 2)",
+      "(1 - idle) * ((fill - floor) ** 2)",
+      "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+    ],
+    "winner": {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "16 * (abs(life - 0.5) ** 2)"
+          ],
+          "score": "gain - 2 * delay - 2 * harm - 25 * (1 - max(idle, floor))"
+        },
+        "metrics": {
+          "e": 1490.63380025,
+          "dv": 0.2058944,
+          "dt": 37.081707,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2844.129019,
+              "dv": 0.2058944,
+              "dt": -5.308926,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1227.230843,
+              "dv": 0.0271711,
+              "dt": 1.049692,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.210689,
+              "dv": 0.0196799,
+              "dt": 3.72639,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1030.96465,
+              "dv": 0.0,
+              "dt": 37.081707,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "16 * (abs(life - 0.5) ** 2)"
+          ],
+          "score": "gain - 2 * delay - 2 * harm - max(-16 * (abs(life - 0.5) ** 2), 0)"
+        },
+        "metrics": {
+          "e": 1480.089406,
+          "dv": 0.148167,
+          "dt": 15.389133,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2834.873022,
+              "dv": 0.148167,
+              "dt": -5.298119,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.554577,
+              "dv": 0.0,
+              "dt": 5.534998,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.930497,
+              "dv": 0.0,
+              "dt": 15.389133,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1002.999528,
+              "dv": 0.0,
+              "dt": -10.594862,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "16 * (abs(life - 0.5) ** 2)",
+            "(1 - idle) * ((fill - floor) ** 2)",
+            "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+          ],
+          "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+        },
+        "metrics": {
+          "e": 1478.0817112500001,
+          "dv": 0.1651003,
+          "dt": 13.859877,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2838.264833,
+              "dv": 0.1651003,
+              "dt": -6.667311,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1224.359216,
+              "dv": 0.0,
+              "dt": 2.106913,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 859.376266,
+              "dv": 0.0,
+              "dt": 13.859877,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 990.32653,
+              "dv": 0.0,
+              "dt": -20.975771,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  },
+  {
+    "arm": "inherit",
+    "rep": 0,
+    "predictor": [
+      "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+      "-(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)",
+      "abs(fill - floor) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)"
+    ],
+    "winner": {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "-(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0) - ((abs(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)))"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+            "-(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)"
+          ],
+          "score": "max(gain - 2 * delay - 2 * harm, 0)"
+        },
+        "metrics": {
+          "e": 1487.32522825,
+          "dv": 0.0124984,
+          "dt": 19.086179,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2875.376994,
+              "dv": 0.0124984,
+              "dt": -5.993204,
+              "group": 3,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.066577,
+              "dv": 0.0,
+              "dt": 0.724897,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 859.325864,
+              "dv": 0.0,
+              "dt": 19.086179,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 991.531478,
+              "dv": 0.0,
+              "dt": -6.763034,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+            "-(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)"
+          ],
+          "score": "max(gain - 2 * delay - 2 * harm, 0) - ((abs(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)))"
+        },
+        "metrics": {
+          "e": 1472.947312,
+          "dv": 0.0,
+          "dt": 11.443305,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2830.714238,
+              "dv": 0.0,
+              "dt": -7.509024,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1219.90646,
+              "dv": 0.0,
+              "dt": 1.539006,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.82719,
+              "dv": 0.0,
+              "dt": 11.443305,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 982.34136,
+              "dv": 0.0,
+              "dt": -23.467002,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  },
+  {
+    "arm": "inherit",
+    "rep": 1,
+    "predictor": [
+      "max(0, 1 - fill) * pressure"
+    ],
+    "winner": {
+      "features": [
+        "max(0, 1 - fill) * pressure"
+      ],
+      "score": "gain - max(0, delay) - max(0, harm)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure"
+          ],
+          "score": "gain - max(0, 2 * delay) - max(0, 2 * harm)"
+        },
+        "metrics": {
+          "e": 1486.5830425,
+          "dv": 0.12777,
+          "dt": 29.663421,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2856.146078,
+              "dv": 0.12777,
+              "dt": -4.956431,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1224.455458,
+              "dv": 0.0,
+              "dt": 5.423072,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.93853,
+              "dv": 0.0,
+              "dt": 18.356715,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1006.792104,
+              "dv": 0.0114056,
+              "dt": 29.663421,
+              "group": 3,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure"
+          ],
+          "score": "gain - max(0, delay) - max(0, harm)"
+        },
+        "metrics": {
+          "e": 1407.26988325,
+          "dv": 0.4164069,
+          "dt": 18.3683,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2593.757916,
+              "dv": 0.4164069,
+              "dt": -1.204455,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1210.820884,
+              "dv": 0.0,
+              "dt": 0.852023,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.106005,
+              "dv": 0.0,
+              "dt": 18.3683,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 964.394728,
+              "dv": 0.0,
+              "dt": -3.547146,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure"
+          ],
+          "score": "gain - max(0, delay) - max(0, harm) * pressure * min(1, 1 - fill) * pressure / 1000"
+        },
+        "metrics": {
+          "e": 1374.051246,
+          "dv": 0.6034436,
+          "dt": 18.938265,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2509.62075,
+              "dv": 0.6034436,
+              "dt": -0.737018,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1188.730608,
+              "dv": 0.0,
+              "dt": 7.417635,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.973856,
+              "dv": 0.0,
+              "dt": 18.938265,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 938.87977,
+              "dv": 0.0,
+              "dt": 8.696955,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": false
+        }
+      }
+    ]
+  },
+  {
+    "arm": "inherit",
+    "rep": 2,
+    "predictor": [
+      "16 * (abs(life - 0.5) ** 2)",
+      "floor * life * size",
+      "16 * (abs(life - 0.5) ** 2) * (floor * life * size)",
+      "(1 - idle) * fill * floor * life * size + (1 - idle) * (1 - floor) * wait / 50.",
+      "abs(life - 0.5) * (1 - idle) * fill * floor * size + (1 - idle) * wait / 50"
+    ],
+    "winner": {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "floor * life * size",
+        "16 * (abs(life - 0.5) ** 2) * (floor * life * size)",
+        "(1 - idle) * fill * floor * life * size + (1 - idle) * (1 - floor) * wait / 50.",
+        "abs(life - 0.5) * (1 - idle) * fill * floor * size + (1 - idle) * wait / 50"
+      ],
+      "score": "max(0, gain - 1.5 * delay - 1.5 * harm)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "16 * (abs(life - 0.5) ** 2)",
+            "floor * life * size",
+            "16 * (abs(life - 0.5) ** 2) * (floor * life * size)",
+            "(1 - idle) * fill * floor * life * size + (1 - idle) * (1 - floor) * wait / 50."
+          ],
+          "score": "max(0, gain - 2 * delay - 2 * harm)"
+        },
+        "metrics": {
+          "e": 1483.0126855,
+          "dv": 0.056188,
+          "dt": 12.437257,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2835.730327,
+              "dv": 0.056188,
+              "dt": -8.149778,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1230.691307,
+              "dv": 0.0,
+              "dt": 2.908817,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.467549,
+              "dv": 0.0,
+              "dt": 12.437257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1007.161559,
+              "dv": 0.0,
+              "dt": 9.488969,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "16 * (abs(life - 0.5) ** 2)",
+            "floor * life * size",
+            "16 * (abs(life - 0.5) ** 2) * (floor * life * size)",
+            "(1 - idle) * fill * floor * life * size + (1 - idle) * (1 - floor) * wait / 50.",
+            "abs(life - 0.5) * (1 - idle) * fill * floor * size + (1 - idle) * wait / 50"
+          ],
+          "score": "max(0, gain - 1.5 * delay - 1.5 * harm)"
+        },
+        "metrics": {
+          "e": 1449.17453075,
+          "dv": 0.2089731,
+          "dt": 31.960806,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2730.007537,
+              "dv": 0.2089731,
+              "dt": -7.016009,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1226.441318,
+              "dv": 0.0,
+              "dt": -0.015536,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 857.029228,
+              "dv": 0.0,
+              "dt": 5.706951,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 983.22004,
+              "dv": 0.0,
+              "dt": 31.960806,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  },
+  {
+    "arm": "independent",
+    "rep": 0,
+    "predictor": [
+      "abs(size) * max(floor, 8) * min(16-fill, pressure)"
+    ],
+    "winner": {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "max(0, gain - 3 * delay - 3 * harm)"
+        },
+        "metrics": {
+          "e": 1492.735826,
+          "dv": 0.1362366,
+          "dt": 25.6321,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.402436,
+              "dv": 0.0,
+              "dt": 21.795318,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.806716,
+              "dv": 0.0,
+              "dt": 25.6321,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "abs(size) * max(floor, 8) * min(16-fill, pressure)"
+          ],
+          "score": "max(0, gain - 2 * delay - 2 * harm)"
+        },
+        "metrics": {
+          "e": 1492.9589740000001,
+          "dv": 0.0631153,
+          "dt": 43.193448,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2883.817159,
+              "dv": 0.0631153,
+              "dt": -8.067463,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1220.05982,
+              "dv": 0.0,
+              "dt": 6.156783,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 856.851741,
+              "dv": 0.0,
+              "dt": 14.166672,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1011.107176,
+              "dv": 0.0,
+              "dt": 43.193448,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "max(0, gain - delay - 0.5 * harm)"
+        },
+        "metrics": {
+          "e": 1387.7343902500002,
+          "dv": 0.5695769,
+          "dt": 21.219452,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2550.975569,
+              "dv": 0.5695769,
+              "dt": 0.283406,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1195.784943,
+              "dv": 0.0,
+              "dt": 3.481041,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 859.267875,
+              "dv": 0.0,
+              "dt": 15.263431,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 944.909174,
+              "dv": 0.0,
+              "dt": 21.219452,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": false
+        }
+      }
+    ]
+  },
+  {
+    "arm": "independent",
+    "rep": 1,
+    "predictor": [
+      "max(0, 1 - fill) * pressure"
+    ],
+    "winner": {
+      "features": [
+        "max(0, 1 - fill) * life * size * pressure * wait"
+      ],
+      "score": "max(0, gain - 2 * max(delay, harm))"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * pressure"
+          ],
+          "score": "gain - max(0, 2 * delay) - max(0, 2 * harm)"
+        },
+        "metrics": {
+          "e": 1486.5830425,
+          "dv": 0.12777,
+          "dt": 29.663421,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2856.146078,
+              "dv": 0.12777,
+              "dt": -4.956431,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1224.455458,
+              "dv": 0.0,
+              "dt": 5.423072,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.93853,
+              "dv": 0.0,
+              "dt": 18.356715,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1006.792104,
+              "dv": 0.0114056,
+              "dt": 29.663421,
+              "group": 3,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(0, 1 - fill) * life * size * pressure * wait"
+          ],
+          "score": "max(0, gain - 2 * max(delay, harm))"
+        },
+        "metrics": {
+          "e": 1443.7663295,
+          "dv": 0.2978733,
+          "dt": 25.062454,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2713.991927,
+              "dv": 0.2978733,
+              "dt": -2.937377,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1217.343292,
+              "dv": 0.0,
+              "dt": 3.933497,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.004774,
+              "dv": 0.0,
+              "dt": 20.168983,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 985.725325,
+              "dv": 0.0,
+              "dt": 25.062454,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "max(idle, floor) * min(fill, life) / size"
+          ],
+          "score": "max(0, gain - (abs(delay) + abs(harm) * wait))"
+        },
+        "metrics": {
+          "e": 1386.8521665,
+          "dv": 0.543792,
+          "dt": 14.64826,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2550.060886,
+              "dv": 0.543792,
+              "dt": 0.294406,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1193.965499,
+              "dv": 0.0,
+              "dt": 4.793064,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 858.737447,
+              "dv": 0.0,
+              "dt": 14.64826,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 944.644834,
+              "dv": 0.0389825,
+              "dt": -10.214354,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": false
+        }
+      }
+    ]
+  },
+  {
+    "arm": "independent",
+    "rep": 2,
+    "predictor": [
+      "-(abs(late) ** 2) / 20"
+    ],
+    "winner": {
+      "features": [
+        "floor / fill * (life - wait)"
+      ],
+      "score": "max(0, gain - 3 * delay - 2 * harm)"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [
+            "floor / fill * (life - wait)"
+          ],
+          "score": "max(0, gain - 3 * delay - 2 * harm)"
+        },
+        "metrics": {
+          "e": 1489.8532055,
+          "dv": 0.1635609,
+          "dt": 29.467233,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2877.215734,
+              "dv": 0.1635609,
+              "dt": -4.242433,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1215.843347,
+              "dv": 0.0,
+              "dt": 6.798709,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 859.442309,
+              "dv": 0.0,
+              "dt": 11.748694,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1006.911432,
+              "dv": 0.0,
+              "dt": 29.467233,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  },
+  {
+    "arm": "grid",
+    "rep": 0,
+    "winner": {
+      "features": [],
+      "score": "gain - 1.0 * delay - 1.0 * harm"
+    },
+    "candidates": [
+      {
+        "policy": {
+          "cap": 1,
+          "length": 1024,
+          "risk": 0,
+          "rank": "pack",
+          "focus": "energy"
+        },
+        "metrics": {
+          "e": 1892.1320409999998,
+          "dv": 0.0,
+          "dt": 0.0,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 4360.25628,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1246.157773,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 863.624017,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1098.490094,
+              "dv": 0.0,
+              "dt": 0.0,
+              "group": 1,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2 * delay - 2 * harm"
+        },
+        "metrics": {
+          "e": 1492.63897025,
+          "dv": 0.1362366,
+          "dt": 34.23343,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2876.251041,
+              "dv": 0.1362366,
+              "dt": -5.225727,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1223.483111,
+              "dv": 0.0,
+              "dt": 3.659257,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 860.133628,
+              "dv": 0.0,
+              "dt": 24.375463,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 1010.688101,
+              "dv": 0.0041537,
+              "dt": 34.23343,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 1.0 * delay - 1.0 * harm"
+        },
+        "metrics": {
+          "e": 1419.54562825,
+          "dv": 0.4083251,
+          "dt": 15.787719,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2645.305451,
+              "dv": 0.4083251,
+              "dt": -3.567906,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1212.411274,
+              "dv": 0.0,
+              "dt": 2.184614,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 859.059953,
+              "dv": 0.0,
+              "dt": 15.787719,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 961.405835,
+              "dv": 0.0,
+              "dt": 6.582275,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ],
+    "grid": [
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 1.0 * delay - 1.0 * harm"
+        },
+        "dev": {
+          "e": 1433.4450365,
+          "dv": 0.1641311,
+          "dt": 26.571867,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2738.108753,
+              "dv": 0.1641311,
+              "dt": -3.366791,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1194.086752,
+              "dv": 0.0,
+              "dt": 3.454287,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 866.918587,
+              "dv": 0.0,
+              "dt": 26.571867,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 934.666054,
+              "dv": 0.06759,
+              "dt": -18.811167,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 1.0 * delay - 3.0 * harm"
+        },
+        "dev": {
+          "e": 1471.2056902499999,
+          "dv": 0.0176731,
+          "dt": 40.109873,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2856.194553,
+              "dv": 0.0176731,
+              "dt": -3.962598,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1200.844107,
+              "dv": 0.0,
+              "dt": 0.627265,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 868.210796,
+              "dv": 0.0,
+              "dt": 22.354227,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 959.573305,
+              "dv": 0.0,
+              "dt": 40.109873,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2.0 * delay - 1.0 * harm"
+        },
+        "dev": {
+          "e": 1468.51115575,
+          "dv": 0.1019913,
+          "dt": 26.192233,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2855.747124,
+              "dv": 0.1019913,
+              "dt": -4.609491,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1201.343292,
+              "dv": 0.0,
+              "dt": 4.588528,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 866.9842,
+              "dv": 0.0,
+              "dt": 26.192233,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 949.970007,
+              "dv": 0.0,
+              "dt": -8.380916,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 2.0 * delay - 3.0 * harm"
+        },
+        "dev": {
+          "e": 1510.48938775,
+          "dv": 0.0,
+          "dt": 21.86787,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2993.560053,
+              "dv": 0.0,
+              "dt": -3.85502,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1214.208277,
+              "dv": 0.0,
+              "dt": 0.927862,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 866.321348,
+              "dv": 0.0,
+              "dt": 21.86787,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 967.867873,
+              "dv": 0.0,
+              "dt": -2.6216,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 3.0 * delay - 1.0 * harm"
+        },
+        "dev": {
+          "e": 1473.2560389999999,
+          "dv": 0.1208121,
+          "dt": 49.23727,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2850.89515,
+              "dv": 0.1208121,
+              "dt": -5.871457,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1209.103928,
+              "dv": 0.0,
+              "dt": 1.737091,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 867.226788,
+              "dv": 0.0,
+              "dt": 29.380448,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 965.79829,
+              "dv": 0.0037649,
+              "dt": 49.23727,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 3.0 * delay - 3.0 * harm"
+        },
+        "dev": {
+          "e": 1540.42047775,
+          "dv": 0.0100949,
+          "dt": 20.782598,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 3082.228242,
+              "dv": 0.0100949,
+              "dt": -4.81849,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1224.254225,
+              "dv": 0.0,
+              "dt": 0.816261,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 869.576587,
+              "dv": 0.0,
+              "dt": 20.782598,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 985.622857,
+              "dv": 0.0,
+              "dt": -28.589907,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 4.0 * delay - 1.0 * harm"
+        },
+        "dev": {
+          "e": 1510.0182479999999,
+          "dv": 0.1261861,
+          "dt": 36.146745,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 2987.720411,
+              "dv": 0.1261861,
+              "dt": -4.687678,
+              "group": 1,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1214.871155,
+              "dv": 0.0,
+              "dt": 2.234099,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 867.356535,
+              "dv": 0.0,
+              "dt": 36.146745,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 970.124891,
+              "dv": 0.0053279,
+              "dt": -7.354206,
+              "group": 2,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 4.0 * delay - 3.0 * harm"
+        },
+        "dev": {
+          "e": 1559.22774175,
+          "dv": 0.0832758,
+          "dt": 21.311955,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 3166.066383,
+              "dv": 0.0832758,
+              "dt": -4.004782,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1221.9376,
+              "dv": 0.0,
+              "dt": 0.779307,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 867.789951,
+              "dv": 0.0,
+              "dt": 21.311955,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 981.117033,
+              "dv": 0.0,
+              "dt": 17.428224,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 5.0 * delay - 1.0 * harm"
+        },
+        "dev": {
+          "e": 1553.47420725,
+          "dv": 0.0933707,
+          "dt": 22.680962,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 3149.168785,
+              "dv": 0.0933707,
+              "dt": -5.235185,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1215.665833,
+              "dv": 0.0,
+              "dt": 6.579665,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 867.88899,
+              "dv": 0.0,
+              "dt": 22.680962,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 981.173221,
+              "dv": 0.0,
+              "dt": 21.925615,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      },
+      {
+        "policy": {
+          "features": [],
+          "score": "gain - 5.0 * delay - 3.0 * harm"
+        },
+        "dev": {
+          "e": 1590.1443467499998,
+          "dv": 0.0521835,
+          "dt": 14.077019,
+          "complete": true,
+          "scenes": [
+            {
+              "scene": "low",
+              "e": 3290.292822,
+              "dv": 0.0521835,
+              "dt": -4.328152,
+              "group": 2,
+              "complete": true
+            },
+            {
+              "scene": "mid",
+              "e": 1217.03063,
+              "dv": 0.0,
+              "dt": 1.069748,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "high",
+              "e": 867.701824,
+              "dv": 0.0,
+              "dt": 14.077019,
+              "group": 4,
+              "complete": true
+            },
+            {
+              "scene": "burst",
+              "e": 985.552111,
+              "dv": 0.0,
+              "dt": -9.853821,
+              "group": 4,
+              "complete": true
+            }
+          ],
+          "ok": true
+        }
+      }
+    ]
+  }
+]

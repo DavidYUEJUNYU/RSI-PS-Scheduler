@@ -1,0 +1,419 @@
+{
+  "id": "433ad6ffb91eafe259be871879c7d6c91c2d4255d358795dd881659cf0f0645d",
+  "arm": "independent",
+  "rep": 1,
+  "step": 3,
+  "seed": 420106,
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "A new request normally goes to the least loaded GPU. Your code scores moving it to each busy alternative. Use the largest positive score, else keep the original GPU. Minimize energy under hard delay and risk limits.\nObserved variables for basis or score:\nidle = 1 if the reference GPU is idle, else 0\nfill = alternative load / 16\nfloor = reference load / 16\nlife = remaining fraction of the longest running job\nsize = input tokens / 1024\nlate = count of users exposed to a stall / 4\nwait = extra wait / 50 ms\npressure = cluster load / 64\nA ridge model learns three predictions on paired simulations. Add ONE feature to reduce its errors; combine two or more observations by multiplication or a nonlinear function. Do not repeat existing features.\nPredictions for score ONLY: gain = energy saved / 600 J (higher better), delay = extra first-token delay / 50 ms, harm = extra missed gaps / 4 (lower better). The score MUST use gain. A conservative score subtracts costs. You write a challenger, blended with a fixed conservative anchor (25% challenger). Avoid overloading busy servers. Keep both formulas short.\nAdditional features: []\nCurrent challenger expression: gain - 2 * delay - 2 * harm\nConstraints by scene: P95 delay increase <=50 ms, extra gap risk <=0.50 percentage points.\nImprove benefit at light load while respecting constraints. Try a contextual change.\nDiagnose the main failure and suggest a specific change in ONE short sentence.",
+  "code_prompts": [
+    {
+      "basis": "A new request normally goes to the least loaded GPU. Your code scores moving it to each busy alternative. Use the largest positive score, else keep the original GPU. Minimize energy under hard delay and risk limits.\nObserved variables for basis or score:\nidle = 1 if the reference GPU is idle, else 0\nfill = alternative load / 16\nfloor = reference load / 16\nlife = remaining fraction of the longest running job\nsize = input tokens / 1024\nlate = count of users exposed to a stall / 4\nwait = extra wait / 50 ms\npressure = cluster load / 64\nA ridge model learns three predictions on paired simulations. Add ONE feature to reduce its errors; combine two or more observations by multiplication or a nonlinear function. Do not repeat existing features.\nPredictions for score ONLY: gain = energy saved / 600 J (higher better), delay = extra first-token delay / 50 ms, harm = extra missed gaps / 4 (lower better). The score MUST use gain. A conservative score subtracts costs. You write a challenger, blended with a fixed conservative anchor (25% challenger). Avoid overloading busy servers. Keep both formulas short.\nAdditional features: []\nCurrent challenger expression: gain - 2 * delay - 2 * harm\nConstraints by scene: P95 delay increase <=50 ms, extra gap risk <=0.50 percentage points.\nImprove benefit at light load while respecting constraints. Try a contextual change.\nDesign idea: The current scoring system heavily penalizes high load scenarios due to excessive late penalties and delayed responses.\nComplete ONE short line of Python code: a new nonlinear feature for regression. Use at least two observations. Do NOT use gain, delay or harm.\nUse only idle, fill, floor, life, size, late, wait, pressure. Allowed: + - * / decimal constants, abs, min, max, parentheses and inline if-else. No other variables or functions. End with a newline.",
+      "score": "A new request normally goes to the least loaded GPU. Your code scores moving it to each busy alternative. Use the largest positive score, else keep the original GPU. Minimize energy under hard delay and risk limits.\nObserved variables for basis or score:\nidle = 1 if the reference GPU is idle, else 0\nfill = alternative load / 16\nfloor = reference load / 16\nlife = remaining fraction of the longest running job\nsize = input tokens / 1024\nlate = count of users exposed to a stall / 4\nwait = extra wait / 50 ms\npressure = cluster load / 64\nA ridge model learns three predictions on paired simulations. Add ONE feature to reduce its errors; combine two or more observations by multiplication or a nonlinear function. Do not repeat existing features.\nPredictions for score ONLY: gain = energy saved / 600 J (higher better), delay = extra first-token delay / 50 ms, harm = extra missed gaps / 4 (lower better). The score MUST use gain. A conservative score subtracts costs. You write a challenger, blended with a fixed conservative anchor (25% challenger). Avoid overloading busy servers. Keep both formulas short.\nAdditional features: []\nCurrent challenger expression: gain - 2 * delay - 2 * harm\nConstraints by scene: P95 delay increase <=50 ms, extra gap risk <=0.50 percentage points.\nImprove benefit at light load while respecting constraints. Try a contextual change.\nDesign idea: The current scoring system heavily penalizes high load scenarios due to excessive late penalties and delayed responses.\nComplete ONE short line of Python code: a new dispatch score. Use gain as benefit and penalize risks. Do not use basis.\nUse only idle, fill, floor, life, size, late, wait, pressure, gain, delay, harm. Allowed: + - * / decimal constants, abs, min, max, parentheses and inline if-else. No other variables or functions. End with a newline."
+    },
+    {
+      "basis": "A new request normally goes to the least loaded GPU. Your code scores moving it to each busy alternative. Use the largest positive score, else keep the original GPU. Minimize energy under hard delay and risk limits.\nObserved variables for basis or score:\nidle = 1 if the reference GPU is idle, else 0\nfill = alternative load / 16\nfloor = reference load / 16\nlife = remaining fraction of the longest running job\nsize = input tokens / 1024\nlate = count of users exposed to a stall / 4\nwait = extra wait / 50 ms\npressure = cluster load / 64\nA ridge model learns three predictions on paired simulations. Add ONE feature to reduce its errors; combine two or more observations by multiplication or a nonlinear function. Do not repeat existing features.\nPredictions for score ONLY: gain = energy saved / 600 J (higher better), delay = extra first-token delay / 50 ms, harm = extra missed gaps / 4 (lower better). The score MUST use gain. A conservative score subtracts costs. You write a challenger, blended with a fixed conservative anchor (25% challenger). Avoid overloading busy servers. Keep both formulas short.\nAdditional features: []\nCurrent challenger expression: gain - 2 * delay - 2 * harm\nConstraints by scene: P95 delay increase <=50 ms, extra gap risk <=0.50 percentage points.\nImprove benefit at light load while respecting constraints. Try a contextual change.\nDesign idea: The current scoring formula does not consider the effect of idle GPUs favoring them over busy alternatives.\nComplete ONE short line of Python code: a new nonlinear feature for regression. Use at least two observations. Do NOT use gain, delay or harm.\nUse only idle, fill, floor, life, size, late, wait, pressure. Allowed: + - * / decimal constants, abs, min, max, parentheses and inline if-else. No other variables or functions. End with a newline.",
+      "score": "A new request normally goes to the least loaded GPU. Your code scores moving it to each busy alternative. Use the largest positive score, else keep the original GPU. Minimize energy under hard delay and risk limits.\nObserved variables for basis or score:\nidle = 1 if the reference GPU is idle, else 0\nfill = alternative load / 16\nfloor = reference load / 16\nlife = remaining fraction of the longest running job\nsize = input tokens / 1024\nlate = count of users exposed to a stall / 4\nwait = extra wait / 50 ms\npressure = cluster load / 64\nA ridge model learns three predictions on paired simulations. Add ONE feature to reduce its errors; combine two or more observations by multiplication or a nonlinear function. Do not repeat existing features.\nPredictions for score ONLY: gain = energy saved / 600 J (higher better), delay = extra first-token delay / 50 ms, harm = extra missed gaps / 4 (lower better). The score MUST use gain. A conservative score subtracts costs. You write a challenger, blended with a fixed conservative anchor (25% challenger). Avoid overloading busy servers. Keep both formulas short.\nAdditional features: []\nCurrent challenger expression: gain - 2 * delay - 2 * harm\nConstraints by scene: P95 delay increase <=50 ms, extra gap risk <=0.50 percentage points.\nImprove benefit at light load while respecting constraints. Try a contextual change.\nDesign idea: The current scoring formula does not consider the effect of idle GPUs favoring them over busy alternatives.\nComplete ONE short line of Python code: a new dispatch score. Use gain as benefit and penalize risks. Do not use basis.\nUse only idle, fill, floor, life, size, late, wait, pressure, gain, delay, harm. Allowed: + - * / decimal constants, abs, min, max, parentheses and inline if-else. No other variables or functions. End with a newline."
+    }
+  ],
+  "responses": [
+    {
+      "idea": {
+        "raw": " The current scoring system heavily penalizes high load scenarios due to excessive late penalties and delayed responses.\n\n",
+        "tokens": [
+          576,
+          1482,
+          19826,
+          1849,
+          16916,
+          46326,
+          4756,
+          1550,
+          2795,
+          25283,
+          4152,
+          311,
+          26541,
+          3309,
+          29986,
+          323,
+          22706,
+          14507,
+          382
+        ]
+      },
+      "basis": {
+        "raw": " abs(life) * max(floor, 8) * (1 + 0.02 * size)",
+        "tokens": [
+          3647,
+          2333,
+          1612,
+          8,
+          353,
+          1932,
+          87094,
+          11,
+          220,
+          23,
+          8,
+          353,
+          320,
+          16,
+          488,
+          220,
+          15,
+          13,
+          15,
+          17,
+          353,
+          1379,
+          8
+        ]
+      },
+      "score": {
+        "raw": " max(0, gain - 2 * max(delay, harm))",
+        "tokens": [
+          1932,
+          7,
+          15,
+          11,
+          8722,
+          481,
+          220,
+          17,
+          353,
+          1932,
+          60344,
+          11,
+          11428,
+          593
+        ]
+      }
+    },
+    {
+      "idea": {
+        "raw": " The current scoring formula does not consider the effect of idle GPUs favoring them over busy alternatives.\n\n",
+        "tokens": [
+          576,
+          1482,
+          19826,
+          14806,
+          1558,
+          537,
+          2908,
+          279,
+          2456,
+          315,
+          27647,
+          70403,
+          4694,
+          287,
+          1105,
+          916,
+          13028,
+          26450,
+          382
+        ]
+      },
+      "basis": {
+        "raw": " max(0, 1 - fill) * life * size * pressure * wait",
+        "tokens": [
+          1932,
+          7,
+          15,
+          11,
+          220,
+          16,
+          481,
+          5155,
+          8,
+          353,
+          2272,
+          353,
+          1379,
+          353,
+          7262,
+          353,
+          3783
+        ]
+      },
+      "score": {
+        "raw": " max(idle, fill * floor) - delay - harm / 2",
+        "tokens": [
+          1932,
+          3724,
+          273,
+          11,
+          5155,
+          353,
+          6422,
+          8,
+          481,
+          7626,
+          481,
+          11428,
+          608,
+          220,
+          17
+        ]
+      }
+    }
+  ],
+  "features_before": [],
+  "score_before": {
+    "features": [
+      "max(0, 1 - fill) * pressure"
+    ],
+    "score": "gain - max(0, 2 * delay) - max(0, 2 * harm)"
+  },
+  "probe_before": {
+    "loss": 0.030392969,
+    "components": [
+      0.04422777,
+      0.00690362,
+      0.04004751
+    ],
+    "worst": {
+      "x": {
+        "idle": 0.0,
+        "fill": 0.938,
+        "floor": 0.875,
+        "life": 0.906,
+        "size": 1.0,
+        "late": 3.0,
+        "wait": 0.0,
+        "pressure": 0.938
+      },
+      "pred": [
+        -0.198,
+        0.027,
+        1.367
+      ],
+      "truth": [
+        -0.07,
+        0.0,
+        0.25
+      ]
+    }
+  },
+  "basis_trials": [
+    {
+      "basis": "abs(life) * max(floor, 8) * (1 + 0.02 * size)",
+      "loss": 0.030386075,
+      "status": "runner_up"
+    },
+    {
+      "basis": "max(0, 1 - fill) * life * size * pressure * wait",
+      "loss": 0.030356287,
+      "status": "add"
+    }
+  ],
+  "features_after": [
+    "max(0, 1 - fill) * life * size * pressure * wait"
+  ],
+  "weights": [
+    [
+      -0.63116277,
+      -0.05164167,
+      0.04345897
+    ],
+    [
+      0.67298708,
+      -0.01038058,
+      0.0212922
+    ],
+    [
+      -0.126008,
+      0.0106231,
+      0.10635197
+    ],
+    [
+      -0.35081916,
+      0.16438406,
+      -0.51837415
+    ],
+    [
+      1.02800065,
+      0.07821289,
+      -0.00629248
+    ],
+    [
+      0.05716426,
+      0.00193766,
+      -0.03990052
+    ],
+    [
+      -0.02547219,
+      -0.00126255,
+      0.56864819
+    ],
+    [
+      0.03508688,
+      1.20935168,
+      0.06967206
+    ],
+    [
+      -0.05136777,
+      -0.15970319,
+      0.02851127
+    ],
+    [
+      -0.47307893,
+      0.47579596,
+      -0.87270518
+    ]
+  ],
+  "probe_after": {
+    "loss": 0.030356287,
+    "components": [
+      0.04415731,
+      0.00698675,
+      0.03992481
+    ],
+    "worst": {
+      "x": {
+        "idle": 0.0,
+        "fill": 0.938,
+        "floor": 0.875,
+        "life": 0.906,
+        "size": 1.0,
+        "late": 3.0,
+        "wait": 0.0,
+        "pressure": 0.938
+      },
+      "pred": [
+        -0.193,
+        0.021,
+        1.377
+      ],
+      "truth": [
+        -0.07,
+        0.0,
+        0.25
+      ]
+    }
+  },
+  "program_trials": [
+    {
+      "policy": {
+        "features": [
+          "max(0, 1 - fill) * life * size * pressure * wait"
+        ],
+        "score": "max(0, gain - 2 * max(delay, harm))"
+      },
+      "metrics": {
+        "e": 1444.963614,
+        "dv": 0.1496716,
+        "dt": 35.457287,
+        "complete": true,
+        "scenes": [
+          {
+            "scene": "low",
+            "e": 2782.464709,
+            "dv": 0.1496716,
+            "dt": -2.360621,
+            "group": 1,
+            "complete": true
+          },
+          {
+            "scene": "mid",
+            "e": 1197.434832,
+            "dv": 0.0,
+            "dt": 2.20297,
+            "group": 4,
+            "complete": true
+          },
+          {
+            "scene": "high",
+            "e": 868.167585,
+            "dv": 0.0,
+            "dt": 35.457287,
+            "group": 4,
+            "complete": true
+          },
+          {
+            "scene": "burst",
+            "e": 931.78733,
+            "dv": 0.0421988,
+            "dt": 15.364557,
+            "group": 2,
+            "complete": true
+          }
+        ],
+        "ok": true
+      },
+      "status": "deploy"
+    },
+    {
+      "error": "score omits gain",
+      "status": "invalid_code"
+    }
+  ],
+  "leader": {
+    "features": [
+      "max(0, 1 - fill) * life * size * pressure * wait"
+    ],
+    "score": "max(0, gain - 2 * max(delay, harm))"
+  },
+  "dev": {
+    "e": 1444.963614,
+    "dv": 0.1496716,
+    "dt": 35.457287,
+    "complete": true,
+    "scenes": [
+      {
+        "scene": "low",
+        "e": 2782.464709,
+        "dv": 0.1496716,
+        "dt": -2.360621,
+        "group": 1,
+        "complete": true
+      },
+      {
+        "scene": "mid",
+        "e": 1197.434832,
+        "dv": 0.0,
+        "dt": 2.20297,
+        "group": 4,
+        "complete": true
+      },
+      {
+        "scene": "high",
+        "e": 868.167585,
+        "dv": 0.0,
+        "dt": 35.457287,
+        "group": 4,
+        "complete": true
+      },
+      {
+        "scene": "burst",
+        "e": 931.78733,
+        "dv": 0.0421988,
+        "dt": 15.364557,
+        "group": 2,
+        "complete": true
+      }
+    ],
+    "ok": true
+  },
+  "feedback": [
+    {
+      "feature": "abs(life) * max(floor, 8) * (1 + 0.02 * size)",
+      "feature_result": "runner_up",
+      "loss": 0.030386,
+      "challenger": "max(0, gain - 2 * max(delay, harm))",
+      "J": 1444.96,
+      "risk_pp": 0.15,
+      "delay_ms": 35.5,
+      "outcome": "deploy",
+      "delay_scene": "high",
+      "risk_scene": "low"
+    },
+    {
+      "feature": "max(0, 1 - fill) * life * size * pressure * wait",
+      "feature_result": "add",
+      "loss": 0.030356,
+      "error": "score omits gain"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "python": "3.9.21",
+  "transformers": "4.52.4",
+  "torch": "2.5.1+cu124",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "dtype": "torch.float16",
+  "temperature": 0.82,
+  "top_p": 0.93,
+  "batch": 2,
+  "idea_limit": 42,
+  "code_limit": 48
+}
