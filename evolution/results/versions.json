@@ -1,0 +1,230 @@
+{
+  "base": [
+    {
+      "cap": 1,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    }
+  ],
+  "rr": [
+    "rr"
+  ],
+  "fixed": [
+    {
+      "cap": 16,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "risk"
+    }
+  ],
+  "anchor": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "quadratic": [
+    {
+      "features": [
+        "idle * idle",
+        "idle * fill",
+        "idle * life",
+        "idle * size",
+        "idle * late",
+        "idle * wait",
+        "idle * pressure",
+        "fill * fill",
+        "fill * floor",
+        "fill * life",
+        "fill * size",
+        "fill * late",
+        "fill * wait",
+        "fill * pressure",
+        "floor * floor",
+        "floor * life",
+        "floor * size",
+        "floor * late",
+        "floor * wait",
+        "floor * pressure",
+        "life * life",
+        "life * size",
+        "life * late",
+        "life * wait",
+        "life * pressure",
+        "size * size",
+        "size * late",
+        "size * wait",
+        "size * pressure",
+        "late * late",
+        "late * wait",
+        "late * pressure",
+        "wait * wait",
+        "wait * pressure",
+        "pressure * pressure"
+      ],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "old_rsi": [
+    {
+      "cap": 2,
+      "length": 512,
+      "risk": 100,
+      "rank": "safe",
+      "focus": "energy"
+    },
+    {
+      "cap": 16,
+      "length": 256,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    },
+    {
+      "cap": 1,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    }
+  ],
+  "old_random": [
+    {
+      "cap": 4,
+      "length": 1024,
+      "risk": 0,
+      "rank": "safe",
+      "focus": "risk"
+    },
+    {
+      "cap": 8,
+      "length": 512,
+      "risk": 25,
+      "rank": "pack",
+      "focus": "energy"
+    },
+    {
+      "cap": 4,
+      "length": 1024,
+      "risk": 75,
+      "rank": "short",
+      "focus": "risk"
+    }
+  ],
+  "feedback": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    }
+  ],
+  "inherit": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "-(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0) - ((abs(idle - floor) * (1 + min(wait, life) * pressure / 16) * (-late / 4)))"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure"
+      ],
+      "score": "gain - max(0, delay) - max(0, harm)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "floor * life * size",
+        "16 * (abs(life - 0.5) ** 2) * (floor * life * size)",
+        "(1 - idle) * fill * floor * life * size + (1 - idle) * (1 - floor) * wait / 50.",
+        "abs(life - 0.5) * (1 - idle) * fill * floor * size + (1 - idle) * wait / 50"
+      ],
+      "score": "max(0, gain - 1.5 * delay - 1.5 * harm)"
+    }
+  ],
+  "independent": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * life * size * pressure * wait"
+      ],
+      "score": "max(0, gain - 2 * max(delay, harm))"
+    },
+    {
+      "features": [
+        "floor / fill * (life - wait)"
+      ],
+      "score": "max(0, gain - 3 * delay - 2 * harm)"
+    }
+  ],
+  "grid": [
+    {
+      "features": [],
+      "score": "gain - 1.0 * delay - 1.0 * harm"
+    }
+  ],
+  "no_feature": [
+    {
+      "features": [],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)"
+    },
+    {
+      "features": [],
+      "score": "gain - min(2, delay) - max(0, harm)"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    }
+  ],
+  "no_score": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ]
+}

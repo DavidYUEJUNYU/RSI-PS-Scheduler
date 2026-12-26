@@ -21,7 +21,8 @@ def clean(text):
 @lru_cache(None)
 def compile_line(line,kind):
     if len(line)>220 or not line.isascii():raise ValueError('length')
-    names=FIELDS+(TARGETS if kind=='score' else ())
+    names=(('pressure','peak','floor','queue','fast','slow','spread') if kind=='guard'
+           else FIELDS+(TARGETS if kind=='score' else ()))
     try:tree=ast.parse(line,mode='eval')
     except (SyntaxError,ValueError):raise ValueError('syntax')
     if sum(1 for _ in ast.walk(tree))>75: raise ValueError('large tree')
@@ -113,7 +114,20 @@ def make_router(model,p):
     extra=[compile_line(s,'basis') for s in feats]
     w=model.fit(feats)
     fn=compile_line(p['score'],'score')
+    if 'guard' in p:
+        from collections import deque
+        guard=compile_line(p['guard'],'guard')
+        short,long=deque(),deque()
     def dispatcher(cards,t,L,g,i,thr):
+        if 'guard' in p:
+            for history,period in [(short,1000),(long,5000)]:
+                while history and history[0]<=t-period:history.popleft()
+                history.append(t)
+            loads=[c.load for c in cards]
+            peak,floor=max(loads),min(loads)
+            z=(sum(loads)/64,peak/16,floor/16,sum(len(c.queue) for c in cards)/16,
+               len(short)/20,len(long)/100,(peak-floor)/16)
+            if guard(z)>=0.5:return loads.index(floor)
         dest=None
         best=0.
         for a,b,x in alternatives(cards,t,L,g,i,thr):
