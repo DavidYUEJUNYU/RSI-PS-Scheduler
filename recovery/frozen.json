@@ -1,0 +1,959 @@
+[
+  {
+    "method": "plain",
+    "rep": 0,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [],
+          "w": [
+            -4.35777407,
+            4.99369112,
+            -0.08736795,
+            -0.22471548,
+            2.22647822,
+            1.07640143,
+            0.53956326,
+            1.37494865
+          ]
+        },
+        "version": "723a50fe1fcb",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [],
+          "w": [
+            -4.31587295,
+            5.70033474,
+            -0.52788528,
+            -0.5579212,
+            2.2185017,
+            0.98259929,
+            1.04067223,
+            1.2704766
+          ]
+        },
+        "version": "4e6e74ca01c9",
+        "samples": 30324,
+        "positive": 11944
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [],
+          "w": [
+            -4.40618978,
+            6.25837089,
+            -1.09696768,
+            -1.01388886,
+            2.05491229,
+            1.10816329,
+            1.77584133,
+            1.38029729
+          ]
+        },
+        "version": "4b7b213d9dfa",
+        "samples": 45486,
+        "positive": 19010
+      }
+    ]
+  },
+  {
+    "method": "cross",
+    "rep": 0,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -5.23485552,
+            4.65128836,
+            -0.25500167,
+            -0.35804111,
+            1.56262819,
+            1.02438125,
+            1.06950126,
+            1.38727794,
+            -0.43195869,
+            1.02564658,
+            0.0,
+            0.0,
+            1.02564658
+          ]
+        },
+        "version": "e2711a60c5e2",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.94557747,
+            6.51782315,
+            -1.02590092,
+            -0.94202824,
+            1.88547209,
+            0.82311695,
+            1.66983248,
+            1.18667386,
+            -0.73112243,
+            0.62743246,
+            0.0,
+            0.0,
+            0.62743246
+          ]
+        },
+        "version": "eac98da8f916",
+        "samples": 30324,
+        "positive": 11775
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.67105914,
+            6.8801243,
+            -1.19111876,
+            -1.0671994,
+            1.89137367,
+            0.81827979,
+            2.14870883,
+            1.17752047,
+            -0.70470276,
+            0.23188279,
+            0.0,
+            0.0,
+            0.23188279
+          ]
+        },
+        "version": "0a9a02361854",
+        "samples": 45486,
+        "positive": 18615
+      }
+    ]
+  },
+  {
+    "method": "cross",
+    "rep": 1,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, peak - floor) / 1, 0.5 - queue)"
+          ],
+          "w": [
+            111.54856639,
+            4.42989393,
+            0.17647155,
+            0.04278967,
+            -0.3628548,
+            1.07493278,
+            -0.09132117,
+            0.84717269,
+            1.77925396,
+            -0.19122147,
+            0.04278967,
+            -227.90616699,
+            -3.98671832
+          ]
+        },
+        "version": "1b86aca1235e",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, peak - floor) / 1, 0.5 - queue)"
+          ],
+          "w": [
+            33.2844902,
+            5.62119361,
+            -0.09640431,
+            -0.13612593,
+            -0.49941239,
+            1.06961531,
+            0.44233956,
+            0.53157179,
+            1.75819716,
+            -0.92213856,
+            -0.13612593,
+            -71.37437363,
+            -4.08346905
+          ]
+        },
+        "version": "f89c447acf8e",
+        "samples": 30324,
+        "positive": 11741
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, peak - floor) / 1, 0.5 - queue)"
+          ],
+          "w": [
+            22.86434648,
+            6.49347592,
+            -0.26985362,
+            -0.2133331,
+            -0.62208509,
+            1.06731713,
+            0.81836815,
+            0.01925944,
+            2.36534079,
+            -1.80070569,
+            -0.2133331,
+            -50.67560772,
+            -4.00316121
+          ]
+        },
+        "version": "8767d15764b5",
+        "samples": 45486,
+        "positive": 18582
+      }
+    ]
+  },
+  {
+    "method": "cross",
+    "rep": 2,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            0.33789742,
+            4.89754205,
+            -0.2114452,
+            0.05385675,
+            2.44828551,
+            1.04209844,
+            0.42675199,
+            -1.94188421,
+            -9.29961759,
+            0.0,
+            14.42718795,
+            0.0
+          ]
+        },
+        "version": "619d8c327e9f",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -0.29750236,
+            5.64909973,
+            -0.90656346,
+            -0.3872442,
+            2.37162691,
+            0.95727409,
+            1.27204158,
+            -2.85332913,
+            -7.89434983,
+            0.0,
+            17.53541335,
+            0.0
+          ]
+        },
+        "version": "ba270b3556dc",
+        "samples": 30324,
+        "positive": 12142
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -1.19930571,
+            5.87685107,
+            -1.28072995,
+            -0.62655089,
+            2.17568449,
+            0.98909804,
+            1.98154998,
+            -3.28791762,
+            -6.20763847,
+            0.0,
+            19.57910614,
+            0.0
+          ]
+        },
+        "version": "02b82ec9f5c3",
+        "samples": 45486,
+        "positive": 19261
+      }
+    ]
+  },
+  {
+    "method": "whole",
+    "rep": 0,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -5.23485552,
+            4.65128836,
+            -0.25500167,
+            -0.35804111,
+            1.56262819,
+            1.02438125,
+            1.06950126,
+            1.38727794,
+            -0.43195869,
+            1.02564658,
+            0.0,
+            0.0,
+            1.02564658
+          ]
+        },
+        "version": "e2711a60c5e2",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.94557747,
+            6.51782315,
+            -1.02590092,
+            -0.94202824,
+            1.88547209,
+            0.82311695,
+            1.66983248,
+            1.18667386,
+            -0.73112243,
+            0.62743246,
+            0.0,
+            0.0,
+            0.62743246
+          ]
+        },
+        "version": "eac98da8f916",
+        "samples": 30324,
+        "positive": 11775
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.67105914,
+            6.8801243,
+            -1.19111876,
+            -1.0671994,
+            1.89137367,
+            0.81827979,
+            2.14870883,
+            1.17752047,
+            -0.70470276,
+            0.23188279,
+            0.0,
+            0.0,
+            0.23188279
+          ]
+        },
+        "version": "0a9a02361854",
+        "samples": 45486,
+        "positive": 18615
+      }
+    ]
+  },
+  {
+    "method": "whole",
+    "rep": 1,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( floor - max( slow - queue * 0.5, 0.5 * peak), 0.5)",
+            "max( floor - max( peak - floor, 0.5 - 0.5 * queue), 0.5)"
+          ],
+          "w": [
+            132.86082794,
+            3.73004916,
+            0.45921594,
+            0.21871444,
+            1.96528006,
+            0.96990813,
+            -1.1651726,
+            1.25795507,
+            3.27919491,
+            0.3437855,
+            0.21871444,
+            -4.45929029,
+            4.32327895,
+            -255.43277025,
+            -20.16331798,
+            1.19764029
+          ]
+        },
+        "version": "fe1fed356f23",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( floor - max( slow - queue * 0.5, 0.5 * peak), 0.5)",
+            "max( floor - max( peak - floor, 0.5 - 0.5 * queue), 0.5)"
+          ],
+          "w": [
+            147.2565266,
+            4.82822489,
+            -0.10739425,
+            -0.22968978,
+            2.57627051,
+            0.9409362,
+            -0.62848865,
+            1.28569843,
+            2.93549987,
+            0.2640057,
+            -0.22968978,
+            -4.01766802,
+            4.90286122,
+            -285.54102208,
+            -18.53364509,
+            0.37252692
+          ]
+        },
+        "version": "ad840bc68854",
+        "samples": 30324,
+        "positive": 11863
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( floor - max( slow - queue * 0.5, 0.5 * peak), 0.5)",
+            "max( floor - max( peak - floor, 0.5 - 0.5 * queue), 0.5)"
+          ],
+          "w": [
+            45.77202715,
+            5.38886727,
+            -0.42294144,
+            -0.44355721,
+            3.04321681,
+            0.90426565,
+            -0.26185739,
+            0.99076979,
+            2.88687259,
+            -0.04612096,
+            -0.44355721,
+            -3.19791966,
+            5.14774102,
+            -83.56247225,
+            -17.23462631,
+            -0.35361633
+          ]
+        },
+        "version": "81c685610ee4",
+        "samples": 45486,
+        "positive": 18784
+      }
+    ]
+  },
+  {
+    "method": "whole",
+    "rep": 2,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            0.33789742,
+            4.89754205,
+            -0.2114452,
+            0.05385675,
+            2.44828551,
+            1.04209844,
+            0.42675199,
+            -1.94188421,
+            -9.29961759,
+            0.0,
+            14.42718795,
+            0.0
+          ]
+        },
+        "version": "619d8c327e9f",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -0.29750236,
+            5.64909973,
+            -0.90656346,
+            -0.3872442,
+            2.37162691,
+            0.95727409,
+            1.27204158,
+            -2.85332913,
+            -7.89434983,
+            0.0,
+            17.53541335,
+            0.0
+          ]
+        },
+        "version": "ba270b3556dc",
+        "samples": 30324,
+        "positive": 12142
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -1.19930571,
+            5.87685107,
+            -1.28072995,
+            -0.62655089,
+            2.17568449,
+            0.98909804,
+            1.98154998,
+            -3.28791762,
+            -6.20763847,
+            0.0,
+            19.57910614,
+            0.0
+          ]
+        },
+        "version": "02b82ec9f5c3",
+        "samples": 45486,
+        "positive": 19261
+      }
+    ]
+  },
+  {
+    "method": "fixed",
+    "rep": 0,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -5.23485552,
+            4.65128836,
+            -0.25500167,
+            -0.35804111,
+            1.56262819,
+            1.02438125,
+            1.06950126,
+            1.38727794,
+            -0.43195869,
+            1.02564658,
+            0.0,
+            0.0,
+            1.02564658
+          ]
+        },
+        "version": "e2711a60c5e2",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.94557747,
+            6.51782315,
+            -1.02590092,
+            -0.94202824,
+            1.88547209,
+            0.82311695,
+            1.66983248,
+            1.18667386,
+            -0.73112243,
+            0.62743246,
+            0.0,
+            0.0,
+            0.62743246
+          ]
+        },
+        "version": "eac98da8f916",
+        "samples": 30324,
+        "positive": 11775
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "( ( floor - fast * 0.5 + slow * 0.5))",
+            "max( ( floor - fast * pressure * spread * slow), 0.5)",
+            "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+            "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+            "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+          ],
+          "w": [
+            -4.67105914,
+            6.8801243,
+            -1.19111876,
+            -1.0671994,
+            1.89137367,
+            0.81827979,
+            2.14870883,
+            1.17752047,
+            -0.70470276,
+            0.23188279,
+            0.0,
+            0.0,
+            0.23188279
+          ]
+        },
+        "version": "0a9a02361854",
+        "samples": 45486,
+        "positive": 18615
+      }
+    ]
+  },
+  {
+    "method": "fixed",
+    "rep": 1,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure - floor, peak - floor) / 1 - queue, 0.5)",
+            "min( max( pressure - floor, peak - floor - queue * 0.5), 0.5)",
+            "max( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, 1 - queue * 0.5) / 0.5, 0.5)"
+          ],
+          "w": [
+            121.2460675,
+            3.37688547,
+            0.32572756,
+            0.38246779,
+            2.30364312,
+            0.98155279,
+            -1.22995621,
+            -1.11190992,
+            3.44598527,
+            0.40301479,
+            0.38246779,
+            -4.70736608,
+            4.65225879,
+            -252.12776781,
+            0.10912645,
+            2.66580565,
+            0.24424225,
+            0.65382559
+          ]
+        },
+        "version": "63c97b8f2ac4",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure - floor, peak - floor) / 1 - queue, 0.5)",
+            "min( max( pressure - floor, peak - floor - queue * 0.5), 0.5)",
+            "max( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, 1 - queue * 0.5) / 0.5, 0.5)"
+          ],
+          "w": [
+            141.31710253,
+            4.43766291,
+            0.05674149,
+            0.20875747,
+            3.15145405,
+            0.89303785,
+            -0.81042646,
+            -1.42872673,
+            3.57055981,
+            0.0282378,
+            0.20875747,
+            -4.89114575,
+            5.02954506,
+            -291.02641602,
+            0.68785812,
+            2.47299091,
+            -0.36582037,
+            -0.32320131
+          ]
+        },
+        "version": "a4df33ed4121",
+        "samples": 30324,
+        "positive": 11790
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+            "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+            "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+            "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+            "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "min( max( pressure - floor, peak - floor) / 1 - queue, 0.5)",
+            "min( max( pressure - floor, peak - floor - queue * 0.5), 0.5)",
+            "max( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+            "max( min( pressure - floor, 1 - queue * 0.5) / 0.5, 0.5)"
+          ],
+          "w": [
+            147.90173919,
+            4.96689264,
+            -0.30386647,
+            -0.0646651,
+            3.69727777,
+            0.85218072,
+            -0.46727532,
+            -1.50656419,
+            3.53648976,
+            -0.30579141,
+            -0.0646651,
+            -3.9732078,
+            5.44214131,
+            -304.57879962,
+            1.11218455,
+            1.65506798,
+            -0.16889031,
+            -0.48893229
+          ]
+        },
+        "version": "9aa11b8d1a79",
+        "samples": 45486,
+        "positive": 18778
+      }
+    ]
+  },
+  {
+    "method": "fixed",
+    "rep": 2,
+    "models": [
+      {
+        "step": 1,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            0.33789742,
+            4.89754205,
+            -0.2114452,
+            0.05385675,
+            2.44828551,
+            1.04209844,
+            0.42675199,
+            -1.94188421,
+            -9.29961759,
+            0.0,
+            14.42718795,
+            0.0
+          ]
+        },
+        "version": "619d8c327e9f",
+        "samples": 15162,
+        "positive": 5564
+      },
+      {
+        "step": 2,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -0.29750236,
+            5.64909973,
+            -0.90656346,
+            -0.3872442,
+            2.37162691,
+            0.95727409,
+            1.27204158,
+            -2.85332913,
+            -7.89434983,
+            0.0,
+            17.53541335,
+            0.0
+          ]
+        },
+        "version": "ba270b3556dc",
+        "samples": 30324,
+        "positive": 12142
+      },
+      {
+        "step": 3,
+        "policy": {
+          "library": [
+            "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+            "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+            "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+            "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+          ],
+          "w": [
+            -1.19930571,
+            5.87685107,
+            -1.28072995,
+            -0.62655089,
+            2.17568449,
+            0.98909804,
+            1.98154998,
+            -3.28791762,
+            -6.20763847,
+            0.0,
+            19.57910614,
+            0.0
+          ]
+        },
+        "version": "02b82ec9f5c3",
+        "samples": 45486,
+        "positive": 19261
+      }
+    ]
+  }
+]
