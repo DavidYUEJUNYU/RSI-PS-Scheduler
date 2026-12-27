@@ -1,79 +1,71 @@
-# RSI-PS-Scheduler 2.0
+# RSI-PS-Scheduler 3.0
 
 用户感知约束下的 GPU 调度智能体递归自我改进
 
-调度器原来只从五个字段的候选值中挑选组合。新版保留这套方法作为对照。现在本地语言模型先作简短诊断，再生成预测特征、评分函数与拥塞保护表达式。新特征参与重新拟合三输出岭回归，评分修改另做整段回放。学习到的系数与实际生效的程序分开存档。
+本地 Qwen 读失败记录、编写特征和报警函数。将一段代码固定，互换另一段以检验优劣是否会反转。稳定的偏好用于更新 Qwen 注意力中的 38912 个低秩参数，更新后的模型参与下一轮生成。实验分别跟踪代码、模型系数、参数更新和实际请求去向。两次未达标的测试也已保留。见[分阶段协议](CREDIT_PROTOCOL.md)、[第二版](README-v2.md)和[第一版](README-v1.md)。
 
-## 最短复核路径
+## 离线复核
 
-从本目录运行以下命令。推荐 Python 3.11，NumPy 1.26.4，Matplotlib 3.9.4。安装依赖需联网或使用本地 wheel。依赖就绪后，以下复算无需语言模型、密钥或显卡。
+在仓库根目录执行。Python 3.11，NumPy 1.26.4，Matplotlib 3.9.4。作图需要黑体或 Noto Sans CJK SC。初次安装依赖需网络或本地软件包。仿真复核无需显卡、在线服务或模型权重。
 
 ~~~powershell
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python run.py --mode smoke
-python study.py replay
-python -m src.guard replay
-python diagnose.py
-python paper.py
+python replay_credit.py
+python recover.py replay --workers 4
+python paper3.py
 ~~~
 
-第一条回放命令重新构造三个样本集，从保存的模型文本重新解释程序，拟合历轮参数，核对父版本、提示、筛选与验证结果，生成并比对 10 个统计文件。第二条回放命令从新的修复轨迹重建报警程序的选择并核对另外 3 个结果文件。诊断命令复算触发频次。默认新输出写入 replay/v2。制图命令读取冻结结果，图 1 至图 3 复用原理图与原始标定图，图 4 至图 8 及表 5 和表 6 可在 replay/v2/figures 下找到。若需重算原标定图，另运行 python figures.py --output replay/v1/figures。制图需要黑体或 Noto Sans CJK SC 等中文字体。
+快速检查可只运行前三行。第四行从保存的模型输出重新构造标签、重新拟合、交叉回放90轮、解析偏好、核验检查点和最终选择，重算4080条首次测试记录与独立探针。第五行重做10组报警器的三轮训练、低负载校准及两次独立检验，复算8400和20160条记录。内存不足时将并行数调至1。最后一行从归档数据生成八幅图和两张结果表，位于 replay/v3/figures。图一至图三沿用首版理论及标定图，原始脚本见 figures.py。回放写入 replay，不修改原始数据。第二版的预测样本与对照程序生成方式另见 README-v2.md。
 
-## 验收索引
+## 沿一次改进复核
 
-| 证据 | 对应位置 |
+| 要回答的问题 | 文件与读法 |
 |---|---|
-| 预先约定及二次实验边界 | [主协议](PROTOCOL.md) 与 [事后修复协议](REPAIR.md) |
-| 历史实测汇总及使用限制 | [数据说明](data/README.md) |
-| 成对排空标签 | [构造程序](src/forks.py) 与 [训练、筛选、审计三份表](evolution/forks) |
-| 提示、诊断、原文、词元编号、系数和逐轮决定 | [作者接口](src/author.py)、[所有轮次](evolution/rounds)、[模型](evolution/model.json) |
-| 有限数值表达式解释、岭拟合与运行时改派 | [程序](src/programs.py) |
-| 两类接受机制及验证 | [实现](src/revision.py) 与 [冻结清单](evolution/frozen.json) |
-| 90 组候选、45 轮轨迹、主表和解释性消融 | [结果目录](evolution/results) |
-| 紧急回退的代码生成、18 轮修复与新测试 | [修复程序](src/guard.py) 与 [修复记录](evolution/repair) |
-| 报警实际触发次数 | [逐场景明细](evolution/alarms.csv) |
-| 最终报告图表 | [图表数据和文件](evolution/figures) 与 [制图程序](paper.py) |
-| 第一版规则搜索与原始标定 | [旧版说明](README-v1.md) 与根目录 logs、results、figures |
+| 模型收到了什么反馈 | [自由生成](credit/rounds)与[受限语法](credit_syntax/rounds)中各45轮。按组名、从零开始的重复序号、从一开始的轮次命名。query 是当轮输入，diagnosis 是本地模型输出，batch 是六段代码和词元。 |
+| 为什么拒绝偏好 | [自由组第三次重复第三轮](credit/rounds/cross_2_3.json)的矩阵中，第一和第三段报警在两种特征下优劣反转。interventions 保存各搭档符号，preference 保存实际训练对。legal 由数值语法检查和仿真完成情况决定。 |
+| 哪一层改变 | [学习器](src/learner.py)只训练最后两层注意力查询与值投影的低秩分支。before、after 对应 adapters 中同名 npz，按数值指纹核验。第四轮参数文件成为下一轮起点。weights 是另一个模型的岭回归系数。 |
+| 语言模型的改变影响分发吗 | [固定原提示](credit_results/same_context.csv)与[无历史配对](credit_results/probe_routes.csv)。受限交叉组第二次重复第二对在654个请求中有360次分发不同。两端都有合法程序才比较路由。 |
+| 三次测试各回答什么 | [初次](credit_results/summary.json)核验验证集选中程序。[直接报警](recovery/summary.json)检验历史连续超时训练的报警器。[最后确认](recovery/calibrated/summary.json)在同一批新种子复测所有对照。每个目录包含逐轨迹 test.csv 和逐场景 cases.json。 |
 
-完整反馈、仅继承程序、独立生成分别记为 feedback、inherit、independent。基础、二阶回归及线性权重网格记为 anchor、quadratic、grid。no_feature 移除附加特征后重拟合，no_score 恢复原始评分。第二阶段的 hand、fresh、repair 对应静态保护、独立修复、递归修复。种子及负载设置见协议。编号从零起算，轮次从一起算。旧版图 4 至图 8 与新版用途不同，请以 evolution/figures 为准。
+## 检验边界
 
-## 复核一次程序修改
+新旧方法在同一批60个种子上的四场景等权估算能耗如下。首词元第95百分位增量不超过50毫秒、各档风险增量不超过0.5个百分点、请求全部完成。按场景和用户档分别检查种子均值。合格数按版本统计，单条轨迹仍可能超限。
 
-打开 [第二次重复的首轮](evolution/rounds/feedback_1_1.json)。第二项产生剩余容量与压力的乘积，第一项的评分被接纳。再读 [第二轮](evolution/rounds/feedback_1_2.json)，检查 query、basis_trials、program_trials、weights 与 leader。等待和压力的交互被加入回归。下一轮发现的低能耗程序在验证时使最快档风险增加 0.5353253 个百分点，超过 0.5。查冻结清单确认第二轮版本被选回。用 [逐请求对照](evolution/results/dispatch.csv) 验证第二次重复在低负载种子 300 上撤销评分改动后 69 个请求改变去向。
+| 方法 | 每千输出词元焦耳 | 合格版本 |
+|---|---:|---:|
+| 最小负载 | 1831.79 | 1 份共 1 份 |
+| 第一版规则 | 1734.41 | 3 份共 3 份 |
+| 第二版生成程序 | 1423.06 | 0 份共 3 份 |
+| 直接报警三轮 | 1445.17 | 0 份共 3 份 |
+| 低负载校准与交叉归因 | 1558.90 | 3 份共 3 份 |
+| 同样校准且只用七个观测 | 1558.58 | 1 份共 1 份 |
 
-独立复核时可在副本中改变一条 query 或 leader，再回放该副本，预期程序报错。测试程序在临时目录中完成类似检查。分数回放从保存的生成文本开始，无法证明重新运行语言模型一定给出逐词相同的诊断。语言模型的诊断是待验证假设。分母接近零时的处理、数值截断和允许的语法均以解释器为准。程序不执行任意模型源码。
+最终交叉组相对最小负载节能14.90%，相对冻结组节能0.30%。去掉生成特征后能耗接近。不能将调度端总节能全部归因于语言模型学习。校准后仍有12条突发轨迹等待超限。初次、直接报警与最终确认分别使用20、40、60个新种子，不能跨批次相减。结果不含训练、提案和检验成本，不是实卡集群节能或真人满意度结论。
 
-## 原始提案与重新生成
+## 本地模型复核
 
-模型和依赖与第一版相同，详见 [模型说明](README-v1.md) 和 [执行配置](evolution/model.json)。本地 Qwen2.5-1.5B-Instruct 使用 RTX 4060 Laptop GPU 和半精度。模型权重固定，改动发生在代价模型和调度程序。主实验三次重复各五轮，两段特征和两段评分按批生成。每组第一轮共享，45 个逻辑轮次对应 39 个不同提示与种子组合。第二阶段 18 个逻辑轮次对应 15 个不同组合。拒绝不补抽。
-
-新运行请在另一个环境按平台安装合适的 PyTorch。权重由原作者提供，首次下载需要网络和存储空间。原始版本号已固定。
+权重按 README-v1.md 指定的版本下载并放在 models/qwen。先安装匹配 CUDA 的 PyTorch 2.5.1 和 requirements-model.txt 中的依赖。原机为 RTX 4060 Laptop，Python 3.9.21，CUDA 12.4。两个语法批次可以分进程执行以节省显存。
 
 ~~~powershell
-python -m pip install -r requirements-model.txt
-huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --local-dir models/qwen --include "*.json" "*.txt" "*.safetensors"
-python study.py generate --source fresh_run --model-dir models/qwen
-python study.py evaluate --source fresh_run
-python -m src.guard generate --source fresh_run --model-dir models/qwen
-python -m src.guard confirm --source fresh_run
-python diagnose.py --source fresh_run --out fresh_run
-python paper.py --source fresh_run --out fresh_run/figures
+python model_check.py --model-dir models/qwen --source credit
+python model_check.py --model-dir models/qwen --source credit_syntax
 ~~~
 
-复核另一次新生成的实验时，使用 --source fresh_run 指明输入位置。不能对已冻结目录反复生成，模型版本和设备差异可能造成结果变化。confirm 与 evaluate 只能在对应冻结记录存在后使用。请保留根目录第一版材料用于历史对照。
+这两条命令按保存的父参数重算各轮诊断、每个词元、代码偏好损失、梯度及参数位移，再按相同提示和种子关闭适配器做干预。CUDA 归约可能有数值差别。[自由组核查](credit/numeric.json)与[语法组核查](credit_syntax/numeric.json)共90次转换中79次参数逐位一致。最大相对位移误差约0.00639，最小方向余弦约0.99998。初次逐位要求未通过，复核调整为检查每一步的相对误差、方向和训练统计量，之后恢复存档端点。该容差只用于重算，未影响原始训练或方案选择。生成词元仍严格比对，换硬件可能不同。离线入口从记录的输出开始，不重算语言模型梯度。
 
-## 读数边界
+## 独立新运行
 
-先运行 300 至 311，再因首次测试观察到突发超时而设计第二阶段。修复只用 60 至 65 的诊断，确认用 500 至 519，前后对比都在相同的 20 个新种子上计算。第一阶段每版 22493 个常规请求，第二阶段每版 37810 个。主实验所有版本等权能耗比最小负载下降 22.24%，其中完整反馈组三份只有一份合格。另取新轨迹修复时，突发超时由 32 次降为 18 次，平均能耗相对未修复版本增加 10.45%。这些仿真结果不能直接表征实体集群、真实满意度或算法在外部基准上的排名。三个独立搜索重复不足以支持关于生成器普遍优越性的结论。
+~~~powershell
+python train_credit.py --model-dir models/qwen --out fresh_run/free
+python train_credit.py --model-dir models/qwen --grammar --out fresh_run/syntax
+python model_check.py --model-dir models/qwen --source fresh_run/free fresh_run/syntax --collect
+python replay_credit.py --sources fresh_run/free fresh_run/syntax --collect --out fresh_run/summary
+python recover.py fit --source fresh_run/syntax --out fresh_run/recovery
+python recover.py confirm --out fresh_run/recovery
+python recover.py calibrate --out fresh_run/recovery
+python recover.py final --out fresh_run/recovery
+~~~
 
-## 留档顺序
-
-| 提交 | 已保存内容 |
-|---|---|
-| ef9c622 | 主实验的模型、协议与搜索实现 |
-| f24a0ef | 首次测试前的代码、拟合与验证选择 |
-| 8080bc8 | 首批结果、后续修复与确认方案 |
-| e7552e1 | 新确认集评测前的修复程序和全部选择 |
-
-仓库只存匿名汇总及课程实验，不包含个人姓名、学号、受试者身份或原始作答。报告与答辩材料仅保存在本地。
+补跑未完成的训练才添加 --resume。两个生成器以相同数据和种子开始。自由生成的非法输出同样保存。语法约束仅限制表达式，不内置成品规则。新运行沿用已公开的负载，只能用于复现或探索，独立新研究需另设未见样本。完整协议、优化器与各次调整的先后顺序见 CREDIT_PROTOCOL.md 和本仓库提交历史。公开发布前请检查前期聚合数据的共享范围。

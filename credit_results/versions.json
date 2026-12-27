@@ -1,0 +1,260 @@
+{
+  "base": [
+    {
+      "cap": 1,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    }
+  ],
+  "old_rsi": [
+    {
+      "cap": 2,
+      "length": 512,
+      "risk": 100,
+      "rank": "safe",
+      "focus": "energy"
+    },
+    {
+      "cap": 16,
+      "length": 256,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    },
+    {
+      "cap": 1,
+      "length": 1024,
+      "risk": 0,
+      "rank": "pack",
+      "focus": "energy"
+    }
+  ],
+  "feedback": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    }
+  ],
+  "anchor": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "quadratic": [
+    {
+      "features": [
+        "idle * idle",
+        "idle * fill",
+        "idle * life",
+        "idle * size",
+        "idle * late",
+        "idle * wait",
+        "idle * pressure",
+        "fill * fill",
+        "fill * floor",
+        "fill * life",
+        "fill * size",
+        "fill * late",
+        "fill * wait",
+        "fill * pressure",
+        "floor * floor",
+        "floor * life",
+        "floor * size",
+        "floor * late",
+        "floor * wait",
+        "floor * pressure",
+        "life * life",
+        "life * size",
+        "life * late",
+        "life * wait",
+        "life * pressure",
+        "size * size",
+        "size * late",
+        "size * wait",
+        "size * pressure",
+        "late * late",
+        "late * wait",
+        "late * pressure",
+        "wait * wait",
+        "wait * pressure",
+        "pressure * pressure"
+      ],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "grid": [
+    {
+      "features": [],
+      "score": "gain - 1.0 * delay - 1.0 * harm"
+    }
+  ],
+  "repair": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)",
+      "guard": "((pressure / max(peak, floor)) * (queue / max(fast, slow))) / (spread / 100)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)",
+      "guard": "min(0.5, ((max(abs(fast - slow), spread)) / pressure) * 2)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)"
+    }
+  ],
+  "fresh": [
+    {
+      "features": [
+        "max(0, 3 - abs(idle - floor)) * (1 + min(life, size) * pressure / 16) * (1 + late / 4)",
+        "idle * max(floor, 3) * (1 + (min(life, size) * pressure / 16) * (1 + late / 4)) * wait / 50",
+        "abs(floor - 3) * min(life, size) * pressure / 16"
+      ],
+      "score": "max(gain - 2 * delay - 2 * harm, 0)",
+      "guard": "((pressure / max(peak, floor)) * (queue / max(fast, slow))) / (spread / 100)"
+    },
+    {
+      "features": [
+        "max(0, 1 - fill) * pressure",
+        "max(0, wait / 100) * pressure"
+      ],
+      "score": "gain - min(2, delay) - max(0, harm)",
+      "guard": "min(0.5, (abs(fast - slow) + spread)/pressure*2)"
+    },
+    {
+      "features": [
+        "16 * (abs(life - 0.5) ** 2)",
+        "(1 - idle) * ((fill - floor) ** 2)",
+        "abs(life - 0.5) ** 2 * (1 - idle) * (fill - floor)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm - max(-(1 - idle) * (fill - floor) ** 2, 0)",
+      "guard": "max(0, min(1, 0.5 - spread))"
+    }
+  ],
+  "free_cross": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "free_whole": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "free_fixed": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "syntax_cross": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "syntax_whole": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [
+        "max( wait, pressure) * min( fill, life)",
+        "min( pressure, floor - max( 0.5 - late, 0.5 * size * wait))"
+      ],
+      "score": "gain - 2 * delay - 2 * harm",
+      "guard": "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ],
+  "syntax_fixed": [
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    },
+    {
+      "features": [
+        "max( wait, pressure) * min( fill, life)",
+        "min( ( idle * fill + floor * size + late), 1)"
+      ],
+      "score": "gain - 2 * delay - 2 * harm",
+      "guard": "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)"
+    },
+    {
+      "features": [],
+      "score": "gain - 2 * delay - 2 * harm"
+    }
+  ]
+}

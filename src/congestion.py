@@ -76,18 +76,18 @@ def reference_delay(sc,s):
     m={};simulate(BASE,sc,s,arrival_delay=m)
     return np.array([m[i] for i in range(len(m))])
 
-def library(kind,r):
+def library(kind,r,source):
     if kind=='plain':return []
     chosen=[]
     for t in range(1,6):
-        record=load(ROOT/'credit_syntax'/'rounds'/f'{kind}_{r}_{t}.json')
+        record=load(source/'rounds'/f'{kind}_{r}_{t}.json')
         for z in record['parsed']['guard'][1:]:
             if 'line' in z and z['line'] not in chosen:chosen.append(z['line'])
     return chosen
 
 def train(task):
-    arm,r=task
-    p=dict(library=library(arm,r),w=[])
+    arm,r,source=task
+    p=dict(library=library(arm,r,source),w=[])
     cap={};xs=[];ys=[];trace=[];models=[]
     for step in range(1,4):
         for sc in SCENES[:4]:
@@ -109,8 +109,8 @@ def train(task):
         models.append(dict(step=step,policy=p,version=idof(p),samples=len(y),positive=int(y.sum())))
     return dict(method=arm,rep=r,models=models),trace
 
-def build(pool,out):
-    tasks=[('plain',0)]+[(a,r) for a in ARMS for r in range(REPS)]
+def build(pool,out,source):
+    tasks=[('plain',0,source)]+[(a,r,source) for a in ARMS for r in range(REPS)]
     trained,trace=zip(*pool.map(train,tasks))
     dump(out/'frozen.json',trained)
     save_csv(out/'training.csv',[z for x in trace for z in x])
@@ -187,11 +187,11 @@ def confirm(pool,src,out,calibrated=False):
             per.append(dict(**head,**{k:m['main'][k] for k in ('e','dv','dt','ok')},
                         bad=sum(not v['ok'] for v in f),shift=m['shift']['ok'],flash=m['flash']['ok'],
                         rate=100*sum(v['alarms'] for v in f)/sum(v['n'] for v in f)))
-        seeds=[mean(v) for v in values.values()]
-        stats[arm]=dict(n=len(ps),seeds=seeds,runs=per,e=mean(seeds),rate=mean(v['rate'] for v in per),
+        per_seed=[mean(v) for v in values.values()]
+        stats[arm]=dict(n=len(ps),seeds=per_seed,runs=per,e=mean(per_seed),rate=mean(v['rate'] for v in per),
                         **{k:sum(v[k] for v in per) for k in ('bad','ok','shift','flash')},
                         **{k:max(v[k] for v in per) for k in ('dv','dt')})
-        print(arm,round(mean(seeds),3),stats[arm]['ok'],'of',len(ps),flush=True)
+        print(arm,round(mean(per_seed),3),stats[arm]['ok'],'of',len(ps),flush=True)
     for x in stats.values():x['vs']={k:paired(v['seeds'],x['seeds']) for k,v in stats.items()}
     dump(out/'summary.json',stats)
     dump(out/'cases.json',detail)

@@ -122,6 +122,12 @@ def probes(sources,j,out):
                 if row['before']!=initial[arm,r]:used.add(name)
                 exp.append(dict(file=name,after=row['after'],generated=2*K+1,pairs=len(row['preference'])))
         assert_same(exp,inp['steps'],'audit path')
+        numeric=load(d/'numeric.json')
+        if [t['record'] for t in numeric]!=[t['file'] for t in exp]:raise ValueError('numerical audit order')
+        for t,record in zip(numeric,exp):
+            if not record['pairs'] and not t['exact']:raise ValueError('unexpected change to frozen model')
+            if not (0<=t['relative_l2']<=.08 and .997<=t['cosine']<=1.0000001 and 0<=t['max_stat']<=.03):
+                raise ValueError('check numerical differences')
         for v in inp['ablation']:
             row=load(d/'rounds'/v['record'])
             used.remove(v['record'])

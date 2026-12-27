@@ -8,7 +8,7 @@
   "dtype": "torch.float16",
   "temperature": 0.82,
   "top_p": 0.93,
-  "batch": 2,
+  "batch": 6,
   "idea_limit": 42,
   "code_limit": 48,
   "rank": 4,
@@ -27,5 +27,6 @@
     "27_v_proj_B"
   ],
   "trainable": 38912,
-  "width": 3
+  "width": 3,
+  "diagnosis_batch": 1
 }

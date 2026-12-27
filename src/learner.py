@@ -50,7 +50,7 @@ class OnlineWriter(Writer):
                     return out+(linear(linear(args[0].float(),a),b)*SCALE).to(out.dtype)
                 self.handles.append(block.register_forward_hook(add))
         self.info.update(rank=RANK,scale=SCALE,lr=LR,steps=STEPS,beta=BETA,locations=list(self.adapt),
-                         trainable=sum(v.numel() for v in self.adapt.values()),width=K)
+                         trainable=sum(v.numel() for v in self.adapt.values()),width=K,batch=2*K,diagnosis_batch=1)
         self.reset(123)
 
     def reset(self,seed):
