@@ -47,7 +47,9 @@ def blocks(p,states=None):
     histories=[deque(),deque()]
     expr=[compile_line(line,'guard') for line in p['library']]
     w=p['w']
+    last=-math.inf
     def act(cards,t,L,g,i,thr):
+        nonlocal last
         for h,ms in zip(histories,(1000.,5000.)):
             while h and h[0]<=t-ms:h.popleft()
             h.append(t)
@@ -57,7 +59,12 @@ def blocks(p,states=None):
            len(histories[0])/20,len(histories[1])/100,(top-bottom)/16)
         row=v+tuple(f(v) for f in expr)
         if states is not None:states.append(row)
-        if w and w[0]+sum(b*x for b,x in zip(w[1:],row))>=0:
+        score=w[0]+sum(b*x for b,x in zip(w[1:],row)) if w else -math.inf
+        if 'ceiling' in p:
+            if score>p['ceiling']:last=t
+            alert=t<5000 or t-last<5000
+        else:alert=score>=0
+        if alert:
             act.count+=1
             return lo.index(bottom)
         return base(cards,t,L,g,i,thr)
@@ -118,14 +125,16 @@ class Confirm(Judge):
             return z
         return super().run(p,scene,seed,audit)
 
-def evaluate(p):
+def evaluate(job):
+    p,seeds=job
+    SPLITS['confirm3']=seeds
     j=Confirm(MODEL)
     main=j.assess(p,'confirm3')
     shift=j.assess(p,'confirm3',['shift'])
     flash=j.assess(p,'confirm3',['flash'])
     res=[]
     for sc in SCENES+['flash']:
-        for s in CONFIRM:
+        for s in seeds:
             x=j.trace(p,sc,s);y=j.trace(BASE,sc,s)
             diff=dict(dv=100*max(a-b for a,b in zip(x['risk'],y['risk'])),dt=x['tt']-y['tt'],
                       complete=x['n']==x['completed'])
@@ -133,7 +142,26 @@ def evaluate(p):
                             **{'risk'+str(i+1):v*100 for i,v in enumerate(x['risk'])},**diff,ok=feasible(diff)))
     return idof(p),(dict(main=main,shift=shift,flash=flash),res)
 
-def confirm(pool,src,out):
+def calibrate(src,out):
+    models=load(src/'frozen.json')
+    def score_limit(p):
+        w=p['w']
+        scores=[]
+        for s in TRAIN:
+            rows=[]
+            fn=blocks(dict(library=p['library'],w=[]),rows)
+            simulate(BASE,'low',s,router=fn)
+            for z,(t,L,g) in zip(rows,arrivals('low',s)):
+                if t>=5000:scores.append(w[0]+sum(b*x for b,x in zip(w[1:],z)))
+        return dict(p,ceiling=float(np.percentile(scores,95)),count=len(scores))
+    policies={'rate':[score_limit(dict(library=[],w=[0.,0.,0.,0.,0.,0.,100.,0.]))]}
+    for arm in ('plain',)+ARMS:
+        for step in (1,3):
+            policies['cal_'+arm+str(step)]=[score_limit(x['models'][step-1]['policy']) for x in models if x['method']==arm]
+    dump(out/'thresholds.json',policies)
+
+def confirm(pool,src,out,calibrated=False):
+    seeds=range(1200,1260) if calibrated else CONFIRM
     trained=load(src/'frozen.json')
     prev=load(REFERENCE/'results'/'versions.json')
     versions={a:prev[a] for a in ('base','anchor','old_rsi','feedback','quadratic')}
@@ -141,13 +169,14 @@ def confirm(pool,src,out):
     for arm in ('plain',)+ARMS:
         for step in (1,3):
             versions[arm+str(step)]=[x['models'][step-1]['policy'] for x in trained if x['method']==arm]
+    if calibrated:versions.update(load(out/'thresholds.json'))
     unique={idof(p):p for ps in versions.values() for p in ps}
     if len({canon(p) for ps in versions.values() for p in ps})!=len(unique):raise ValueError('hash collision')
     print('Evaluating',len(unique),'unique policies',flush=True)
-    table=dict(pool.map(evaluate,unique.values()))
+    table=dict(pool.map(evaluate,[(p,seeds) for p in unique.values()]))
     stats={};rows=[];detail=[]
     for arm,ps in versions.items():
-        per=[];values={s:[] for s in CONFIRM}
+        per=[];values={s:[] for s in seeds}
         for r,p in enumerate(ps):
             m,obs=table[idof(p)]
             head=dict(method=arm,rep=r,version=idof(p))

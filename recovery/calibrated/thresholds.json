@@ -1,0 +1,553 @@
+{
+  "rate": [
+    {
+      "library": [],
+      "w": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        100.0,
+        0.0
+      ],
+      "ceiling": 15.0,
+      "count": 858
+    }
+  ],
+  "cal_plain1": [
+    {
+      "library": [],
+      "w": [
+        -4.35777407,
+        4.99369112,
+        -0.08736795,
+        -0.22471548,
+        2.22647822,
+        1.07640143,
+        0.53956326,
+        1.37494865
+      ],
+      "ceiling": -2.9647837806999995,
+      "count": 858
+    }
+  ],
+  "cal_plain3": [
+    {
+      "library": [],
+      "w": [
+        -4.40618978,
+        6.25837089,
+        -1.09696768,
+        -1.01388886,
+        2.05491229,
+        1.10816329,
+        1.77584133,
+        1.38029729
+      ],
+      "ceiling": -2.99192834672375,
+      "count": 858
+    }
+  ],
+  "cal_cross1": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -5.23485552,
+        4.65128836,
+        -0.25500167,
+        -0.35804111,
+        1.56262819,
+        1.02438125,
+        1.06950126,
+        1.38727794,
+        -0.43195869,
+        1.02564658,
+        0.0,
+        0.0,
+        1.02564658
+      ],
+      "ceiling": -2.827363711375,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( min( pressure - floor, peak - floor) / 1, 0.5 - queue)"
+      ],
+      "w": [
+        111.54856639,
+        4.42989393,
+        0.17647155,
+        0.04278967,
+        -0.3628548,
+        1.07493278,
+        -0.09132117,
+        0.84717269,
+        1.77925396,
+        -0.19122147,
+        0.04278967,
+        -227.90616699,
+        -3.98671832
+      ],
+      "ceiling": -2.8258792158449966,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        0.33789742,
+        4.89754205,
+        -0.2114452,
+        0.05385675,
+        2.44828551,
+        1.04209844,
+        0.42675199,
+        -1.94188421,
+        -9.29961759,
+        0.0,
+        14.42718795,
+        0.0
+      ],
+      "ceiling": -3.0962634328201566,
+      "count": 858
+    }
+  ],
+  "cal_cross3": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -4.67105914,
+        6.8801243,
+        -1.19111876,
+        -1.0671994,
+        1.89137367,
+        0.81827979,
+        2.14870883,
+        1.17752047,
+        -0.70470276,
+        0.23188279,
+        0.0,
+        0.0,
+        0.23188279
+      ],
+      "ceiling": -3.00320780965625,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( min( pressure - floor, peak - floor) / 1, 0.5 - queue)"
+      ],
+      "w": [
+        22.86434648,
+        6.49347592,
+        -0.26985362,
+        -0.2133331,
+        -0.62208509,
+        1.06731713,
+        0.81836815,
+        0.01925944,
+        2.36534079,
+        -1.80070569,
+        -0.2133331,
+        -50.67560772,
+        -4.00316121
+      ],
+      "ceiling": -2.960284231698443,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        -1.19930571,
+        5.87685107,
+        -1.28072995,
+        -0.62655089,
+        2.17568449,
+        0.98909804,
+        1.98154998,
+        -3.28791762,
+        -6.20763847,
+        0.0,
+        19.57910614,
+        0.0
+      ],
+      "ceiling": -3.0642687842259377,
+      "count": 858
+    }
+  ],
+  "cal_whole1": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -5.23485552,
+        4.65128836,
+        -0.25500167,
+        -0.35804111,
+        1.56262819,
+        1.02438125,
+        1.06950126,
+        1.38727794,
+        -0.43195869,
+        1.02564658,
+        0.0,
+        0.0,
+        1.02564658
+      ],
+      "ceiling": -2.827363711375,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( floor - max( slow - queue * 0.5, 0.5 * peak), 0.5)",
+        "max( floor - max( peak - floor, 0.5 - 0.5 * queue), 0.5)"
+      ],
+      "w": [
+        132.86082794,
+        3.73004916,
+        0.45921594,
+        0.21871444,
+        1.96528006,
+        0.96990813,
+        -1.1651726,
+        1.25795507,
+        3.27919491,
+        0.3437855,
+        0.21871444,
+        -4.45929029,
+        4.32327895,
+        -255.43277025,
+        -20.16331798,
+        1.19764029
+      ],
+      "ceiling": -3.1254580898046913,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        0.33789742,
+        4.89754205,
+        -0.2114452,
+        0.05385675,
+        2.44828551,
+        1.04209844,
+        0.42675199,
+        -1.94188421,
+        -9.29961759,
+        0.0,
+        14.42718795,
+        0.0
+      ],
+      "ceiling": -3.0962634328201566,
+      "count": 858
+    }
+  ],
+  "cal_whole3": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -4.67105914,
+        6.8801243,
+        -1.19111876,
+        -1.0671994,
+        1.89137367,
+        0.81827979,
+        2.14870883,
+        1.17752047,
+        -0.70470276,
+        0.23188279,
+        0.0,
+        0.0,
+        0.23188279
+      ],
+      "ceiling": -3.00320780965625,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( floor - max( slow - queue * 0.5, 0.5 * peak), 0.5)",
+        "max( floor - max( peak - floor, 0.5 - 0.5 * queue), 0.5)"
+      ],
+      "w": [
+        45.77202715,
+        5.38886727,
+        -0.42294144,
+        -0.44355721,
+        3.04321681,
+        0.90426565,
+        -0.26185739,
+        0.99076979,
+        2.88687259,
+        -0.04612096,
+        -0.44355721,
+        -3.19791966,
+        5.14774102,
+        -83.56247225,
+        -17.23462631,
+        -0.35361633
+      ],
+      "ceiling": -3.281519242824368,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        -1.19930571,
+        5.87685107,
+        -1.28072995,
+        -0.62655089,
+        2.17568449,
+        0.98909804,
+        1.98154998,
+        -3.28791762,
+        -6.20763847,
+        0.0,
+        19.57910614,
+        0.0
+      ],
+      "ceiling": -3.0642687842259377,
+      "count": 858
+    }
+  ],
+  "cal_fixed1": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -5.23485552,
+        4.65128836,
+        -0.25500167,
+        -0.35804111,
+        1.56262819,
+        1.02438125,
+        1.06950126,
+        1.38727794,
+        -0.43195869,
+        1.02564658,
+        0.0,
+        0.0,
+        1.02564658
+      ],
+      "ceiling": -2.827363711375,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure - floor, peak - floor) / 1 - queue, 0.5)",
+        "min( max( pressure - floor, peak - floor - queue * 0.5), 0.5)",
+        "max( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( min( pressure - floor, 1 - queue * 0.5) / 0.5, 0.5)"
+      ],
+      "w": [
+        121.2460675,
+        3.37688547,
+        0.32572756,
+        0.38246779,
+        2.30364312,
+        0.98155279,
+        -1.22995621,
+        -1.11190992,
+        3.44598527,
+        0.40301479,
+        0.38246779,
+        -4.70736608,
+        4.65225879,
+        -252.12776781,
+        0.10912645,
+        2.66580565,
+        0.24424225,
+        0.65382559
+      ],
+      "ceiling": -3.1107010855078023,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        0.33789742,
+        4.89754205,
+        -0.2114452,
+        0.05385675,
+        2.44828551,
+        1.04209844,
+        0.42675199,
+        -1.94188421,
+        -9.29961759,
+        0.0,
+        14.42718795,
+        0.0
+      ],
+      "ceiling": -3.0962634328201566,
+      "count": 858
+    }
+  ],
+  "cal_fixed3": [
+    {
+      "library": [
+        "( ( floor - fast * 0.5 + slow * 0.5))",
+        "max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "max( min( pressure - floor, 1 - peak / 1) * slow, 0.5)",
+        "max( ( floor * pressure * spread * slow) - fast, 0.5)",
+        "max( abs( floor - fast * pressure * spread * slow), 0.5)"
+      ],
+      "w": [
+        -4.67105914,
+        6.8801243,
+        -1.19111876,
+        -1.0671994,
+        1.89137367,
+        0.81827979,
+        2.14870883,
+        1.17752047,
+        -0.70470276,
+        0.23188279,
+        0.0,
+        0.0,
+        0.23188279
+      ],
+      "ceiling": -3.00320780965625,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( ( pressure - floor) / 0.5, 0.5 * slow / 1)",
+        "max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "max( floor, min( peak, 0.5 * pressure - 0.5 * slow - 0.5))",
+        "min( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure, floor - 0.5 * peak + 0.5 * slow), 0.5)",
+        "max( min( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "min( max( pressure - floor, peak - floor) / 1 - queue, 0.5)",
+        "min( max( pressure - floor, peak - floor - queue * 0.5), 0.5)",
+        "max( max( pressure, peak - floor) / 1 - queue * 0.5, 0.5)",
+        "max( min( pressure - floor, 1 - queue * 0.5) / 0.5, 0.5)"
+      ],
+      "w": [
+        147.90173919,
+        4.96689264,
+        -0.30386647,
+        -0.0646651,
+        3.69727777,
+        0.85218072,
+        -0.46727532,
+        -1.50656419,
+        3.53648976,
+        -0.30579141,
+        -0.0646651,
+        -3.9732078,
+        5.44214131,
+        -304.57879962,
+        1.11218455,
+        1.65506798,
+        -0.16889031,
+        -0.48893229
+      ],
+      "ceiling": -3.2359122326399645,
+      "count": 858
+    },
+    {
+      "library": [
+        "max( floor - min( pressure, 1 - peak / 2 / 2), 0.5)",
+        "max( min( pressure * slow - floor, 0.5 * peak - floor), 0.5)",
+        "( min( pressure, peak - floor - 0.5 * spread) * 0.5)",
+        "max( floor - max( pressure, 1 - peak / 2 / 2), 0.5)"
+      ],
+      "w": [
+        -1.19930571,
+        5.87685107,
+        -1.28072995,
+        -0.62655089,
+        2.17568449,
+        0.98909804,
+        1.98154998,
+        -3.28791762,
+        -6.20763847,
+        0.0,
+        19.57910614,
+        0.0
+      ],
+      "ceiling": -3.0642687842259377,
+      "count": 858
+    }
+  ]
+}
