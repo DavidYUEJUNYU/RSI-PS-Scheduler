@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from collections import Counter
 from src.credit import (ROOT, ARMS, REPS, STEPS, TYPES, OnlineWriter, checked_adapter,
-                        queries, load, dump, save_csv, assert_same, check_codes, idof,
+                        queries, load, dump, assert_same, check_codes, idof,
                         Judge, Estimator, REFERENCE, grid, quality, preference, interventions)
 from src.grammar import GrammarWriter
 from src.credit_eval import changes

@@ -1,0 +1,172 @@
+{
+  "donor": "whole_0_5.json",
+  "model": "493f431e5559aac86d1ce92126c4b6577c9801f7d6816351db59deca5accf2a9",
+  "seed": 515211,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"syntax\",\"forbidden node Name idledt\"],\"rank_reversals\":0,\"valid\":8,\"violations\":4,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":199.3898,\"dv\":0.0115,\"e\":1804.3971}}}\nDiagnosis: The system is currently over-constrained by high alarm thresholds that lead to sacrifices of optimization gains. Adjustment: Lowering peak-to-floor ratios for early-stage congestion reduces these sacrifices without significantly impacting performance.\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"syntax\",\"forbidden node Name idledt\"],\"rank_reversals\":0,\"valid\":8,\"violations\":4,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":199.3898,\"dv\":0.0115,\"e\":1804.3971}}}\nDiagnosis: The system is currently over-constrained by high alarm thresholds that lead to sacrifices of optimization gains. Adjustment: Lowering peak-to-floor ratios for early-stage congestion reduces these sacrifices without significantly impacting performance.\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": false,
+  "identical_text": false,
+  "token_delta": -2,
+  "batch": {
+    "basis": [
+      {
+        "raw": " [abs(max(0, 1 - idle)), min(fill, 1)]",
+        "tokens": [
+          508,
+          3435,
+          8739,
+          7,
+          15,
+          11,
+          220,
+          16,
+          481,
+          27647,
+          5731,
+          1308,
+          81654,
+          11,
+          220,
+          16,
+          7252
+        ]
+      },
+      {
+        "raw": " min(1-abs(life-floor), abs(size)) * idle",
+        "tokens": [
+          1308,
+          7,
+          16,
+          96410,
+          2333,
+          1612,
+          79350,
+          701,
+          3647,
+          6856,
+          593,
+          353,
+          27647
+        ]
+      },
+      {
+        "raw": " [abs(idle) + min(wait, 5)]",
+        "tokens": [
+          508,
+          3435,
+          3724,
+          273,
+          8,
+          488,
+          1308,
+          64092,
+          11,
+          220,
+          20,
+          7252
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " ((peak - floor) / min(pressure, 1)) < 0.5 & ((queue / 16) > 500)",
+        "tokens": [
+          1781,
+          22792,
+          481,
+          6422,
+          8,
+          608,
+          1308,
+          1295,
+          673,
+          552,
+          11,
+          220,
+          16,
+          593,
+          366,
+          220,
+          15,
+          13,
+          20,
+          609,
+          1781,
+          4584,
+          608,
+          220,
+          16,
+          21,
+          8,
+          861,
+          220,
+          20,
+          15,
+          15,
+          8
+        ]
+      },
+      {
+        "raw": " (peak > floor) * ((fast + slow) / 100 - (pressure + max(queue)) / 16) / 100 < 0.5",
+        "tokens": [
+          320,
+          22792,
+          861,
+          6422,
+          8,
+          353,
+          1781,
+          9349,
+          488,
+          6301,
+          8,
+          608,
+          220,
+          16,
+          15,
+          15,
+          481,
+          320,
+          45974,
+          488,
+          1932,
+          34010,
+          593,
+          608,
+          220,
+          16,
+          21,
+          8,
+          608,
+          220,
+          16,
+          15,
+          15,
+          366,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      {
+        "raw": " min(peak / floor, 0.5)",
+        "tokens": [
+          1308,
+          7,
+          22792,
+          608,
+          6422,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  }
+}

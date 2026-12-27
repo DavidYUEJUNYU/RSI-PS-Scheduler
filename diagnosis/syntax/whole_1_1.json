@@ -1,0 +1,136 @@
+{
+  "donor": "whole_2_1.json",
+  "model": "a22029ad289dbf0b3f40cf5fab9664a6f0950e085e1ebad353539bdb221e56a5",
+  "seed": 515103,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The high-risk wait time exceeded the threshold of 50ms. This issue was identified as the root cause of excessive energy consumption despite optimization efforts.\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The high-risk wait time exceeded the threshold of 50ms. This issue was identified as the root cause of excessive energy consumption despite optimization efforts.\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": true,
+  "identical_text": false,
+  "token_delta": -12,
+  "batch": {
+    "basis": [
+      {
+        "raw": " max( wait, pressure) * min( fill, life)",
+        "tokens": [
+          1932,
+          7,
+          3783,
+          11,
+          7262,
+          8,
+          353,
+          1308,
+          7,
+          5155,
+          11,
+          2272,
+          8
+        ]
+      },
+      {
+        "raw": " min( late, pressure) * wait",
+        "tokens": [
+          1308,
+          7,
+          3309,
+          11,
+          7262,
+          8,
+          353,
+          3783
+        ]
+      },
+      {
+        "raw": " min( idle, fill + floor + life + size + late)",
+        "tokens": [
+          1308,
+          7,
+          27647,
+          11,
+          5155,
+          488,
+          6422,
+          488,
+          2272,
+          488,
+          1379,
+          488,
+          3309,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max( abs( pressure - floor - 0.5 * spread * fast), slow)",
+        "tokens": [
+          1932,
+          7,
+          3647,
+          7,
+          7262,
+          481,
+          6422,
+          481,
+          220,
+          15,
+          13,
+          20,
+          353,
+          8865,
+          353,
+          4937,
+          8,
+          11,
+          6301,
+          8
+        ]
+      },
+      {
+        "raw": " max( ( pressure - floor) / spread, 0.5 - peak / 1)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          7262,
+          481,
+          6422,
+          8,
+          608,
+          8865,
+          11,
+          220,
+          15,
+          13,
+          20,
+          481,
+          16162,
+          608,
+          220,
+          16,
+          8
+        ]
+      },
+      {
+        "raw": " min( floor + peak - pressure, 0.5)",
+        "tokens": [
+          1308,
+          7,
+          6422,
+          488,
+          16162,
+          481,
+          7262,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  }
+}

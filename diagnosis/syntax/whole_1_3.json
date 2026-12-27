@@ -1,0 +1,170 @@
+{
+  "donor": "whole_2_3.json",
+  "model": "a06f03679890eeddc5746361d98bcc459c46b6e2da0b451383c0adb2fe993a1d",
+  "seed": 515107,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":37.2963,\"dv\":0.0453,\"e\":1416.2113},\"alarm\":\"max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)\",\"error\":{\"pred\":[0.052,0.04,1.06],\"truth\":[0.062,0.326,0.0],\"x\":{\"fill\":0.875,\"floor\":0.875,\"idle\":0.0,\"late\":2.5,\"life\":1.0,\"pressure\":0.906,\"size\":1.0,\"wait\":0.0}},\"features\":[\"max( wait, pressure) * min( fill, life)\",\"min( pressure, floor - max( 0.5 - late, 0.5 * size * wait))\"],\"last_attempt\":{\"errors\":[\"zero variance\"],\"rank_reversals\":2,\"valid\":12,\"violations\":7,\"winner\":{\"dt\":37.2963,\"dv\":0.0453,\"e\":1416.2113},\"worst_constraint\":{\"dt\":81.4533,\"dv\":0.0453,\"e\":1419.6956}}}\nDiagnosis: The high-risk wait time (P95) was consistently above 50ms despite optimization efforts, leading to suboptimal performance.\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":37.2963,\"dv\":0.0453,\"e\":1416.2113},\"alarm\":\"max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)\",\"error\":{\"pred\":[0.052,0.04,1.06],\"truth\":[0.062,0.326,0.0],\"x\":{\"fill\":0.875,\"floor\":0.875,\"idle\":0.0,\"late\":2.5,\"life\":1.0,\"pressure\":0.906,\"size\":1.0,\"wait\":0.0}},\"features\":[\"max( wait, pressure) * min( fill, life)\",\"min( pressure, floor - max( 0.5 - late, 0.5 * size * wait))\"],\"last_attempt\":{\"errors\":[\"zero variance\"],\"rank_reversals\":2,\"valid\":12,\"violations\":7,\"winner\":{\"dt\":37.2963,\"dv\":0.0453,\"e\":1416.2113},\"worst_constraint\":{\"dt\":81.4533,\"dv\":0.0453,\"e\":1419.6956}}}\nDiagnosis: The high-risk wait time (P95) was consistently above 50ms despite optimization efforts, leading to suboptimal performance.\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": false,
+  "identical_text": false,
+  "token_delta": -14,
+  "batch": {
+    "basis": [
+      {
+        "raw": " max( min( idle, fill) * wait, floor - 0.5 + late * 0.5)",
+        "tokens": [
+          1932,
+          7,
+          1308,
+          7,
+          27647,
+          11,
+          5155,
+          8,
+          353,
+          3783,
+          11,
+          6422,
+          481,
+          220,
+          15,
+          13,
+          20,
+          488,
+          3309,
+          353,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( min( idle, fill) * wait, pressure * life)",
+        "tokens": [
+          1932,
+          7,
+          1308,
+          7,
+          27647,
+          11,
+          5155,
+          8,
+          353,
+          3783,
+          11,
+          7262,
+          353,
+          2272,
+          8
+        ]
+      },
+      {
+        "raw": " max( idle, fill) * min( life, size)",
+        "tokens": [
+          1932,
+          7,
+          27647,
+          11,
+          5155,
+          8,
+          353,
+          1308,
+          7,
+          2272,
+          11,
+          1379,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "tokens": [
+          1932,
+          7,
+          6422,
+          11,
+          1308,
+          7,
+          7262,
+          11,
+          16162,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          481,
+          7177,
+          353,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "tokens": [
+          1932,
+          7,
+          6422,
+          11,
+          1308,
+          7,
+          7262,
+          11,
+          16162,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          481,
+          7177,
+          353,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( floor, min( pressure, peak - floor) / 1 - queue * 0.5)",
+        "tokens": [
+          1932,
+          7,
+          6422,
+          11,
+          1308,
+          7,
+          7262,
+          11,
+          16162,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          481,
+          7177,
+          353,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  }
+}

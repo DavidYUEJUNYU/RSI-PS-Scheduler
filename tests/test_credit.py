@@ -100,3 +100,26 @@ class CreditTests(unittest.TestCase):
             self.assertEqual(len(load(ROOT/mode/'numeric.json')),45)
             for v in a['probes']:
                 if v['arm']=='fixed':self.assertEqual(v['on'],v['off'])
+
+    def test_diagnosis_rotation(self):
+        for mode in ('free','syntax'):
+            files=sorted((ROOT/'diagnosis'/mode).glob('*.json'))
+            self.assertEqual(len(files),45)
+            for f in files:
+                arm,rep,step=f.stem.split('_')
+                x=load(f)
+                self.assertEqual(x['donor'],f'{arm}_{(int(rep)+1)%3}_{step}.json')
+                d=ROOT/('credit' if mode=='free' else 'credit_syntax')/'rounds'
+                source=load(d/f.name)
+                self.assertEqual(x['model'],source['before'])
+                self.assertEqual(x['seed'],source['seed']+1)
+
+    def test_matched_counterfactuals(self):
+        rows=load(ROOT/'diagnosis'/'results.json')['details']
+        self.assertEqual(sum(r['condition']=='swap' for r in rows),90)
+        self.assertEqual(len(set((x['record'],x['condition'],x['mode']) for x in rows)),len(rows))
+        for r in rows:
+            self.assertEqual(r['original_metrics']['version'],r['original'])
+            self.assertEqual(r['control_metrics']['version'],r['control'])
+            self.assertLessEqual(len(r['control_grid']),16)
+            self.assertEqual(r['winner_diff'],r['original']!=r['control'])

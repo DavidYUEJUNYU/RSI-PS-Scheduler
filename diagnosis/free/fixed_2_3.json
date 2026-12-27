@@ -1,0 +1,183 @@
+{
+  "donor": "fixed_0_3.json",
+  "model": "f499b47270d799a28aa41ef66640cc34cf977bd4ee2738966283cdf93380a84e",
+  "seed": 515207,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"forbidden node Call\",\"forbidden node Call\"],\"rank_reversals\":1,\"valid\":9,\"violations\":2,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":171.7527,\"dv\":0.0705,\"e\":1422.0164}}}\nDiagnosis: The system is currently prioritizing high congestion alarms over learned scores due to low energy efficiency, despite penalties for delays and stalls being applied. Solution: Implementing stricter constraints on congestion alerts or improving energy models can enhance\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"forbidden node Call\",\"forbidden node Call\"],\"rank_reversals\":1,\"valid\":9,\"violations\":2,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":171.7527,\"dv\":0.0705,\"e\":1422.0164}}}\nDiagnosis: The system is currently prioritizing high congestion alarms over learned scores due to low energy efficiency, despite penalties for delays and stalls being applied. Solution: Implementing stricter constraints on congestion alerts or improving energy models can enhance\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": false,
+  "identical_text": false,
+  "token_delta": 5,
+  "batch": {
+    "basis": [
+      {
+        "raw": " max(1, idle + min(fill, floor) + wait/50)",
+        "tokens": [
+          1932,
+          7,
+          16,
+          11,
+          27647,
+          488,
+          1308,
+          81654,
+          11,
+          6422,
+          8,
+          488,
+          3783,
+          14,
+          20,
+          15,
+          8
+        ]
+      },
+      {
+        "raw": " [abs(idle), abs(fill), abs(floor), abs(life), abs(size), abs(late), wait]",
+        "tokens": [
+          508,
+          3435,
+          3724,
+          273,
+          701,
+          3647,
+          81654,
+          701,
+          3647,
+          87094,
+          701,
+          3647,
+          2333,
+          1612,
+          701,
+          3647,
+          6856,
+          701,
+          3647,
+          2333,
+          349,
+          701,
+          3783,
+          60
+        ]
+      },
+      {
+        "raw": " [abs(idle), abs(fill), abs(floor), abs(life), abs(size), late, wait]",
+        "tokens": [
+          508,
+          3435,
+          3724,
+          273,
+          701,
+          3647,
+          81654,
+          701,
+          3647,
+          87094,
+          701,
+          3647,
+          2333,
+          1612,
+          701,
+          3647,
+          6856,
+          701,
+          3309,
+          11,
+          3783,
+          60
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " (pressure - min(floor, fast)) > 0.5 || (slow - max(peak, floor)) < 0.5",
+        "tokens": [
+          320,
+          45974,
+          481,
+          1308,
+          87094,
+          11,
+          4937,
+          593,
+          861,
+          220,
+          15,
+          13,
+          20,
+          1369,
+          320,
+          35211,
+          481,
+          1932,
+          7,
+          22792,
+          11,
+          6422,
+          593,
+          366,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      {
+        "raw": " max(0, 1 - ((floor - min(floor, queue)) / (peak - min(floor, fast))))",
+        "tokens": [
+          1932,
+          7,
+          15,
+          11,
+          220,
+          16,
+          481,
+          1781,
+          30449,
+          481,
+          1308,
+          87094,
+          11,
+          7177,
+          593,
+          608,
+          320,
+          22792,
+          481,
+          1308,
+          87094,
+          11,
+          4937,
+          25759
+        ]
+      },
+      {
+        "raw": " max(peak - floor, fast / 20 - 1) < 0.5",
+        "tokens": [
+          1932,
+          7,
+          22792,
+          481,
+          6422,
+          11,
+          4937,
+          608,
+          220,
+          17,
+          15,
+          481,
+          220,
+          16,
+          8,
+          366,
+          220,
+          15,
+          13,
+          20
+        ]
+      }
+    ]
+  }
+}

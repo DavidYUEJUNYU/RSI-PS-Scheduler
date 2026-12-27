@@ -57,7 +57,7 @@ def arrow(pts,c=ink,dash=False):
         x,y=zip(*pts[:-1]);ax.plot(x,y,lw=1.45,ls='--' if dash else '-',color=c)
     ax.add_patch(FancyArrowPatch(pts[-2],pts[-1],mutation_scale=14,color=c,lw=1.6,arrowstyle='-|>',linestyle='--' if dash else '-'))
 fig,ax=canvas(358)
-box(12,259,190,83,purple,'#F2EEFC','本地语言模型',['当前参数与残差','上轮执行反馈'])
+box(30,259,172,83,purple,'#F2EEFC','本地语言模型',['当前参数与残差','上轮执行反馈'])
 box(264,259,190,83,purple,'#F2EEFC','诊断与编程',['生成三项预测特征','生成三段报警代码'])
 box(514,259,192,83,green,'#E6F7F2','代码检查',['检查变量和语法树','追加特征后重拟合'])
 arrow([(203,301),(263,301)],purple);arrow([(455,301),(513,301)],purple)
@@ -68,15 +68,15 @@ for i in range(4):
     for j in range(4):
         ax.add_patch(Rectangle((289+36*j,135+16*(3-i)),31,13,ec='white',lw=.6,
                 fc=ink if i+j==0 else '#8DC9C2' if i*j==0 else '#3B978F'))
-box(12,122,190,88,blue,'#ECF5FE','调度版本',['先检查各档约束','再比较单位能耗'])
+box(30,122,172,88,blue,'#ECF5FE','调度版本',['先检查各档约束','再比较单位能耗'])
 arrow([(262,164),(203,164)],blue)
-arrow([(107,211),(107,258)],blue)
+arrow([(116,211),(116,258)],blue)
 ax.text(122,233,'继承程序',color=blue,size=10,va='center')
 box(514,122,192,69,orange,'#FFF3E6','训练偏好',['固定搭档检验反转'])
 arrow([(455,156),(513,156)],orange)
 box(264,12,190,75,orange,'#FFF3E6','更新提案模型',['每轮至多两对','低秩分支更新两步'])
 arrow([(610,121),(610,49),(455,49)],orange)
-arrow([(263,49),(4,49),(4,309),(11,309)],orange,True)
+arrow([(263,49),(8,49),(8,301),(30,301)],orange,True)
 ax.text(128,66,'继承适配器',color=orange,ha='center',size=10)
 ax.text(527,65,'有可靠偏好',color=orange,ha='center',size=10)
 save(fig,4)
@@ -127,7 +127,9 @@ for ax,key,title in zip(axs,['rate','dt'],['回退比例  百分比','最差等�
     ax.set_title(title,color=ink,pad=8)
     ax.set_xticks(range(3),['起点','首轮','第三轮']);ax.set_ylim(0,max(vv)*1.19)
     if key=='dt':
-        ax.axhline(50,color=red,ls='--');ax.text(1,44,'50 毫秒上限',ha='center',color=red,size=10)
+        ax.axhline(50,color=red,ls='--',lw=1.6)
+        ax.text(1,43,'50 毫秒上限',ha='center',va='center',color=red,size=10.2,
+                bbox=dict(boxstyle='round,pad=.17',facecolor='white',edgecolor='none'))
 save(fig,7)
 fig,axs=plt.subplots(1,2,figsize=(7.2,4.02))
 fig.subplots_adjust(left=.095,right=.976,bottom=.18,top=.86,wspace=.31)
@@ -152,16 +154,16 @@ for ax,k,title in zip(axs,['e','dt'],['相对基线节能率  百分比','首词
     ax.set_ylim((-4,43) if k=='e' else (-10,90))
 fig.legend(*axs[1].get_legend_handles_labels(),loc='lower center',ncol=3,fontsize=10)
 save(fig,8)
-t5=[['方法','能耗','风险增量','等待增量','合格数']]
+t5=[['方法','能耗','风险增量','等待增量','版本数','合格数']]
 for k,name in [('base','最小负载'),('old_rsi','初版规则'),('feedback','二版编程'),('repair','二版修复'),('cross3','直接报警'),('rate','到达率'),('cal_plain3','去代码'),('cal_fixed3','冻结组'),('cal_whole3','整套组'),('cal_cross3','交叉组')]:
     x=f[k];bold='*' if k=='cal_cross3' else ''
-    t5.append([bold+name,('*' if k in ('cal_plain3','cal_cross3') else '')+'%.2f'%x['e'],
-               '%.3f'%x['dv'],'%.2f'%x['dt'],bold+str(x['ok'])+'份共'+str(x['n'])+'份'])
-t6=[['设置','训练对数','原提示变化','新提示变化','改变分发']]
+    t5.append([bold+{'cal_plain3':'原始观测','rate':'仅到达率'}.get(k,name),
+               ('*' if k in ('cal_plain3','cal_cross3') else '')+'%.2f'%x['e'],
+               '%.3f'%x['dv'],'%.2f'%x['dt'],str(x['n']),bold+str(x['ok'])])
+t6=[['设置','原样本数','原改写数','新改写数','有效对数','改派对数']]
 for k,name in [('free_whole','自由整套'),('free_cross','自由交叉'),('syntax_whole','语法整套'),('syntax_cross','语法交叉')]:
     x=q[k];b='*' if k=='syntax_cross' else ''
-    cell=lambda n,den:str(n)+'段共'+str(den)+'段'
-    t6.append([b+name,str(h[k]['pairs']),cell(x['changed'],x['total']),cell(x['probe_text'],x['probe_total']),
-               b+str(x['changed_pairs'])+'对共'+str(x['both'])+'对'])
-dump(out/'tables.json',dict(t5=[[3.2,3.0,3.,3.1,3.3],t5],t6=[[3.1,2.4,3.65,3.45,3.0],t6]))
+    assert x['probe_total']==18
+    t6.append([b+name,str(x['total']),str(x['changed']),str(x['probe_text']),str(x['both']),b+str(x['changed_pairs'])])
+dump(out/'tables.json',dict(t5=[[3.3,2.65,2.75,2.7,2.1,2.1],t5],t6=[[3.1,2.5,2.5,2.5,2.5,2.5],t6]))
 print('PASS 8 plots and tables 5,6')

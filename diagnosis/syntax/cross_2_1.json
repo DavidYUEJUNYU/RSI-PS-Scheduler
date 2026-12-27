@@ -1,0 +1,158 @@
+{
+  "donor": "cross_0_1.json",
+  "model": "f499b47270d799a28aa41ef66640cc34cf977bd4ee2738966283cdf93380a84e",
+  "seed": 515203,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The high congestion alarms are overriding optimized learning due to excessive P95 delays exceeding the limit. Adjusting these settings ensures that the router operates within performance constraints without sacrificing efficiency or stability.\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The high congestion alarms are overriding optimized learning due to excessive P95 delays exceeding the limit. Adjusting these settings ensures that the router operates within performance constraints without sacrificing efficiency or stability.\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": true,
+  "identical_text": false,
+  "token_delta": 7,
+  "batch": {
+    "basis": [
+      {
+        "raw": " max( idle * fill - life * size * late, 0.5)",
+        "tokens": [
+          1932,
+          7,
+          27647,
+          353,
+          5155,
+          481,
+          2272,
+          353,
+          1379,
+          353,
+          3309,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " min( idle, fill * ( 1 - floor + life - size))",
+        "tokens": [
+          1308,
+          7,
+          27647,
+          11,
+          5155,
+          353,
+          320,
+          220,
+          16,
+          481,
+          6422,
+          488,
+          2272,
+          481,
+          1379,
+          8,
+          8
+        ]
+      },
+      {
+        "raw": " min( idle + fill + floor + life + size, wait)",
+        "tokens": [
+          1308,
+          7,
+          27647,
+          488,
+          5155,
+          488,
+          6422,
+          488,
+          2272,
+          488,
+          1379,
+          11,
+          3783,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max( floor - fast, 0.5) * ( peak - floor + slow)",
+        "tokens": [
+          1932,
+          7,
+          6422,
+          481,
+          4937,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8,
+          353,
+          320,
+          16162,
+          481,
+          6422,
+          488,
+          6301,
+          8
+        ]
+      },
+      {
+        "raw": " max( min( pressure * peak - floor, 0.5 * slow - fast), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          1308,
+          7,
+          7262,
+          353,
+          16162,
+          481,
+          6422,
+          11,
+          220,
+          15,
+          13,
+          20,
+          353,
+          6301,
+          481,
+          4937,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " ( min( floor, queue * fast / 2) - pressure * 2)",
+        "tokens": [
+          320,
+          1308,
+          7,
+          6422,
+          11,
+          7177,
+          353,
+          4937,
+          608,
+          220,
+          17,
+          8,
+          481,
+          7262,
+          353,
+          220,
+          17,
+          8
+        ]
+      }
+    ]
+  }
+}

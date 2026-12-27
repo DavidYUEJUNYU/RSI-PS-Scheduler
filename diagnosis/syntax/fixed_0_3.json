@@ -1,0 +1,162 @@
+{
+  "donor": "fixed_1_3.json",
+  "model": "97440071ad67e067a5bec20bb96c12a30b452bd0f1ba487cf65fe52e35d921c8",
+  "seed": 515007,
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max( ( floor - fast * pressure * spread * slow), 0.5)\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[\"zero variance\"],\"rank_reversals\":0,\"valid\":12,\"violations\":0,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":null}}\nDiagnosis: The \"max( wait, pressure) * min( fill, life)\" feature was optimized to better predict energy consumption while considering delays and stall rates across classes, ensuring compliance with throughput constraints even under varying load conditions\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max( ( floor - fast * pressure * spread * slow), 0.5)\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[\"zero variance\"],\"rank_reversals\":0,\"valid\":12,\"violations\":0,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":null}}\nDiagnosis: The \"max( wait, pressure) * min( fill, life)\" feature was optimized to better predict energy consumption while considering delays and stall rates across classes, ensuring compliance with throughput constraints even under varying load conditions\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "identical_state": false,
+  "identical_text": false,
+  "token_delta": 0,
+  "batch": {
+    "basis": [
+      {
+        "raw": " max( abs( wait - pressure * life * size * fill), idle)",
+        "tokens": [
+          1932,
+          7,
+          3647,
+          7,
+          3783,
+          481,
+          7262,
+          353,
+          2272,
+          353,
+          1379,
+          353,
+          5155,
+          8,
+          11,
+          27647,
+          8
+        ]
+      },
+      {
+        "raw": " min( abs( fill - life * size * floor * pressure), 0.5)",
+        "tokens": [
+          1308,
+          7,
+          3647,
+          7,
+          5155,
+          481,
+          2272,
+          353,
+          1379,
+          353,
+          6422,
+          353,
+          7262,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( wait, pressure) * min( fill, life)",
+        "tokens": [
+          1932,
+          7,
+          3783,
+          11,
+          7262,
+          8,
+          353,
+          1308,
+          7,
+          5155,
+          11,
+          2272,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max( min( pressure, fast * spread * slow * floor * queue), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          1308,
+          7,
+          7262,
+          11,
+          4937,
+          353,
+          8865,
+          353,
+          6301,
+          353,
+          6422,
+          353,
+          7177,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( abs( floor * fast * pressure * spread) - 0.5, 0.5)",
+        "tokens": [
+          1932,
+          7,
+          3647,
+          7,
+          6422,
+          353,
+          4937,
+          353,
+          7262,
+          353,
+          8865,
+          8,
+          481,
+          220,
+          15,
+          13,
+          20,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          6422,
+          481,
+          4937,
+          353,
+          7262,
+          353,
+          8865,
+          353,
+          6301,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  }
+}
