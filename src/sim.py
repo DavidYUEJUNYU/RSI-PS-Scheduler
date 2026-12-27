@@ -50,9 +50,12 @@ def power(b, total_prompt):
 @lru_cache(None)
 def arrivals(scene, seed, seconds=60):
     """Shared arrival/length stream for mid and shift. Only group cutoffs change."""
-    rnd = random.Random(100000*SCENES.index('mid' if scene=='shift' else scene)+seed)
+    rnd = random.Random(100000*SCENES.index('mid' if scene=='shift' else 'burst' if scene=='flash' else scene)+seed)
     seq = []
-    blocks = [(0,20,4),(20,40,20),(40,60,4)] if scene=='burst' else [(0,60,dict(low=2,mid=8,high=12,shift=8)[scene])]
+    if scene=='flash':
+        blocks=[(0,22,4),(22,38,24),(38,60,4)]
+    else:
+        blocks = [(0,20,4),(20,40,20),(40,60,4)] if scene=='burst' else [(0,60,dict(low=2,mid=8,high=12,shift=8)[scene])]
     for start,stop,rate in blocks:
         t = start
         while True:
