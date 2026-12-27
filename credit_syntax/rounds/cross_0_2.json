@@ -1,0 +1,568 @@
+{
+  "arm": "cross",
+  "rep": 0,
+  "step": 2,
+  "seed": 515004,
+  "before": "3c54d8cee8de12ee71851ec2cf2a85c8261766df13501abfa93e9b02abc26a6b",
+  "after": "3c54d8cee8de12ee71851ec2cf2a85c8261766df13501abfa93e9b02abc26a6b",
+  "parent": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm",
+    "guard": "max( ( floor - fast * pressure * spread * slow), 0.5)"
+  },
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max( ( floor - fast * pressure * spread * slow), 0.5)\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[],\"rank_reversals\":0,\"valid\":16,\"violations\":8,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":169.1489,\"dv\":0.0599,\"e\":1421.38}}}\nExplain a specific change in one short sentence.",
+  "diagnosis": {
+    "raw": " The \"error\" field indicates high prediction errors (-0.198 vs -0.07). Adjustment: Increase the learning rate or regularization strength.",
+    "tokens": [
+      576,
+      330,
+      841,
+      1,
+      2070,
+      14807,
+      1550,
+      19639,
+      5975,
+      10293,
+      15,
+      13,
+      16,
+      24,
+      23,
+      6165,
+      481,
+      15,
+      13,
+      15,
+      22,
+      568,
+      91949,
+      25,
+      39633,
+      279,
+      6832,
+      4379,
+      476,
+      87294,
+      8170,
+      13
+    ]
+  },
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max( ( floor - fast * pressure * spread * slow), 0.5)\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[],\"rank_reversals\":0,\"valid\":16,\"violations\":8,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":169.1489,\"dv\":0.0599,\"e\":1421.38}}}\nDiagnosis: The \"error\" field indicates high prediction errors (-0.198 vs -0.07). Adjustment: Increase the learning rate or regularization strength.\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max( ( floor - fast * pressure * spread * slow), 0.5)\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[],\"rank_reversals\":0,\"valid\":16,\"violations\":8,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":169.1489,\"dv\":0.0599,\"e\":1421.38}}}\nDiagnosis: The \"error\" field indicates high prediction errors (-0.198 vs -0.07). Adjustment: Increase the learning rate or regularization strength.\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "batch": {
+    "basis": [
+      {
+        "raw": " idle * ( abs( floor - life) + late * wait)",
+        "tokens": [
+          27647,
+          353,
+          320,
+          3647,
+          7,
+          6422,
+          481,
+          2272,
+          8,
+          488,
+          3309,
+          353,
+          3783,
+          8
+        ]
+      },
+      {
+        "raw": " max( idle, min( fill, floor) - wait * late * pressure * size)",
+        "tokens": [
+          1932,
+          7,
+          27647,
+          11,
+          1308,
+          7,
+          5155,
+          11,
+          6422,
+          8,
+          481,
+          3783,
+          353,
+          3309,
+          353,
+          7262,
+          353,
+          1379,
+          8
+        ]
+      },
+      {
+        "raw": " max( ( floor - idle * life * pressure * size), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          6422,
+          481,
+          27647,
+          353,
+          2272,
+          353,
+          7262,
+          353,
+          1379,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          6422,
+          481,
+          4937,
+          353,
+          7262,
+          353,
+          8865,
+          353,
+          6301,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          6422,
+          481,
+          4937,
+          353,
+          7262,
+          353,
+          8865,
+          353,
+          6301,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      },
+      {
+        "raw": " max( ( floor - fast * pressure * spread * slow), 0.5)",
+        "tokens": [
+          1932,
+          7,
+          320,
+          6422,
+          481,
+          4937,
+          353,
+          7262,
+          353,
+          8865,
+          353,
+          6301,
+          8,
+          11,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  },
+  "parsed": {
+    "basis": [
+      {
+        "line": null
+      },
+      {
+        "line": "idle * ( abs( floor - life) + late * wait)"
+      },
+      {
+        "line": "max( idle, min( fill, floor) - wait * late * pressure * size)"
+      },
+      {
+        "line": "max( ( floor - idle * life * pressure * size), 0.5)"
+      }
+    ],
+    "guard": [
+      {
+        "line": null
+      },
+      {
+        "line": "max( ( floor - fast * pressure * spread * slow), 0.5)"
+      },
+      {
+        "line": "max( ( floor - fast * pressure * spread * slow), 0.5)"
+      },
+      {
+        "line": "max( ( floor - fast * pressure * spread * slow), 0.5)"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "row": 0,
+      "col": 0,
+      "version": "84fe78995880",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "version": "84fe78995880",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "version": "84fe78995880",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "version": "84fe78995880",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "version": "2d20a011adbc",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "version": "2d20a011adbc",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "version": "2d20a011adbc",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "version": "2d20a011adbc",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "version": "d52731a27666",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "version": "d52731a27666",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "version": "d52731a27666",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "version": "d52731a27666",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "version": "bda0643b2cc2",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "version": "bda0643b2cc2",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "version": "bda0643b2cc2",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "version": "bda0643b2cc2",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    }
+  ],
+  "interventions": [
+    {
+      "kind": "basis",
+      "left": 1,
+      "right": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    },
+    {
+      "kind": "basis",
+      "left": 1,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    },
+    {
+      "kind": "basis",
+      "left": 2,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    },
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    },
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    },
+    {
+      "kind": "guard",
+      "left": 2,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    }
+  ],
+  "preference": [],
+  "training": {
+    "start": [],
+    "finish": [],
+    "loss": [],
+    "grad_norm": []
+  },
+  "winning_cell": [
+    0,
+    0
+  ],
+  "leader": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm",
+    "guard": "max( ( floor - fast * pressure * spread * slow), 0.5)"
+  },
+  "weights": [
+    [
+      -0.62670946,
+      -0.05612055,
+      0.05167415
+    ],
+    [
+      0.67754892,
+      -0.01496862,
+      0.02970759
+    ],
+    [
+      -0.12405194,
+      0.00865581,
+      0.10996039
+    ],
+    [
+      -0.34649553,
+      0.16003559,
+      -0.51039818
+    ],
+    [
+      1.02623048,
+      0.07999324,
+      -0.00955799
+    ],
+    [
+      0.05127479,
+      0.00786096,
+      -0.05076503
+    ],
+    [
+      -0.02622945,
+      -0.00050094,
+      0.56725125
+    ],
+    [
+      0.00194803,
+      1.24268085,
+      0.00853967
+    ],
+    [
+      -0.0575482,
+      -0.15348726,
+      0.01711001
+    ]
+  ],
+  "feedback": {
+    "winner": {
+      "e": 1864.6285,
+      "dv": 0.0,
+      "dt": 0.0
+    },
+    "valid": 16,
+    "violations": 0,
+    "worst_constraint": null,
+    "errors": [],
+    "rank_reversals": 0
+  }
+}
