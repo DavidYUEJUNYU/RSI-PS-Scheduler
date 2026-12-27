@@ -217,13 +217,14 @@ def trajectory(src,j,arm,r,writer=None,replay=False):
     final=min((a for a in val if a['metrics']['ok']),key=lambda a:a['metrics']['e'])['policy']
     return dict(arm=arm,rep=r,validation=val,winner=final,adapter=h),records
 
-def generate(src,path=None,replay=False):
+def generate(src,path=None,replay=False,grammar=False):
     m=Estimator(REFERENCE)
     j=Judge(m)
     verify_fit()
     writer=None
     if not replay:
-        writer=OnlineWriter(path)
+        from .grammar import GrammarWriter
+        writer=(GrammarWriter if grammar else OnlineWriter)(path)
         dest=src/'model.json'
         if dest.exists():assert_same(writer.info,load(dest),dest)
         else:dump(dest,writer.info)

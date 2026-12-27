@@ -1,0 +1,416 @@
+{
+  "arm": "cross",
+  "rep": 1,
+  "step": 1,
+  "seed": 515102,
+  "before": "a22029ad289dbf0b3f40cf5fab9664a6f0950e085e1ebad353539bdb221e56a5",
+  "after": "a22029ad289dbf0b3f40cf5fab9664a6f0950e085e1ebad353539bdb221e56a5",
+  "parent": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm"
+  },
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nExplain a specific change in one short sentence.",
+  "diagnosis": {
+    "raw": " The current implementation fails to meet the constraint that P95 first-token wait should be <=50 ms across all traffic classes. The solution involves optimizing the routing algorithm to ensure compliance with these stringent performance requirements while",
+    "tokens": [
+      576,
+      1482,
+      8129,
+      14525,
+      311,
+      3367,
+      279,
+      21568,
+      429,
+      393,
+      24,
+      20,
+      1156,
+      34841,
+      3783,
+      1265,
+      387,
+      2651,
+      20,
+      15,
+      9829,
+      3941,
+      678,
+      9442,
+      6846,
+      13,
+      576,
+      6291,
+      17601,
+      73042,
+      279,
+      29058,
+      12111,
+      311,
+      5978,
+      8733,
+      448,
+      1493,
+      68999,
+      5068,
+      8502,
+      1393
+    ]
+  },
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The current implementation fails to meet the constraint that P95 first-token wait should be <=50 ms across all traffic classes. The solution involves optimizing the routing algorithm to ensure compliance with these stringent performance requirements while\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":96.275,\"dv\":0.0599,\"e\":1415.1999},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":null}\nDiagnosis: The current implementation fails to meet the constraint that P95 first-token wait should be <=50 ms across all traffic classes. The solution involves optimizing the routing algorithm to ensure compliance with these stringent performance requirements while\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "batch": {
+    "basis": [
+      {
+        "raw": " 0.01 * abs(fill) + 0.05 * abs(late)",
+        "tokens": [
+          220,
+          15,
+          13,
+          15,
+          16,
+          353,
+          3647,
+          81654,
+          8,
+          488,
+          220,
+          15,
+          13,
+          15,
+          20,
+          353,
+          3647,
+          2333,
+          349,
+          8
+        ]
+      },
+      {
+        "raw": " [(abs(idle) + abs(fill) + abs(floor) + abs(life) + abs(size)) * abs(wait) + abs(pressure)]",
+        "tokens": [
+          17826,
+          3435,
+          3724,
+          273,
+          8,
+          488,
+          3647,
+          81654,
+          8,
+          488,
+          3647,
+          87094,
+          8,
+          488,
+          3647,
+          2333,
+          1612,
+          8,
+          488,
+          3647,
+          6856,
+          593,
+          353,
+          3647,
+          64092,
+          8,
+          488,
+          3647,
+          1295,
+          673,
+          552,
+          7252
+        ]
+      },
+      {
+        "raw": " min(0.05*wait, 0.1) * base_model_coefficient + high_alarm_threshold * low_power_penalty",
+        "tokens": [
+          1308,
+          7,
+          15,
+          13,
+          15,
+          20,
+          9,
+          11489,
+          11,
+          220,
+          15,
+          13,
+          16,
+          8,
+          353,
+          2331,
+          5047,
+          31990,
+          5385,
+          488,
+          1550,
+          66286,
+          21858,
+          353,
+          3347,
+          20421,
+          82286
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max(peak - floor, 0) / 0.5",
+        "tokens": [
+          1932,
+          7,
+          22792,
+          481,
+          6422,
+          11,
+          220,
+          15,
+          8,
+          608,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      {
+        "raw": " 0 if sum([abs(peak - floor) * 10, queue, fast / 20, slow / 20]) > 5 else 1",
+        "tokens": [
+          220,
+          15,
+          421,
+          2629,
+          2561,
+          3435,
+          7,
+          22792,
+          481,
+          6422,
+          8,
+          353,
+          220,
+          16,
+          15,
+          11,
+          7177,
+          11,
+          4937,
+          608,
+          220,
+          17,
+          15,
+          11,
+          6301,
+          608,
+          220,
+          17,
+          15,
+          2467,
+          861,
+          220,
+          20,
+          770,
+          220,
+          16
+        ]
+      },
+      {
+        "raw": " ((abs(peak - floor) > 0.5) and (fast < 1 or slow < 1)) | (pressure < 0.5)",
+        "tokens": [
+          1781,
+          3435,
+          7,
+          22792,
+          481,
+          6422,
+          8,
+          861,
+          220,
+          15,
+          13,
+          20,
+          8,
+          323,
+          320,
+          9349,
+          366,
+          220,
+          16,
+          476,
+          6301,
+          366,
+          220,
+          16,
+          593,
+          760,
+          320,
+          45974,
+          366,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  },
+  "parsed": {
+    "basis": [
+      {
+        "line": null
+      },
+      {
+        "line": "0.01 * abs(fill) + 0.05 * abs(late)"
+      },
+      {
+        "error": "forbidden node List"
+      },
+      {
+        "error": "forbidden node Name base_model_coefficient"
+      }
+    ],
+    "guard": [
+      {
+        "line": null
+      },
+      {
+        "line": "max(peak - floor, 0) / 0.5"
+      },
+      {
+        "error": "forbidden node Call"
+      },
+      {
+        "error": "forbidden node BoolOp"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "row": 0,
+      "col": 0,
+      "version": "cbeee5d7d8f3",
+      "e": 1415.19994025,
+      "dv": 0.0599024,
+      "dt": 96.274962,
+      "ok": false
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "version": "61a2a1f764ef",
+      "e": 1537.0212255000001,
+      "dv": 0.0398518,
+      "dt": 42.097382,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "version": "d054614900fa",
+      "e": 1415.19994025,
+      "dv": 0.0599024,
+      "dt": 96.274962,
+      "ok": false
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "version": "d22509f05f59",
+      "e": 1537.0212255000001,
+      "dv": 0.0398518,
+      "dt": 42.097382,
+      "ok": true
+    }
+  ],
+  "interventions": [],
+  "preference": [],
+  "training": {
+    "start": [],
+    "finish": [],
+    "loss": [],
+    "grad_norm": []
+  },
+  "winning_cell": [
+    0,
+    1
+  ],
+  "leader": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm",
+    "guard": "max(peak - floor, 0) / 0.5"
+  },
+  "weights": [
+    [
+      -0.62670946,
+      -0.05612055,
+      0.05167415
+    ],
+    [
+      0.67754892,
+      -0.01496862,
+      0.02970759
+    ],
+    [
+      -0.12405194,
+      0.00865581,
+      0.10996039
+    ],
+    [
+      -0.34649553,
+      0.16003559,
+      -0.51039818
+    ],
+    [
+      1.02623048,
+      0.07999324,
+      -0.00955799
+    ],
+    [
+      0.05127479,
+      0.00786096,
+      -0.05076503
+    ],
+    [
+      -0.02622945,
+      -0.00050094,
+      0.56725125
+    ],
+    [
+      0.00194803,
+      1.24268085,
+      0.00853967
+    ],
+    [
+      -0.0575482,
+      -0.15348726,
+      0.01711001
+    ]
+  ],
+  "feedback": {
+    "winner": {
+      "e": 1537.0212,
+      "dv": 0.0399,
+      "dt": 42.0974
+    },
+    "valid": 4,
+    "violations": 2,
+    "worst_constraint": {
+      "e": 1415.1999,
+      "dv": 0.0599,
+      "dt": 96.275
+    },
+    "errors": [
+      "forbidden node List",
+      "forbidden node Name base_model_coefficient",
+      "forbidden node Call"
+    ],
+    "rank_reversals": 0
+  }
+}

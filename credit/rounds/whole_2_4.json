@@ -1,0 +1,493 @@
+{
+  "arm": "whole",
+  "rep": 2,
+  "step": 4,
+  "seed": 515208,
+  "before": "df6f03d38dfed32a8fbf5070eb74c03ed0a33025f0a77549201af93fad4f8c69",
+  "after": "493f431e5559aac86d1ce92126c4b6577c9801f7d6816351db59deca5accf2a9",
+  "parent": {
+    "features": [
+      "min(idle, fill) + wait/50"
+    ],
+    "score": "gain - 2 * delay - 2 * harm"
+  },
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"forbidden node List\",\"forbidden node List\"],\"rank_reversals\":0,\"valid\":8,\"violations\":3,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":86.4244,\"dv\":0.0705,\"e\":1405.703}}}\nExplain a specific change in one short sentence.",
+  "diagnosis": {
+    "raw": " The issue likely stemmed from excessive stall time leading to higher energy consumption than initially anticipated. Correction: By introducing a new feature that combines minimum idle capacity with wait time divided by fifty milliseconds, the algorithm effectively reduces unnecessary",
+    "tokens": [
+      576,
+      4265,
+      4363,
+      98518,
+      504,
+      26541,
+      42693,
+      882,
+      6388,
+      311,
+      5080,
+      4802,
+      15293,
+      1091,
+      15102,
+      29099,
+      13,
+      63069,
+      25,
+      3216,
+      31918,
+      264,
+      501,
+      4565,
+      429,
+      32411,
+      8028,
+      27647,
+      8654,
+      448,
+      3783,
+      882,
+      17779,
+      553,
+      32417,
+      30504,
+      11,
+      279,
+      12111,
+      13444,
+      25271,
+      25165
+    ]
+  },
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"forbidden node List\",\"forbidden node List\"],\"rank_reversals\":0,\"valid\":8,\"violations\":3,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":86.4244,\"dv\":0.0705,\"e\":1405.703}}}\nDiagnosis: The issue likely stemmed from excessive stall time leading to higher energy consumption than initially anticipated. Correction: By introducing a new feature that combines minimum idle capacity with wait time divided by fifty milliseconds, the algorithm effectively reduces unnecessary\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"alarm\":\"off\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[\"min(idle, fill) + wait/50\"],\"last_attempt\":{\"errors\":[\"forbidden node List\",\"forbidden node List\"],\"rank_reversals\":0,\"valid\":8,\"violations\":3,\"winner\":{\"dt\":33.7897,\"dv\":0.0705,\"e\":1403.4372},\"worst_constraint\":{\"dt\":86.4244,\"dv\":0.0705,\"e\":1405.703}}}\nDiagnosis: The issue likely stemmed from excessive stall time leading to higher energy consumption than initially anticipated. Correction: By introducing a new feature that combines minimum idle capacity with wait time divided by fifty milliseconds, the algorithm effectively reduces unnecessary\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "batch": {
+    "basis": [
+      {
+        "raw": " idle + max(floor, life) + wait/50",
+        "tokens": [
+          27647,
+          488,
+          1932,
+          87094,
+          11,
+          2272,
+          8,
+          488,
+          3783,
+          14,
+          20,
+          15
+        ]
+      },
+      {
+        "raw": " 1 + min(0.938, 0.875, 0.0, 3.0, 0.906, 0.938, 0.0) +",
+        "tokens": [
+          220,
+          16,
+          488,
+          1308,
+          7,
+          15,
+          13,
+          24,
+          18,
+          23,
+          11,
+          220,
+          15,
+          13,
+          23,
+          22,
+          20,
+          11,
+          220,
+          15,
+          13,
+          15,
+          11,
+          220,
+          18,
+          13,
+          15,
+          11,
+          220,
+          15,
+          13,
+          24,
+          15,
+          21,
+          11,
+          220,
+          15,
+          13,
+          24,
+          18,
+          23,
+          11,
+          220,
+          15,
+          13,
+          15,
+          8,
+          488
+        ]
+      },
+      {
+        "raw": " min(1 - idledt*100, floor) + wait/50",
+        "tokens": [
+          1308,
+          7,
+          16,
+          481,
+          877,
+          832,
+          83,
+          9,
+          16,
+          15,
+          15,
+          11,
+          6422,
+          8,
+          488,
+          3783,
+          14,
+          20,
+          15
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max(peak-floor*0.5, 0)",
+        "tokens": [
+          1932,
+          7,
+          22792,
+          79350,
+          9,
+          15,
+          13,
+          20,
+          11,
+          220,
+          15,
+          8
+        ]
+      },
+      {
+        "raw": " max(0.5 - floor, 0)",
+        "tokens": [
+          1932,
+          7,
+          15,
+          13,
+          20,
+          481,
+          6422,
+          11,
+          220,
+          15,
+          8
+        ]
+      },
+      {
+        "raw": " max(peak / 100 - floor / 100, 0.0)",
+        "tokens": [
+          1932,
+          7,
+          22792,
+          608,
+          220,
+          16,
+          15,
+          15,
+          481,
+          6422,
+          608,
+          220,
+          16,
+          15,
+          15,
+          11,
+          220,
+          15,
+          13,
+          15,
+          8
+        ]
+      }
+    ]
+  },
+  "parsed": {
+    "basis": [
+      {
+        "line": null
+      },
+      {
+        "line": "idle + max(floor, life) + wait/50"
+      },
+      {
+        "error": "syntax"
+      },
+      {
+        "error": "forbidden node Name idledt"
+      }
+    ],
+    "guard": [
+      {
+        "line": null
+      },
+      {
+        "line": "max(peak-floor*0.5, 0)"
+      },
+      {
+        "line": "max(0.5 - floor, 0)"
+      },
+      {
+        "line": "max(peak / 100 - floor / 100, 0.0)"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "row": 0,
+      "col": 0,
+      "version": "dcf596494351",
+      "e": 1403.43718425,
+      "dv": 0.070543,
+      "dt": 33.789677,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "version": "aacf06acbff8",
+      "e": 1409.1422687499999,
+      "dv": 0.070543,
+      "dt": 84.991837,
+      "ok": false
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "version": "b46bbdba04eb",
+      "e": 1804.3971445000002,
+      "dv": 0.0114738,
+      "dt": 199.389849,
+      "ok": false
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "version": "9a05bb6fb3e7",
+      "e": 1403.43718425,
+      "dv": 0.070543,
+      "dt": 33.789677,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "version": "df9c99535321",
+      "e": 1405.88722425,
+      "dv": 0.070543,
+      "dt": 33.789677,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "version": "882067bea475",
+      "e": 1409.91499825,
+      "dv": 0.070543,
+      "dt": 84.991837,
+      "ok": false
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "version": "8f62825458f5",
+      "e": 1803.8201167500001,
+      "dv": 0.0114738,
+      "dt": 199.389849,
+      "ok": false
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "version": "d1d1e9f6b133",
+      "e": 1405.88722425,
+      "dv": 0.070543,
+      "dt": 33.789677,
+      "ok": true
+    }
+  ],
+  "interventions": [
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 2,
+      "partners": [
+        0,
+        1
+      ],
+      "signs": [
+        1,
+        1
+      ],
+      "support": 2,
+      "reason": "stable",
+      "win": 1,
+      "lose": 2
+    },
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 3,
+      "partners": [
+        0,
+        1
+      ],
+      "signs": [
+        -1,
+        -1
+      ],
+      "support": 2,
+      "reason": "stable",
+      "win": 3,
+      "lose": 1
+    },
+    {
+      "kind": "guard",
+      "left": 2,
+      "right": 3,
+      "partners": [
+        0,
+        1
+      ],
+      "signs": [
+        -1,
+        -1
+      ],
+      "support": 2,
+      "reason": "stable",
+      "win": 3,
+      "lose": 2
+    }
+  ],
+  "preference": [
+    {
+      "kind": "guard",
+      "positive": 3,
+      "negative": 2
+    }
+  ],
+  "training": {
+    "start": [
+      [
+        -0.5744472742080688,
+        -0.5657966136932373
+      ]
+    ],
+    "finish": [
+      [
+        -0.5123313069343567,
+        -0.676142692565918
+      ]
+    ],
+    "loss": [
+      0.6931471824645996,
+      0.6233910918235779
+    ],
+    "grad_norm": [
+      0.7606658935546875,
+      0.9074682593345642
+    ]
+  },
+  "winning_cell": [
+    0,
+    0
+  ],
+  "leader": {
+    "features": [
+      "min(idle, fill) + wait/50"
+    ],
+    "score": "gain - 2 * delay - 2 * harm"
+  },
+  "weights": [
+    [
+      -0.62836933,
+      -0.05840386,
+      0.05511925
+    ],
+    [
+      0.68229935,
+      -0.00843398,
+      0.01984794
+    ],
+    [
+      -0.10733554,
+      0.03165069,
+      0.07526506
+    ],
+    [
+      -0.35493363,
+      0.14842822,
+      -0.49288466
+    ],
+    [
+      1.02737138,
+      0.08156265,
+      -0.01192596
+    ],
+    [
+      0.05112952,
+      0.00766112,
+      -0.0504635
+    ],
+    [
+      -0.026242,
+      -0.00051821,
+      0.56727731
+    ],
+    [
+      0.0027681,
+      1.24380892,
+      0.0068376
+    ],
+    [
+      -0.06555799,
+      -0.16450544,
+      0.03373454
+    ],
+    [
+      -0.04024633,
+      -0.05536241,
+      0.08353235
+    ]
+  ],
+  "feedback": {
+    "winner": {
+      "e": 1403.4372,
+      "dv": 0.0705,
+      "dt": 33.7897
+    },
+    "valid": 8,
+    "violations": 4,
+    "worst_constraint": {
+      "e": 1804.3971,
+      "dv": 0.0115,
+      "dt": 199.3898
+    },
+    "errors": [
+      "syntax",
+      "forbidden node Name idledt"
+    ],
+    "rank_reversals": 0
+  }
+}

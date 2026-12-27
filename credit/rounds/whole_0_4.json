@@ -1,0 +1,601 @@
+{
+  "arm": "whole",
+  "rep": 0,
+  "step": 4,
+  "seed": 515008,
+  "before": "97440071ad67e067a5bec20bb96c12a30b452bd0f1ba487cf65fe52e35d921c8",
+  "after": "d29fab12bb1827e807c04c8ca9eccf29dd922b3a7d1af589355fd9577cdaba74",
+  "parent": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm",
+    "guard": "max(abs(fast - slow) / 10, (peak - floor) / 100) < 0.5"
+  },
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max(abs(fast - slow) / 10, (peak - floor) / 100) < 0.5\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[\"syntax\",\"forbidden node List\",\"forbidden node Call\"],\"rank_reversals\":0,\"valid\":4,\"violations\":3,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":65.8419,\"dv\":0.0319,\"e\":1824.1578}}}\nExplain a specific change in one short sentence.",
+  "diagnosis": {
+    "raw": " The error indicates that there is an issue with parsing JSON or handling lists within the JSON input provided. This suggests a problem with either how the data was formatted or what was expected in the structure of the JSON being",
+    "tokens": [
+      576,
+      1465,
+      14807,
+      429,
+      1052,
+      374,
+      458,
+      4265,
+      448,
+      22314,
+      4718,
+      476,
+      11589,
+      11469,
+      2878,
+      279,
+      4718,
+      1946,
+      3897,
+      13,
+      1096,
+      13230,
+      264,
+      3491,
+      448,
+      2987,
+      1246,
+      279,
+      821,
+      572,
+      23126,
+      476,
+      1128,
+      572,
+      3601,
+      304,
+      279,
+      5944,
+      315,
+      279,
+      4718,
+      1660
+    ]
+  },
+  "queries": {
+    "basis": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max(abs(fast - slow) / 10, (peak - floor) / 100) < 0.5\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[\"syntax\",\"forbidden node List\",\"forbidden node Call\"],\"rank_reversals\":0,\"valid\":4,\"violations\":3,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":65.8419,\"dv\":0.0319,\"e\":1824.1578}}}\nDiagnosis: The error indicates that there is an issue with parsing JSON or handling lists within the JSON input provided. This suggests a problem with either how the data was formatted or what was expected in the structure of the JSON being\nWrite one new nonlinear product or interaction of at least two observations for regression. Variables: idle (1 if reference idle), fill (alternate occupancy), floor (minimum occupancy), life (remaining work fraction), size (prompt length fraction), late (exposed count divided by 4), wait (extra wait divided by 50), pressure (cluster occupancy).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline.",
+    "guard": "Optimize a 4-GPU router for energy per 1000 tokens. Every traffic class must complete, mean extra P95 first-token wait <=50 ms and late-gap increase <=0.5 percentage points per group. Your nonlinear feature will be added to a ridge model of energy, delay and stalls. A separate congestion alarm >=0.5 overrides learned scoring and uses least-load. High alarms sacrifice savings. Improve this system using its error and measured failures.\n{\"J_risk_wait\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"alarm\":\"max(abs(fast - slow) / 10, (peak - floor) / 100) < 0.5\",\"error\":{\"pred\":[-0.198,0.027,1.367],\"truth\":[-0.07,0.0,0.25],\"x\":{\"fill\":0.938,\"floor\":0.875,\"idle\":0.0,\"late\":3.0,\"life\":0.906,\"pressure\":0.938,\"size\":1.0,\"wait\":0.0}},\"features\":[],\"last_attempt\":{\"errors\":[\"syntax\",\"forbidden node List\",\"forbidden node Call\"],\"rank_reversals\":0,\"valid\":4,\"violations\":3,\"winner\":{\"dt\":0.0,\"dv\":0.0,\"e\":1864.6285},\"worst_constraint\":{\"dt\":65.8419,\"dv\":0.0319,\"e\":1824.1578}}}\nDiagnosis: The error indicates that there is an issue with parsing JSON or handling lists within the JSON input provided. This suggests a problem with either how the data was formatted or what was expected in the structure of the JSON being\nWrite a numeric congestion alarm relative to threshold 0.5. Protect against bursts while avoiding alarms under light traffic. Variables: pressure (cluster occupancy), peak (max occupancy), floor (min occupancy), queue (backlog divided by 16), fast (arrival rate over 1 second divided by 20), slow (rate over 5 seconds divided by 20), spread (occupancy range).\nComplete one short Python expression on a single line. Only use the named variables in this last task, decimal constants, abs, min, max, arithmetic + - * / and parentheses. No extra names or imports. End with newline."
+  },
+  "batch": {
+    "basis": [
+      {
+        "raw": " idle + max(0, -fill) + wait/50",
+        "tokens": [
+          27647,
+          488,
+          1932,
+          7,
+          15,
+          11,
+          481,
+          7559,
+          8,
+          488,
+          3783,
+          14,
+          20,
+          15
+        ]
+      },
+      {
+        "raw": " min(life, 100 - (wait + pressure)) * (-2) + max(idle, fill) * 3 + floor * (-1) + size * (-2) + late * 1 + wait *",
+        "tokens": [
+          1308,
+          2333,
+          1612,
+          11,
+          220,
+          16,
+          15,
+          15,
+          481,
+          320,
+          11489,
+          488,
+          7262,
+          593,
+          353,
+          10293,
+          17,
+          8,
+          488,
+          1932,
+          3724,
+          273,
+          11,
+          5155,
+          8,
+          353,
+          220,
+          18,
+          488,
+          6422,
+          353,
+          10293,
+          16,
+          8,
+          488,
+          1379,
+          353,
+          10293,
+          17,
+          8,
+          488,
+          3309,
+          353,
+          220,
+          16,
+          488,
+          3783,
+          353
+        ]
+      },
+      {
+        "raw": " max(idle, min(fill, floor)) * wait * pressure * size ** 2",
+        "tokens": [
+          1932,
+          3724,
+          273,
+          11,
+          1308,
+          81654,
+          11,
+          6422,
+          593,
+          353,
+          3783,
+          353,
+          7262,
+          353,
+          1379,
+          3070,
+          220,
+          17
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " max(abs((fast - slow) / 20) * 100, ((peak - floor) / 100)) < 0.5",
+        "tokens": [
+          1932,
+          30523,
+          1188,
+          9349,
+          481,
+          6301,
+          8,
+          608,
+          220,
+          17,
+          15,
+          8,
+          353,
+          220,
+          16,
+          15,
+          15,
+          11,
+          1781,
+          22792,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          15,
+          15,
+          593,
+          366,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      {
+        "raw": " max(abs(peak - floor) / 10, (pressure - floor) / 100) < 0.5",
+        "tokens": [
+          1932,
+          30523,
+          7,
+          22792,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          15,
+          11,
+          320,
+          45974,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          15,
+          15,
+          8,
+          366,
+          220,
+          15,
+          13,
+          20
+        ]
+      },
+      {
+        "raw": " min(1 if pressure > 0.5 else max(0.5, 0.5 - (peak - floor) / 100), 0.5)",
+        "tokens": [
+          1308,
+          7,
+          16,
+          421,
+          7262,
+          861,
+          220,
+          15,
+          13,
+          20,
+          770,
+          1932,
+          7,
+          15,
+          13,
+          20,
+          11,
+          220,
+          15,
+          13,
+          20,
+          481,
+          320,
+          22792,
+          481,
+          6422,
+          8,
+          608,
+          220,
+          16,
+          15,
+          15,
+          701,
+          220,
+          15,
+          13,
+          20,
+          8
+        ]
+      }
+    ]
+  },
+  "parsed": {
+    "basis": [
+      {
+        "line": null
+      },
+      {
+        "line": "idle + max(0, -fill) + wait/50"
+      },
+      {
+        "error": "syntax"
+      },
+      {
+        "line": "max(idle, min(fill, floor)) * wait * pressure * size ** 2"
+      }
+    ],
+    "guard": [
+      {
+        "line": null
+      },
+      {
+        "line": "max(abs((fast - slow) / 20) * 100, ((peak - floor) / 100)) < 0.5"
+      },
+      {
+        "line": "max(abs(peak - floor) / 10, (pressure - floor) / 100) < 0.5"
+      },
+      {
+        "line": "min(1 if pressure > 0.5 else max(0.5, 0.5 - (peak - floor) / 100), 0.5)"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "row": 0,
+      "col": 0,
+      "version": "b2f5a6a9a1cc",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "version": "f5a90251cde8",
+      "e": 1785.96434775,
+      "dv": 0.0764629,
+      "dt": 103.073235,
+      "ok": false
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "version": "ac2b9ae888a1",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "version": "be3bbcaacb6b",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "version": "bb5fceb8cafd",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "version": "40dd307e84b3",
+      "e": 1785.5873004999999,
+      "dv": 0.0764629,
+      "dt": 103.073235,
+      "ok": false
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "version": "141f64c1a24c",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "version": "3fc9b9349a21",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "version": "f2b5174c45f1",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "version": "2cc8df699e48",
+      "e": 1785.3933455000001,
+      "dv": 0.0764629,
+      "dt": 103.073235,
+      "ok": false
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "version": "8ec345bee65f",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "version": "fd27b41dea99",
+      "e": 1864.62852725,
+      "dv": 0.0,
+      "dt": 0.0,
+      "ok": true
+    }
+  ],
+  "interventions": [
+    {
+      "kind": "basis",
+      "left": 1,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signs": [
+        0,
+        -1,
+        0,
+        0
+      ],
+      "support": 1,
+      "reason": "thin"
+    },
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 2,
+      "partners": [
+        0,
+        1,
+        3
+      ],
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "support": 3,
+      "reason": "stable",
+      "win": 2,
+      "lose": 1
+    },
+    {
+      "kind": "guard",
+      "left": 1,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        3
+      ],
+      "signs": [
+        -1,
+        -1,
+        -1
+      ],
+      "support": 3,
+      "reason": "stable",
+      "win": 3,
+      "lose": 1
+    },
+    {
+      "kind": "guard",
+      "left": 2,
+      "right": 3,
+      "partners": [
+        0,
+        1,
+        3
+      ],
+      "signs": [
+        0,
+        0,
+        0
+      ],
+      "support": 0,
+      "reason": "tie"
+    }
+  ],
+  "preference": [
+    {
+      "kind": "guard",
+      "positive": 2,
+      "negative": 1
+    }
+  ],
+  "training": {
+    "start": [
+      [
+        -0.27298977971076965,
+        -0.5417822003364563
+      ]
+    ],
+    "finish": [
+      [
+        -0.24016399681568146,
+        -0.5533373951911926
+      ]
+    ],
+    "loss": [
+      0.6931471824645996,
+      0.6780040264129639
+    ],
+    "grad_norm": [
+      0.3093414306640625,
+      0.3274499773979187
+    ]
+  },
+  "winning_cell": [
+    0,
+    0
+  ],
+  "leader": {
+    "features": [],
+    "score": "gain - 2 * delay - 2 * harm",
+    "guard": "max(abs(fast - slow) / 10, (peak - floor) / 100) < 0.5"
+  },
+  "weights": [
+    [
+      -0.62670946,
+      -0.05612055,
+      0.05167415
+    ],
+    [
+      0.67754892,
+      -0.01496862,
+      0.02970759
+    ],
+    [
+      -0.12405194,
+      0.00865581,
+      0.10996039
+    ],
+    [
+      -0.34649553,
+      0.16003559,
+      -0.51039818
+    ],
+    [
+      1.02623048,
+      0.07999324,
+      -0.00955799
+    ],
+    [
+      0.05127479,
+      0.00786096,
+      -0.05076503
+    ],
+    [
+      -0.02622945,
+      -0.00050094,
+      0.56725125
+    ],
+    [
+      0.00194803,
+      1.24268085,
+      0.00853967
+    ],
+    [
+      -0.0575482,
+      -0.15348726,
+      0.01711001
+    ]
+  ],
+  "feedback": {
+    "winner": {
+      "e": 1864.6285,
+      "dv": 0.0,
+      "dt": 0.0
+    },
+    "valid": 12,
+    "violations": 3,
+    "worst_constraint": {
+      "e": 1785.9643,
+      "dv": 0.0765,
+      "dt": 103.0732
+    },
+    "errors": [
+      "syntax"
+    ],
+    "rank_reversals": 0
+  }
+}
