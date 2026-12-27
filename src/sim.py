@@ -132,6 +132,8 @@ class Device:
                 self.counts[g]+=1
                 self.recent=(g,dt,i)
                 delays.append(self.now+dt-t)
+                if getattr(self,'arrival_delay',None) is not None:
+                    self.arrival_delay[i]=self.now+dt-t
             else:
                 dt=decode(len(self.running),self.kv)
                 self.tick+=1
@@ -157,11 +159,13 @@ class Device:
             self.busy += dt
             self.now+=dt
 
-def simulate(policy, scene, seed, uniform=False, seconds=60, audit=None, router=None):
+def simulate(policy, scene, seed, uniform=False, seconds=60, audit=None, router=None, arrival_delay=None):
     """No reference to future arrivals or future lengths in the routing decision."""
     if policy!='rr' and not legal(policy):
         raise ValueError('illegal policy')
     cards=[Device() for _ in range(4)]
+    if arrival_delay is not None:
+        for c in cards:c.arrival_delay=arrival_delay
     thr=(sum(THR)/4,)*4 if uniform else THR
     delays,gaps,worst,events=storage=([],[],[0,None,None,[]],[])
     arr=arrivals(scene,seed,seconds)
