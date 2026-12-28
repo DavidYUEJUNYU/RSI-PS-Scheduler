@@ -1,0 +1,59 @@
+{
+  "751bbc009e4c": "base",
+  "5f911bb51eb9": [
+    "age",
+    "0 * seen"
+  ],
+  "d6c22feb425f": [
+    "age / (cost + 0.1)",
+    "0 * seen"
+  ],
+  "8be1f5a3ddd2": [
+    "min( age, cost * recent / demand + price / fill)",
+    "0 * seen"
+  ],
+  "4ad598d70d79": [
+    "age",
+    "( hits + fast / slow - load * 0.5)"
+  ],
+  "fc6a120495e4": [
+    "age",
+    "( ( gap + seen - value * hits + fast))"
+  ],
+  "c0d579d00057": [
+    "age",
+    "( hits + fast * slow - seen * ( 1))"
+  ],
+  "041104d5c3af": [
+    "min( age / fill, max( age - recent * price, 0.5 * age))",
+    "0 * seen"
+  ],
+  "5c617d164ebe": [
+    "age",
+    "( ( hits / fast - slow) * 1 + load)"
+  ],
+  "f280c08d0bc2": [
+    "age",
+    "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+  ],
+  "7ecb1acc2f08": [
+    "age",
+    "( hits + fast - slow) / ( load - fast)"
+  ],
+  "c708d2c6a788": [
+    "min( ( age / fill + recent / demand - price), age)",
+    "0 * seen"
+  ],
+  "1d2ca26beb12": [
+    "max( age / fill, ( age - recent * price) / 0.5)",
+    "0 * seen"
+  ],
+  "75b4f3411590": [
+    "age",
+    "min( ( gap / slow + fast / 1 - hits), 0.5)"
+  ],
+  "c7a2f278456f": [
+    "min( age, max( cost / recent, fill / burst) + demand - uses)",
+    "( ( fast / slow - 0.5) * value + hits)"
+  ]
+}

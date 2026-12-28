@@ -1,0 +1,60 @@
+{
+  "whole": {
+    "selected": 45,
+    "comparisons": 90,
+    "all": {
+      "loss": 14,
+      "tie": 25,
+      "win": 51
+    },
+    "novel": {
+      "loss": 14,
+      "tie": 25,
+      "win": 51
+    },
+    "repetitions": 10
+  },
+  "pooled": {
+    "selected": 47,
+    "comparisons": 94,
+    "all": {
+      "win": 55,
+      "tie": 26,
+      "loss": 13
+    },
+    "novel": {
+      "win": 55,
+      "tie": 26,
+      "loss": 13
+    },
+    "repetitions": 10
+  },
+  "distinct": {
+    "selected": 31,
+    "comparisons": 62,
+    "all": {
+      "win": 44,
+      "tie": 15,
+      "loss": 3
+    },
+    "novel": {
+      "win": 44,
+      "tie": 15,
+      "loss": 3
+    },
+    "repetitions": 10
+  },
+  "paired": {
+    "selected": 19,
+    "comparisons": 38,
+    "all": {
+      "tie": 13,
+      "win": 25
+    },
+    "novel": {
+      "tie": 13,
+      "win": 25
+    },
+    "repetitions": 9
+  }
+}

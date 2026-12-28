@@ -1,0 +1,156 @@
+{
+  "paired": {
+    "metrics": {
+      "accepted": 14,
+      "generated": 300,
+      "pairs": 16,
+      "rounds": 50,
+      "cells": 800,
+      "unique_paths": 283,
+      "updates": 13,
+      "inherited": 13
+    },
+    "updates_by_rep": [
+      0,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "support": {
+      "total": 300,
+      "repeat": 244,
+      "pooled_reversal": 56,
+      "distinct_reversal": 56,
+      "robust_reversal": 105,
+      "pooled_stable": 91,
+      "distinct_stable": 55,
+      "distinct_one": 68,
+      "robust_insufficient": 166,
+      "pooled_one": 32,
+      "pooled_tie": 121,
+      "distinct_tie": 121,
+      "robust_stable": 29
+    }
+  },
+  "fixed": {
+    "metrics": {
+      "accepted": 14,
+      "generated": 300,
+      "pairs": 0,
+      "rounds": 50,
+      "cells": 800,
+      "unique_paths": 288
+    },
+    "updates_by_rep": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "support": {
+      "total": 300,
+      "repeat": 244,
+      "pooled_reversal": 55,
+      "distinct_reversal": 55,
+      "robust_reversal": 98,
+      "pooled_stable": 96,
+      "distinct_stable": 62,
+      "distinct_one": 66,
+      "robust_insufficient": 169,
+      "pooled_one": 32,
+      "pooled_tie": 117,
+      "distinct_tie": 117,
+      "robust_stable": 33
+    }
+  },
+  "whole": {
+    "metrics": {
+      "updates": 38,
+      "inherited": 30,
+      "accepted": 15,
+      "generated": 300,
+      "pairs": 45,
+      "rounds": 50,
+      "cells": 800,
+      "unique_paths": 288
+    },
+    "updates_by_rep": [
+      2,
+      3,
+      4,
+      5,
+      4,
+      4,
+      1,
+      5,
+      5,
+      5
+    ],
+    "support": {
+      "total": 300,
+      "repeat": 239,
+      "pooled_reversal": 61,
+      "distinct_reversal": 61,
+      "robust_reversal": 107,
+      "pooled_stable": 96,
+      "distinct_stable": 55,
+      "distinct_one": 67,
+      "robust_insufficient": 162,
+      "pooled_one": 26,
+      "pooled_tie": 117,
+      "distinct_tie": 117,
+      "robust_stable": 31
+    }
+  },
+  "pooled": {
+    "metrics": {
+      "updates": 39,
+      "inherited": 30,
+      "accepted": 14,
+      "generated": 300,
+      "pairs": 48,
+      "rounds": 50,
+      "cells": 800,
+      "unique_paths": 287
+    },
+    "updates_by_rep": [
+      2,
+      4,
+      4,
+      5,
+      4,
+      4,
+      1,
+      5,
+      5,
+      5
+    ],
+    "support": {
+      "total": 300,
+      "repeat": 239,
+      "pooled_reversal": 59,
+      "distinct_reversal": 59,
+      "robust_reversal": 106,
+      "pooled_stable": 98,
+      "distinct_stable": 55,
+      "distinct_one": 69,
+      "robust_insufficient": 163,
+      "pooled_one": 26,
+      "pooled_tie": 117,
+      "distinct_tie": 117,
+      "robust_stable": 31
+    }
+  }
+}
