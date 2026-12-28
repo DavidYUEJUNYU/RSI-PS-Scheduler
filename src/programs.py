@@ -19,10 +19,12 @@ def clean(text):
     if not line or len(line)>220 or not line.isascii(): raise ValueError('empty or excessive line')
     return line
 @lru_cache(None)
-def compile_line(line,kind):
+def compile_line(line,kind,variables=None):
     if len(line)>220 or not line.isascii():raise ValueError('length')
     names=(('pressure','peak','floor','queue','fast','slow','spread') if kind=='guard'
            else FIELDS+(TARGETS if kind=='score' else ()))
+    if variables is not None:
+        names=variables
     try:tree=ast.parse(line,mode='eval')
     except (SyntaxError,ValueError):raise ValueError('syntax')
     if sum(1 for _ in ast.walk(tree))>75: raise ValueError('large tree')

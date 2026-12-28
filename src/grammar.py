@@ -8,8 +8,8 @@ NUM=(' 0.5',' 1',' 2')
 END='<stop>'
 
 class Allowed:
-    def __init__(self,kind,tok):
-        self.names=tuple(' '+s for s in NAMES[kind])
+    def __init__(self,kind,tok,names=None):
+        self.names=tuple(' '+s for s in (NAMES if names is None else names)[kind])
         keys=self.names+tuple(OPEN)+OPS+NUM+(',',')')
         self.codes={s:tuple(tok.encode(s,add_special_tokens=False)) for s in keys}
         self.codes[END]=(tok.eos_token_id,)
@@ -50,10 +50,10 @@ class Allowed:
                 if s in self.names:seen.add(s)
 
 class GrammarWriter(OnlineWriter):
-    def __init__(self,path):
+    def __init__(self,path,names=None):
         super().__init__(path)
         self.info['grammar']='two_observations_4ops_2calls_v1'
-        self.grammar={k:Allowed(k,self.token) for k in TYPES}
+        self.grammar={k:Allowed(k,self.token,names) for k in TYPES}
     def code(self,queries,seed):
         from transformers import LogitsProcessorList
         tok=self.token
