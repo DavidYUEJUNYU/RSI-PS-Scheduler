@@ -1,0 +1,2524 @@
+[
+  {
+    "policy": [
+      "min( ( life * fill / 1 - 2 * floor), 1)",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1833.626449835,
+      "risk": 0.04160084,
+      "scene": "low",
+      "metric": 1,
+      "sig": "b6238b91a30baaa5700bb79f"
+    }
+  },
+  {
+    "policy": [
+      "min( ( wait * life / 1 + 0.5 * late), 1)",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1835.512881506,
+      "risk": 0.1146921,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d5fb3bbc6b3ba6afd578398e"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill / 1 - 2 * floor), 1)",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1619.992634087,
+      "risk": 0.33315299,
+      "scene": "low",
+      "metric": 1,
+      "sig": "b66aef3f0ea190489fd0de4a"
+    }
+  },
+  {
+    "policy": [
+      "min( ( wait * life / 1 + 0.5 * late), 1)",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1625.555818329,
+      "risk": 0.61994048,
+      "scene": "low",
+      "metric": 1,
+      "sig": "77d94cc287b3f303da4126b0"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill, life / 2 - 2 * pressure / 1), 0.5)",
+      "( ( pressure / peak - 1) * 0.5 + 0.5)"
+    ],
+    "metric": {
+      "cost": 1700.624556581,
+      "risk": 0.33619367,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e811951d872bc42d14d3b945"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill, life / 2 - 2 * pressure / 1), 0.5)",
+      "max( ( peak / queue - floor / queue) * 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + size * pressure + late), 1)",
+      "( ( pressure / peak - 1) * 0.5 + 0.5)"
+    ],
+    "metric": {
+      "cost": 1700.624556581,
+      "risk": 0.33619367,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e811951d872bc42d14d3b945"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + size * pressure + late), 1)",
+      "max( ( peak / queue - floor / queue) * 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life * fill - late * life / 2), 0.5)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1410.617643229,
+      "risk": 1.04555633,
+      "scene": "low",
+      "metric": 1,
+      "sig": "25ff0fb3e16061a55843bed1"
+    }
+  },
+  {
+    "policy": [
+      "life + min( ( wait * 1 - 2 * pressure), 0.5)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1391.437064443,
+      "risk": 0.7775979,
+      "scene": "low",
+      "metric": 1,
+      "sig": "55d6f28bffe3817ec74ca5c9"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life * fill - late * life / 2), 0.5)",
+      "max( ( peak - floor) / queue * fast - spread, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life + min( ( wait * 1 - 2 * pressure), 0.5)",
+      "max( ( peak - floor) / queue * fast - spread, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 0.5 - pressure / 2), floor)",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1618.123284051,
+      "risk": 0.35669711,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "a3af34a961761bd7ea667aa9"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, size * 2 - fill * 2 - pressure), late)",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1644.41864846,
+      "risk": 0.73140201,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1a463dd290b984e3ee4eb87b"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 0.5 - pressure / 2), floor)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1573.803018076,
+      "risk": 0.46052204,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c25671cd43cb836a3d97a97a"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, size * 2 - fill * 2 - pressure), late)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1626.878418825,
+      "risk": 1.09213349,
+      "scene": "low",
+      "metric": 1,
+      "sig": "603718eefebe72c3eb21d647"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + size * pressure + late), 1)",
+      "max( ( peak - floor) / queue, 0.5 * floor / peak)"
+    ],
+    "metric": {
+      "cost": 1643.448392205,
+      "risk": 0.42143017,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c24f84e4133217caca228ca8"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + size * pressure + late), 1)",
+      "max( ( peak - floor) / pressure * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "max( ( peak - floor) / queue, 0.5 * floor / peak)"
+    ],
+    "metric": {
+      "cost": 1648.018090099,
+      "risk": 0.37544739,
+      "scene": "low",
+      "metric": 1,
+      "sig": "bafea25c6509873a972b029a"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "max( ( peak - floor) / pressure * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( peak - floor) / queue * fast - spread, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( peak - floor) / queue * fast - spread, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1566.533087432,
+      "risk": 0.48761128,
+      "scene": "low",
+      "metric": 1,
+      "sig": "becd30793f3abcf8a7429e33"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1619.368653239,
+      "risk": 0.57058334,
+      "scene": "low",
+      "metric": 1,
+      "sig": "7fba61c4ebc3867eae569599"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "min( ( pressure - queue * 1 / 2 / 1), 1)"
+    ],
+    "metric": {
+      "cost": 1427.902966687,
+      "risk": 0.93784587,
+      "scene": "low",
+      "metric": 1,
+      "sig": "83fad5c692f8d78417dc82cc"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "max( ( fast * spread - 1 + 1 / 1), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill - pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( pressure - queue * 1 / 2 / 1), 1)"
+    ],
+    "metric": {
+      "cost": 1428.620728503,
+      "risk": 1.07450135,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1ef6b6f81c6f89247e6b2f7b"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill - pressure - 1) * 1, 0.5) * 0.5",
+      "max( ( fast * spread - 1 + 1 / 1), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( peak - floor - 1 + fast - spread), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - fill * 1 / 1) * 0.5, 1)",
+      "max( ( peak - floor - 1 + fast - spread), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late + wait * 2 + pressure))",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1398.704943137,
+      "risk": 0.56730658,
+      "scene": "low",
+      "metric": 1,
+      "sig": "7df755634516bb9f0a5c8415"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late + wait * 2 + pressure))",
+      "max( min( fast - spread * 1 / 2 - 2, 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1392.052836627,
+      "risk": 0.79998151,
+      "scene": "low",
+      "metric": 1,
+      "sig": "f34900d247aa8a7c54cd7d91"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "max( min( fast - spread * 1 / 2 - 2, 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( wait - life * 2 / 1 + late), 1)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1615.456251057,
+      "risk": 0.4418727,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "5f9fb0659b183a011f2abec5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( fill - floor, 0.5 * life * size * late), pressure)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1605.701461106,
+      "risk": 0.67307667,
+      "scene": "low",
+      "metric": 1,
+      "sig": "21a8dfc330e23b4a0dfedfcd"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( wait - life * 2 / 1 + late), 1)",
+      "max( ( peak - floor) / 1 * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( fill - floor, 0.5 * life * size * late), pressure)",
+      "max( ( peak - floor) / 1 * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "max( ( peak - floor - queue / 1 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "min( ( peak - floor) * 2 / 2, 1)"
+    ],
+    "metric": {
+      "cost": 1444.400403648,
+      "risk": 1.21157359,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c4c6317d493b9171ece3b03f"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - life, 0.5 * wait) - pressure / 1)",
+      "max( ( peak - floor - queue / 1 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - life, 0.5 * wait) - pressure / 1)",
+      "min( ( peak - floor) * 2 / 2, 1)"
+    ],
+    "metric": {
+      "cost": 1444.564081227,
+      "risk": 1.10196568,
+      "scene": "low",
+      "metric": 1,
+      "sig": "260bf18958b5ee31cfb38150"
+    }
+  },
+  {
+    "policy": [
+      "min( life + ( late * 0.5) / 1, fill * 1)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1599.466622868,
+      "risk": 0.52853233,
+      "scene": "low",
+      "metric": 1,
+      "sig": "35a05f25f7d715eb82299d93"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - wait - pressure * 0.5 - 0.5))",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1727.013543619,
+      "risk": 0.38148764,
+      "scene": "low",
+      "metric": 1,
+      "sig": "727aa281f8981ddcd9df51f3"
+    }
+  },
+  {
+    "policy": [
+      "min( life + ( late * 0.5) / 1, fill * 1)",
+      "max( ( fast - slow - spread - queue * 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - wait - pressure * 0.5 - 0.5))",
+      "max( ( fast - slow - spread - queue * 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( life / pressure - 1, 0.5) * 0.5, 1)",
+      "max( ( peak - floor) / 2, 0.5 * slow / fast)"
+    ],
+    "metric": {
+      "cost": 1682.173780089,
+      "risk": 0.18872773,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "894e3ad398294e3114823fe6"
+    }
+  },
+  {
+    "policy": [
+      "min( max( life / pressure - 1, 0.5) * 0.5, 1)",
+      "max( ( pressure - queue * 2 / fast - spread), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( fill - floor, size - 1 / 1) * 1)",
+      "max( ( peak - floor) / 2, 0.5 * slow / fast)"
+    ],
+    "metric": {
+      "cost": 1678.370599998,
+      "risk": 0.1031032,
+      "scene": "low",
+      "metric": 1,
+      "sig": "5dee9e3f7ad8455af9728fb3"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( fill - floor, size - 1 / 1) * 1)",
+      "max( ( pressure - queue * 2 / fast - spread), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "( ( peak - floor) / 1) * 0.5"
+    ],
+    "metric": {
+      "cost": 1391.868981878,
+      "risk": 0.79998151,
+      "scene": "low",
+      "metric": 1,
+      "sig": "be545d78c7e6a1f71eea520a"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "( max( peak, floor * 2 - 2 * queue - 2))"
+    ],
+    "metric": {
+      "cost": 1420.02823167,
+      "risk": 0.86028695,
+      "scene": "low",
+      "metric": 1,
+      "sig": "9f364b8054ea28706b0e0280"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "( ( peak - floor) / 1) * 0.5"
+    ],
+    "metric": {
+      "cost": 1389.544533263,
+      "risk": 0.56761427,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c695e5f4e746cdf1ec8ef938"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "( max( peak, floor * 2 - 2 * queue - 2))"
+    ],
+    "metric": {
+      "cost": 1429.562226028,
+      "risk": 0.73335357,
+      "scene": "low",
+      "metric": 1,
+      "sig": "49c19e2094ce4745912b16f8"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill, life / 2 - 2 * pressure / 1), 0.5)",
+      "max( ( peak - floor) / 1 * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + life * floor - life), 1)",
+      "max( ( peak - floor) / 1 * 0.5, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill, life / 2 - 2 * pressure / 1), 0.5)",
+      "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+    ],
+    "metric": {
+      "cost": 1416.380990449,
+      "risk": 1.11053227,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1ee39b2db7ff2c0ab46c21b5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life * fill + life * floor - life), 1)",
+      "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+    ],
+    "metric": {
+      "cost": 1490.864573732,
+      "risk": 1.18778221,
+      "scene": "low",
+      "metric": 1,
+      "sig": "2c467a67ee4aa96a2504b0bd"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - life, 0.5 * wait) - pressure / 1)",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1836.923331961,
+      "risk": 0.11101993,
+      "scene": "burst",
+      "metric": 2,
+      "sig": "e96698ca7a1fb17281555436"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - life, 0.5 * wait) - pressure / 1)",
+      "max( ( peak - floor) / 2, 0.5 * 1 / 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1837.158963287,
+      "risk": 0.09438263,
+      "scene": "burst",
+      "metric": 2,
+      "sig": "f7b318806a68bf197b104a95"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "max( ( peak - floor) / 2, 0.5 * 1 / 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life + ( ( wait / 2) * 0.5 + 1)",
+      "max( ( peak - floor) / 2, 0.5 * 1 * 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life + ( ( wait / 2) * 0.5 + 1)",
+      "min( ( peak - floor / pressure * 2 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1389.110207191,
+      "risk": 0.75776238,
+      "scene": "low",
+      "metric": 1,
+      "sig": "73ee1bc58507222c478b759e"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( fill - floor * life + size * late), pressure)",
+      "max( ( peak - floor) / 2, 0.5 * 1 * 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( fill - floor * life + size * late), pressure)",
+      "min( ( peak - floor / pressure * 2 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1427.955871914,
+      "risk": 1.24844489,
+      "scene": "low",
+      "metric": 1,
+      "sig": "0d6542e45abbd8be64b7bde4"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "max( ( fast - slow - spread - queue * 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, min( fill, floor / 1 * size / 1 * late))",
+      "max( ( fast - slow - spread - queue * 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1383.100895658,
+      "risk": 0.76298677,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e4c718fe94141e637eaeabec"
+    }
+  },
+  {
+    "policy": [
+      "min( life, min( fill, floor / 1 * size / 1 * late))",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1415.820466721,
+      "risk": 1.08437132,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1fa0436924c7fce81ba11cde"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( fill - floor, size - 1 / 1) * 1)",
+      "( ( peak - floor) / pressure) * 1 + 0.5"
+    ],
+    "metric": {
+      "cost": 1792.864745159,
+      "risk": 0.12471806,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "2eee1bdbe332b131564ded72"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( fill - floor, size - 1 / 1) * 1)",
+      "max( ( peak - floor) / queue * 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( pressure * life - 2 + life) / 1, 1)",
+      "( ( peak - floor) / pressure) * 1 + 0.5"
+    ],
+    "metric": {
+      "cost": 1792.864745159,
+      "risk": 0.12471806,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "2eee1bdbe332b131564ded72"
+    }
+  },
+  {
+    "policy": [
+      "min( ( pressure * life - 2 + life) / 1, 1)",
+      "max( ( peak - floor) / queue * 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ],
+    "metric": {
+      "cost": 1391.035343501,
+      "risk": 0.5614627,
+      "scene": "low",
+      "metric": 1,
+      "sig": "3ddd6c8cbd57483729e5d6a0"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "max( ( pressure - peak + floor * 1 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ],
+    "metric": {
+      "cost": 1383.752789057,
+      "risk": 0.7568352,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1ef6e22f071e328b7c9aaec2"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "max( ( pressure - peak + floor * 1 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor) / 2, 0.5 * pressure * 1)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1386.047582542,
+      "risk": 0.79309807,
+      "scene": "low",
+      "metric": 1,
+      "sig": "662ba8c5c00e92c583a8116b"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor) / 2, 0.5 * pressure * 1)",
+      "max( min( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late + 1 / 1 / 1), 1)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1400.049291069,
+      "risk": 0.62879869,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "4411d011933b2778d2d6e98a"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late + 1 / 1 / 1), 1)",
+      "max( min( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1627.102836363,
+      "risk": 0.60827359,
+      "scene": "low",
+      "metric": 1,
+      "sig": "6968dbe3fa258534e5e44b70"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "max( ( queue * pressure / peak - 1) * fast, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, wait * 2 / 1 / 2 / 1), 1)",
+      "min( ( peak / queue - floor / queue * 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1631.066706425,
+      "risk": 0.44798484,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d23e1b29959fbfc4df12d295"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, wait * 2 / 1 / 2 / 1), 1)",
+      "max( ( queue * pressure / peak - 1) * fast, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "( pressure * queue / fast - 2 + fast)"
+    ],
+    "metric": {
+      "cost": 1421.079453186,
+      "risk": 0.91932725,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c6fededf4df5860e8ae3e705"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late) / pressure * fill - wait)",
+      "( pressure * queue / fast - 2 + fast)"
+    ],
+    "metric": {
+      "cost": 1434.363732221,
+      "risk": 1.18761322,
+      "scene": "low",
+      "metric": 1,
+      "sig": "30b426d263b9893e87289d7d"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1422.157022059,
+      "risk": 0.91932725,
+      "scene": "low",
+      "metric": 1,
+      "sig": "ca0b04c9a24414d22c928c29"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late) / pressure * fill - wait)",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1435.661129529,
+      "risk": 1.18761322,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e634583cd0dcc322a40d29f2"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - floor, 0.5 * pressure - wait - life))",
+      "( pressure * queue / fast - 2 + fast)"
+    ],
+    "metric": {
+      "cost": 1418.822074684,
+      "risk": 1.02375922,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d1a7cda6b2722680ea032489"
+    }
+  },
+  {
+    "policy": [
+      "max( floor, ( life - 1 + 0.5 * late * 2))",
+      "( pressure * queue / fast - 2 + fast)"
+    ],
+    "metric": {
+      "cost": 1418.464418058,
+      "risk": 1.27577493,
+      "scene": "low",
+      "metric": 1,
+      "sig": "236fbf494f97b3474c5b4335"
+    }
+  },
+  {
+    "policy": [
+      "abs( max( fill - floor, 0.5 * pressure - wait - life))",
+      "max( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( floor, ( life - 1 + 0.5 * late * 2))",
+      "max( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "( ( peak - floor) / queue * fast - spread)"
+    ],
+    "metric": {
+      "cost": 1463.168663265,
+      "risk": 0.98168807,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e31b49479e2e2413c8d5d234"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "max( peak - floor, 0.5 * ( fast - spread + fast))"
+    ],
+    "metric": {
+      "cost": 1487.206909245,
+      "risk": 1.11051605,
+      "scene": "low",
+      "metric": 1,
+      "sig": "7836324e112c763a0d715e32"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life, 1 - 0.5 * pressure * 1), 1)",
+      "( ( peak - floor) / queue * fast - spread)"
+    ],
+    "metric": {
+      "cost": 1482.502623002,
+      "risk": 1.18290887,
+      "scene": "low",
+      "metric": 1,
+      "sig": "868bdccb873753f8a7628ec3"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life, 1 - 0.5 * pressure * 1), 1)",
+      "max( peak - floor, 0.5 * ( fast - spread + fast))"
+    ],
+    "metric": {
+      "cost": 1503.498256117,
+      "risk": 1.21032989,
+      "scene": "low",
+      "metric": 1,
+      "sig": "f54f36a1aab74e43bc921c05"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, fill * 2 + late / 2 + wait), floor)",
+      "( pressure * queue / fast - 2 + fast)"
+    ],
+    "metric": {
+      "cost": 1386.358926468,
+      "risk": 0.90872025,
+      "scene": "low",
+      "metric": 1,
+      "sig": "be58a1158188a06a1a821e34"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, fill * 2 + late / 2 + wait), floor)",
+      "max( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late + wait * 2 + pressure))",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1398.287856492,
+      "risk": 0.57888602,
+      "scene": "low",
+      "metric": 1,
+      "sig": "3e3aec8c149e7c3783b83eb4"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1421.079453186,
+      "risk": 0.91932725,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c6fededf4df5860e8ae3e705"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - late + wait * 2 + pressure))",
+      "max( ( peak - floor + 2 * queue - 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "abs( ( life - floor) / size * pressure - wait)",
+      "max( ( peak - floor + 2 * queue - 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( wait / 2, pressure * 0.5) + 0.5 * floor)",
+      "max( ( fast - slow - spread / 2) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "max( ( fast - slow - spread / 2) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( wait / 2, pressure * 0.5) + 0.5 * floor)",
+      "max( ( floor * fast / 1 - peak * slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( wait / life * 1 / 2, 1 - 0.5), 0.5)",
+      "max( ( floor * fast / 1 - peak * slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, wait * 2 / 1 / 2 / 1), 1)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1619.368653239,
+      "risk": 0.57058334,
+      "scene": "low",
+      "metric": 1,
+      "sig": "7fba61c4ebc3867eae569599"
+    }
+  },
+  {
+    "policy": [
+      "max( min( life, wait * 2 / 1 / 2 / 1), 1)",
+      "max( ( fast + spread - 1) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 2 / 1 / 1), 0.5)",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ],
+    "metric": {
+      "cost": 1603.770375198,
+      "risk": 0.55603453,
+      "scene": "low",
+      "metric": 1,
+      "sig": "4896302aa20c2fa713e44218"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 2 / 1 / 1), 0.5)",
+      "max( ( fast + spread - 1) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill - floor, size * life / 1 / 1), wait)",
+      "max( ( fast - slow - spread / 2) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( min( fill - floor, size * life / 1 / 1), wait)",
+      "max( ( floor * fast / 1 - peak * slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill / pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1415.491846916,
+      "risk": 1.05785948,
+      "scene": "low",
+      "metric": 1,
+      "sig": "9f6484fbd22304409531facf"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill - pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1417.360333874,
+      "risk": 1.08437132,
+      "scene": "low",
+      "metric": 1,
+      "sig": "070869bfc873c060d4dad3bb"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill / pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1412.162833457,
+      "risk": 1.05189432,
+      "scene": "low",
+      "metric": 1,
+      "sig": "64c5ec1d8328f29c9b908692"
+    }
+  },
+  {
+    "policy": [
+      "max( ( fill - pressure - 1) * 1, 0.5) * 0.5",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1414.031312408,
+      "risk": 1.07840616,
+      "scene": "low",
+      "metric": 1,
+      "sig": "cce7dd2523ffc387083b216f"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "max( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( life / pressure - 1, 0.5) * 0.5, 1)",
+      "max( ( peak - floor + 2 * queue - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "max( ( peak - floor + queue + fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( life / pressure - 1, 0.5) * 0.5, 1)",
+      "max( ( peak - floor + queue + fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life + max( ( pressure / 1 - 1) * 1, 0.5)",
+      "max( ( peak - floor + 2 * queue - 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "max( ( peak - floor + 2 * queue - 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life + max( ( pressure / 1 - 1) * 1, 0.5)",
+      "max( ( peak - floor - queue - fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life / pressure - 1) * 1, 0.5) * 0.5",
+      "max( ( peak - floor - queue - fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1389.544533263,
+      "risk": 0.56761427,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c695e5f4e746cdf1ec8ef938"
+    }
+  },
+  {
+    "policy": [
+      "min( fill - ( life / size - 1 * late), 1)",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1481.902419193,
+      "risk": 1.35743698,
+      "scene": "low",
+      "metric": 1,
+      "sig": "9ca0dfc92cc3ec7462e09dfd"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late - pressure * 1 / 1), fill)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( fill - ( life / size - 1 * late), 1)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( size, fill * 2) / 1) - 0.5 * floor",
+      "( ( pressure / peak - 1) * 0.5 + 0.5)"
+    ],
+    "metric": {
+      "cost": 1700.624556581,
+      "risk": 0.33619367,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e811951d872bc42d14d3b945"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "( ( pressure / peak - 1) * 0.5 + 0.5)"
+    ],
+    "metric": {
+      "cost": 1700.624556581,
+      "risk": 0.33619367,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e811951d872bc42d14d3b945"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( size, fill * 2) / 1) - 0.5 * floor",
+      "max( ( peak - floor) / queue, 0.5 * floor / peak)"
+    ],
+    "metric": {
+      "cost": 1639.174284239,
+      "risk": 0.40085604,
+      "scene": "low",
+      "metric": 1,
+      "sig": "243439976d05dbf4050e09cc"
+    }
+  },
+  {
+    "policy": [
+      "min( life, max( late, wait - 2 * pressure / size + 1))",
+      "max( ( peak - floor) / queue, 0.5 * floor / peak)"
+    ],
+    "metric": {
+      "cost": 1641.094163662,
+      "risk": 0.35893729,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d52218240c8ba61c75d6a515"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1) - late * 2)",
+      "( ( pressure / peak - 1) * 0.5 + 0.5)"
+    ],
+    "metric": {
+      "cost": 1700.624556581,
+      "risk": 0.33619367,
+      "scene": "low",
+      "metric": 1,
+      "sig": "e811951d872bc42d14d3b945"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1) - late * 2)",
+      "max( ( peak - floor) / queue, 0.5 * floor / peak)"
+    ],
+    "metric": {
+      "cost": 1636.203978433,
+      "risk": 0.34121461,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c36501464c86cd5df34a8057"
+    }
+  },
+  {
+    "policy": [
+      "min( max( pressure * wait / 2 - 2, 2 * wait), wait)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( fill - floor * life + size * late), pressure)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( pressure * wait / 2 - 2, 2 * wait), wait)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1437.858404999,
+      "risk": 0.9852925,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1d2d3f623f9f298333956e15"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( fill - floor * life + size * late), pressure)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1427.258600149,
+      "risk": 1.29405139,
+      "scene": "low",
+      "metric": 1,
+      "sig": "a4aa5e95fab7266bc992035a"
+    }
+  },
+  {
+    "policy": [
+      "min( max( pressure * life / 1 - 2, life * pressure), life)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( max( pressure * life / 1 - 2, life * pressure), life)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1383.099693601,
+      "risk": 0.76298677,
+      "scene": "low",
+      "metric": 1,
+      "sig": "bd7dd5f457b98001bfa8ab88"
+    }
+  },
+  {
+    "policy": [
+      "min( ( pressure * life - 2 + life) / 1, 1)",
+      "max( min( fast * spread - slow * fast / 2, 0.5), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - late - pressure / 2 - 1), 0.5)",
+      "max( min( fast * spread - slow * fast / 2, 0.5), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( pressure * life - 2 + life) / 1, 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1383.099693601,
+      "risk": 0.76298677,
+      "scene": "low",
+      "metric": 1,
+      "sig": "bd7dd5f457b98001bfa8ab88"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - late - pressure / 2 - 1), 0.5)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1414.700911628,
+      "risk": 1.08437132,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d0af968e9677ae082b13dc52"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - pressure + 2 * pressure - 2), 0.5)",
+      "max( ( fast * spread - slow * fast / 2), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( pressure * life / 1 - 2))",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1383.099693601,
+      "risk": 0.76298677,
+      "scene": "low",
+      "metric": 1,
+      "sig": "bd7dd5f457b98001bfa8ab88"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - pressure + 2 * pressure - 2), 0.5)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1414.700911628,
+      "risk": 1.08437132,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d0af968e9677ae082b13dc52"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late + 1 / 1 / 1), 1)",
+      "max( min( fast * spread - slow * fast / 2, 0.5), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "( life * ( pressure * 0.5 / 1 - 2))",
+      "max( min( fast * spread - slow * fast / 2, 0.5), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - late + 1 / 1 / 1), 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1399.538483059,
+      "risk": 0.60778934,
+      "scene": "low",
+      "metric": 1,
+      "sig": "b2e0ee86580c4abeb516816b"
+    }
+  },
+  {
+    "policy": [
+      "( life * ( pressure * 0.5 / 1 - 2))",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1496.613543466,
+      "risk": 1.08795484,
+      "scene": "low",
+      "metric": 1,
+      "sig": "a535a0f38adc2b256b65f213"
+    }
+  },
+  {
+    "policy": [
+      "life + min( ( wait * 1 - 2 * pressure), 0.5)",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1389.079308476,
+      "risk": 0.7775979,
+      "scene": "low",
+      "metric": 1,
+      "sig": "3ae437395839afc5d02760ad"
+    }
+  },
+  {
+    "policy": [
+      "life + min( ( wait * 1 - 2 * pressure), 0.5)",
+      "( ( pressure / fast - 2 + fast) * queue)"
+    ],
+    "metric": {
+      "cost": 1389.926630006,
+      "risk": 0.76601847,
+      "scene": "low",
+      "metric": 1,
+      "sig": "10d99d697ff954b73a0c8e7e"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "( ( pressure * queue / fast - 2 + fast))"
+    ],
+    "metric": {
+      "cost": 1385.910162258,
+      "risk": 0.80519344,
+      "scene": "low",
+      "metric": 1,
+      "sig": "2aebca48b9ea5d8a84c52b90"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "( ( pressure / fast - 2 + fast) * queue)"
+    ],
+    "metric": {
+      "cost": 1386.50008378,
+      "risk": 0.79940372,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1cb91fd2adcd914d9f412d34"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 0.5 - pressure / 2), floor)",
+      "( ( peak - floor) / queue) * 1 / 1"
+    ],
+    "metric": {
+      "cost": 1618.029808936,
+      "risk": 0.30136393,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "4174bb92089db7781635fb49"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 0.5 - pressure / 2), floor)",
+      "max( ( fast - slow - spread / 2) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( wait - life * 2 / 1 + late), 1)",
+      "( ( peak - floor) / queue) * 1 / 1"
+    ],
+    "metric": {
+      "cost": 1625.045533804,
+      "risk": 0.25405909,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c92a052093582608142dd09e"
+    }
+  },
+  {
+    "policy": [
+      "max( abs( wait - life * 2 / 1 + late), 1)",
+      "max( ( fast - slow - spread / 2) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( floor - life) / size) * 1",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1383.099693601,
+      "risk": 0.76298677,
+      "scene": "low",
+      "metric": 1,
+      "sig": "bd7dd5f457b98001bfa8ab88"
+    }
+  },
+  {
+    "policy": [
+      "max( floor, min( size, late + wait * 0.5 / 1 * 1))",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1431.51883195,
+      "risk": 1.34038864,
+      "scene": "low",
+      "metric": 1,
+      "sig": "c1b0adf7f09f979687960c06"
+    }
+  },
+  {
+    "policy": [
+      "life - ( ( floor - life) / size) * 1",
+      "max( abs( floor - peak * 0.5 / 2 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( floor, min( size, late + wait * 0.5 / 1 * 1))",
+      "max( abs( floor - peak * 0.5 / 2 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor + 2 * late - 2), 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1414.700911628,
+      "risk": 1.08437132,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d0af968e9677ae082b13dc52"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor + 2 * late + 2), 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ],
+    "metric": {
+      "cost": 1404.319275115,
+      "risk": 1.2274372,
+      "scene": "low",
+      "metric": 1,
+      "sig": "b150fd5abde661e75d4819ce"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor + 2 * late - 2), 1)",
+      "max( ( peak - floor) / 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - floor + 2 * late + 2), 1)",
+      "max( ( peak - floor) / 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "max( ( peak - floor - queue / 1 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 2 / 1 / 1), 0.5)",
+      "max( ( peak - floor - queue / 1 / 1), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1833.34515922,
+      "risk": 0.10641569,
+      "scene": "burst",
+      "metric": 2,
+      "sig": "6e1f099585dd9208d17d5213"
+    }
+  },
+  {
+    "policy": [
+      "max( ( life - wait * 2 / 1 / 1), 0.5)",
+      "( ( peak - floor + queue + fast * 2))"
+    ],
+    "metric": {
+      "cost": 1832.045489773,
+      "risk": 0.16707175,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "c0422df87d099fb1de056ab9"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * 1 / 1))",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1382.228396383,
+      "risk": 0.76895194,
+      "scene": "low",
+      "metric": 1,
+      "sig": "0b1f6a0609419c37dd481d4b"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * 1 / 1))",
+      "max( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life - ( wait / 2 * 1 / 1), floor)",
+      "min( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1383.200484444,
+      "risk": 0.75540173,
+      "scene": "low",
+      "metric": 1,
+      "sig": "6bfbc467f6aebde8217f7d40"
+    }
+  },
+  {
+    "policy": [
+      "max( life - ( wait / 2 * 1 / 1), floor)",
+      "max( ( peak - floor) / 2, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life + ( late * 0.5) / 1, fill * 1)",
+      "max( pressure * queue, peak - floor - slow * fast)"
+    ],
+    "metric": {
+      "cost": 1416.113933011,
+      "risk": 1.00719756,
+      "scene": "low",
+      "metric": 1,
+      "sig": "61ef1ad0da42b9497485fcac"
+    }
+  },
+  {
+    "policy": [
+      "min( life + ( late * 0.5) / 1, fill * 1)",
+      "max( ( peak - floor + queue + fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( life, min( fill, floor / 1 * size / 1 * late))",
+      "max( pressure * queue, peak - floor - slow * fast)"
+    ],
+    "metric": {
+      "cost": 1419.231048183,
+      "risk": 1.05721954,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d187c9f7b935e0202733033a"
+    }
+  },
+  {
+    "policy": [
+      "min( life, min( fill, floor / 1 * size / 1 * late))",
+      "max( ( peak - floor + queue + fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "max( ( fast - slow) / 2, 0.5 * spread / fast)"
+    ],
+    "metric": {
+      "cost": 1508.017688844,
+      "risk": 0.48113679,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "77184bcafb6dc027b19cd6a2"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life + late + wait * 0.5 / 1), 0.5)",
+      "max( ( fast - slow) / 2, 0.5 * spread / fast)"
+    ],
+    "metric": {
+      "cost": 1512.791320527,
+      "risk": 0.62058788,
+      "scene": "burst",
+      "metric": 0,
+      "sig": "afe5ece47ceb87fdab1205bb"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "max( ( pressure - peak + floor * 1 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life + late + wait * 0.5 / 1), 0.5)",
+      "max( ( pressure - peak + floor * 1 - queue), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "max( ( peak - floor) / 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life + late + wait + pressure * 0.5), size)",
+      "max( ( peak - floor) / 1, 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1383.812871546,
+      "risk": 0.85081071,
+      "scene": "low",
+      "metric": 1,
+      "sig": "5922dcf0966e2ba025c9ea4f"
+    }
+  },
+  {
+    "policy": [
+      "min( ( life + late + wait + pressure * 0.5), size)",
+      "max( floor * pressure / 1, 0.5 * peak * fast)"
+    ],
+    "metric": {
+      "cost": 1411.982065022,
+      "risk": 1.08664968,
+      "scene": "low",
+      "metric": 1,
+      "sig": "d484ab2650e405f50bf69a25"
+    }
+  },
+  {
+    "policy": [
+      "life + ( ( floor - life) / 1) * 0.5",
+      "max( min( pressure - queue, peak - floor + 1 / 1), fast)"
+    ],
+    "metric": {
+      "cost": 1538.480919052,
+      "risk": 0.52772587,
+      "scene": "low",
+      "metric": 1,
+      "sig": "460e18c47d2490d7a503a86c"
+    }
+  },
+  {
+    "policy": [
+      "life + ( ( floor - life) / 1) * 0.5",
+      "max( ( peak - floor - queue - fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "max( min( pressure - queue, peak - floor + 1 / 1), fast)"
+    ],
+    "metric": {
+      "cost": 1538.480919052,
+      "risk": 0.52772587,
+      "scene": "low",
+      "metric": 1,
+      "sig": "460e18c47d2490d7a503a86c"
+    }
+  },
+  {
+    "policy": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "max( ( peak - floor - queue - fast + slow), 0.5)"
+    ],
+    "metric": {
+      "cost": 1846.217361684,
+      "risk": 0.0,
+      "scene": "mid",
+      "metric": 4,
+      "sig": "50850955a4b18239e4b93cf5"
+    }
+  }
+]
