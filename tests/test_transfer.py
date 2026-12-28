@@ -2,7 +2,8 @@ import unittest
 from collections import OrderedDict
 from src.attribution import key,compare,summarize,contrasts,preferences,select
 from src.domains import stream,START,parse,evaluate,SCENARIOS
-from src.transfer import compare_records,Grid
+from src.transfer import compare_records
+from src.ledger import Budget,MissDebt,one,pick
 
 def cell(a,b,sig,risk=0.):
     return {k:dict(sig=sig,cost=v,risk=risk,scene='x',metric=0)
@@ -56,6 +57,35 @@ class Attribution(unittest.TestCase):
         self.assertEqual(parse('cache','basis','age * cost')((2.,0.,3.)),6.)
         for term in ('price','(lambda: 1)()','fast.__class__'):
             with self.assertRaises(ValueError):parse('gpu','guard',term)
+    def test_group_credit_does_not_move(self):
+        b=Budget(2)
+        b.credit=[1.,3.]
+        self.assertFalse(b.available([2,0]))
+        self.assertTrue(b.available([1,0]))
+        b.spent[0]=1
+        self.assertFalse(b.available([.01,0]))
+    def test_shadow_lru_does_not_erase_debt(self):
+        d=MissDebt()
+        self.assertFalse(d(2,False,0))
+        self.assertTrue(d(2,False,1))
+        self.assertTrue(d(2,True,2))
+        self.assertFalse(d(3,True,3))
+    def test_no_debt_for_reference(self):
+        for sc in SCENARIOS['cache']:
+            x=one('cache',{'overlay':START['cache']},sc,2855)
+            self.assertEqual(x,evaluate('cache','base',sc,2855))
+    def test_no_op_bypass(self):
+        d=one('gpu',{'overlay':['life','1 + peak']},'low',2888)
+        self.assertEqual(d,evaluate('gpu','base','low',2888))
+    def test_calibration_blocks_cheap_tail(self):
+        from src.experiment import idof
+        names=('paired','fixed','whole','pooled','manual')
+        groups={n:['fast'] for n in names}
+        groups.update({n+'_safe':['safe'] for n in names})
+        groups['base']=['base']
+        rows={idof(k):[dict(cost=v,scene='main',limits=[2 if k=='fast' and i==0 else 0],behavior='x')
+                       for i in range(10)] for k,v in [('base',5),('fast',2),('safe',3)]}
+        self.assertEqual(pick(groups,rows)['paired']['winner']['policy'],'safe')
     def test_independent_lru(self):
         for sc in SCENARIOS['cache']+('drift','longscan'):
             trace,cost=stream(sc,2222)
