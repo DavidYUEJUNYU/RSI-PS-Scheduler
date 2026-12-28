@@ -101,7 +101,7 @@ def stream(sc,seed):
         trace.append(keys[j])
     return tuple(trace),tuple(prices)
 
-def cache(pol,sc,seed):
+def cache(pol,sc,seed,ledger=None):
     if pol=='base':pol=START['cache']
     rank,alarm=(parse('cache',role,line) for role,line in zip(('basis','guard'),pol))
     trace,cost=stream(sc,seed)
@@ -110,12 +110,19 @@ def cache(pol,sc,seed):
     choices=[]
     for i,k in enumerate(trace):
         hit=k in slots
+        restrict=False
+        if ledger is not None:
+            restrict=ledger(k,hit,i)
         if hit:choices.append(96) # hit
         else:
             miss+=1
             penalty+=cost[k]
             if len(slots)<12:
                 choices.append(97);slots[k]=i
+            elif restrict:
+                victim=min(slots,key=last.__getitem__)
+                choices.append(victim)
+                del slots[victim];slots[k]=i
             else:
                 freq=sum(past)/len(past)
                 skip=alarm((min(1,(i-last[k])/64),history[k]/8,cost[k]/12,
