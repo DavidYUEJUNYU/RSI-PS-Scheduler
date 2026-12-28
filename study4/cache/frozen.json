@@ -1,0 +1,1687 @@
+[
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 0,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "260ba7faf1d0345efcb35f7a80a91ad6ed5d2c13cf46dea1c9d067d4b581cffb",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 0,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast - slow) / ( load - fast)"
+      ]
+    ],
+    "adapter": "cbbd409efa36e8899d2be5c68ee6dc077da0aa2ee15d215470fa49e27254e974",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.754720052,
+        "risk": -0.0,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "3867f95d50ba4c84f31854b1"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast - slow) / ( load - fast)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 0,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast - slow) / ( load - fast)"
+      ]
+    ],
+    "adapter": "e8ed99afaea54432ef7bbebef92e2607a2f27017888c62ee9b0632a92abedc8b",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.754720052,
+        "risk": -0.0,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "3867f95d50ba4c84f31854b1"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast - slow) / ( load - fast)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 0,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "5b5072bd26ca412b0a6a6bfcf1a60ec42052896721f80ed372d745830e350927",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 1,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits - ( fast * slow * load + fast))"
+      ]
+    ],
+    "adapter": "e6582a75dff8b1598edfc13486ba4556c00048b2ae9bcb217415a57bbfa5142f",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.730021159,
+        "risk": 0.99283854,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5538d29e6b3bcdae2bd7d7d8"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 1,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "cf1e0fac71ff4b51f8ac3c4cd9be5eb8ecade9376b553e27bcda47d14bbacee3",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 1,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits - ( fast * slow * load + fast))"
+      ]
+    ],
+    "adapter": "af3c370dd22a900788ffa6e96ad346daddfaf096f5be633f49640e60c0efee65",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.730021159,
+        "risk": 0.99283854,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5538d29e6b3bcdae2bd7d7d8"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 1,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits - ( fast * slow * load + fast))"
+      ]
+    ],
+    "adapter": "1b8abb79d16396c6e108b1723fecfaab06a6824807684fcf18533cd577081216",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.730021159,
+        "risk": 0.99283854,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5538d29e6b3bcdae2bd7d7d8"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 2,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age, cost * recent / demand + price / fill)",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "781c02bd02411236a1293822f0f5fc974050174a8f547737e9050f1e8ff6a525",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.11393229,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "29c5a0dff405f24185f9cdc5"
+      }
+    ],
+    "winner": [
+      "min( age, cost * recent / demand + price / fill)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 2,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age, cost * recent / demand + price / fill)",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "7ba5dabbcfdc5cc8dbca082a482e9977a8927104deb81330fb4676a07764e075",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.11393229,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "29c5a0dff405f24185f9cdc5"
+      }
+    ],
+    "winner": [
+      "min( age, cost * recent / demand + price / fill)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 2,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age, cost * recent / demand + price / fill)",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "34acb8f4bfd01e378c7de35320671cc419646e772304e538117a373c820d9e86",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.11393229,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "29c5a0dff405f24185f9cdc5"
+      }
+    ],
+    "winner": [
+      "min( age, cost * recent / demand + price / fill)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 2,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age, cost * recent / demand + price / fill)",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "87efeaef567cbc0a047a4f445e0837fea94ba3cb848f4c98594c80b323ceb99d",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.11393229,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "29c5a0dff405f24185f9cdc5"
+      }
+    ],
+    "winner": [
+      "min( age, cost * recent / demand + price / fill)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 3,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast / slow - load * 0.5)"
+      ]
+    ],
+    "adapter": "688b0955bb3c7703a0550ff292d3ed38bdbe76f9de457e4bf437b584ec5d7f30",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.17903646,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "7bdf5bb23ef5a23670d3008c"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast / slow - load * 0.5)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 3,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast / slow - load * 0.5)"
+      ]
+    ],
+    "adapter": "417b1fd19de8e6a95e430adcc813ea41b5484094c60ba8132e07f079f69cd49a",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.17903646,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "7bdf5bb23ef5a23670d3008c"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast / slow - load * 0.5)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 3,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast / slow - load * 0.5)"
+      ]
+    ],
+    "adapter": "3e7d53c9bc280f50758e70086ea661d1004cbf5e97588315c402e0b089720edd",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.17903646,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "7bdf5bb23ef5a23670d3008c"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast / slow - load * 0.5)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 3,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast / slow - load * 0.5)"
+      ]
+    ],
+    "adapter": "c9dd45c7169e15dc7b2d7763c9fa69bf6612f5e424b9fe595be448bd0f94f2cc",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.776855469,
+        "risk": 0.17903646,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "7bdf5bb23ef5a23670d3008c"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast / slow - load * 0.5)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 4,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( gap + seen - value * hits + fast))"
+      ],
+      [
+        "min( age / ( uses + 1) * 2, age * fill)",
+        "( ( gap + seen - value * hits + fast))"
+      ]
+    ],
+    "adapter": "6bd8129774fc1fa2dd18497d6f55dbcecfc8a09347f032bdd43d6fdcff8ab8e5",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.544637044,
+        "risk": 0.37434896,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "7113d77416608f5903a70247"
+      },
+      {
+        "cost": 1.561319987,
+        "risk": 0.35807292,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "10da92dfb3c7575cd2102c7c"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( gap + seen - value * hits + fast))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 4,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( ( age / fill + recent / demand - price), age)",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "a79dd74ee1bc31cd3b2fee813c970f49df6d761d90ed77fff4a269d8e100ff98",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.788330078,
+        "risk": 0.45572917,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "70f036c8b4cfeb237023fcde"
+      }
+    ],
+    "winner": [
+      "min( ( age / fill + recent / demand - price), age)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 4,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( gap + seen - value * hits + fast))"
+      ]
+    ],
+    "adapter": "4a8e8dff707b5a11f0d1d2e03824fece36873c0eba621142fe12d87747108ed9",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.544637044,
+        "risk": 0.37434896,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "7113d77416608f5903a70247"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( gap + seen - value * hits + fast))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 4,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( gap + seen - value * hits + fast))"
+      ]
+    ],
+    "adapter": "8d7a19ff57a98891c871bc78f822bd4a8f2e451ae90b6ca839c8d0e38edaa731",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.544637044,
+        "risk": 0.37434896,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "7113d77416608f5903a70247"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( gap + seen - value * hits + fast))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 5,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast * slow - seen * ( 1))"
+      ]
+    ],
+    "adapter": "75371b0709f50f4587a9f02a3b59fc35088917960cbd85adc5dd299c70a7fec4",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.688802083,
+        "risk": 0.84635417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9762a52a98f7ccd9271ac9af"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast * slow - seen * ( 1))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 5,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast * slow - seen * ( 1))"
+      ]
+    ],
+    "adapter": "cdfa1c7f4c810846c2d399453355fa9d7d8ac8aa466b9bcac205cb9f729ace1b",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.688802083,
+        "risk": 0.84635417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9762a52a98f7ccd9271ac9af"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast * slow - seen * ( 1))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 5,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast * slow - seen * ( 1))"
+      ]
+    ],
+    "adapter": "1e8087e00681dd72f0daec9233d4c4ecbbcfdb7fb013f46c9b6be4ce505d4444",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.688802083,
+        "risk": 0.84635417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9762a52a98f7ccd9271ac9af"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast * slow - seen * ( 1))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 5,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( hits + fast * slow - seen * ( 1))"
+      ]
+    ],
+    "adapter": "8f09139653cfcef561ce673cddb10cffb9649efe06f954420aac559a8bb94a0f",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.688802083,
+        "risk": 0.84635417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9762a52a98f7ccd9271ac9af"
+      }
+    ],
+    "winner": [
+      "age",
+      "( hits + fast * slow - seen * ( 1))"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 6,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "536ff12950ec866f6d7370314bb2b3b80b8c3f40a7870dcab4f384a065e84a1d",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.787923177,
+        "risk": 0.04882812,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "f6de54065cafdf224dddd759"
+      }
+    ],
+    "winner": [
+      "min( age / fill, max( age - recent * price, 0.5 * age))",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 6,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ],
+      [
+        "max( age / fill, ( age - recent * price) / 0.5)",
+        "0 * seen"
+      ],
+      [
+        "max( age / fill, ( age - recent * price) / 0.5)",
+        "max( gap / load, ( gap - fast * value) / 0.5)"
+      ]
+    ],
+    "adapter": "16bbd9c9fb36f080d5bd05824f886af005940623d47ec13c6fd3972a3fc1a6a9",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.787923177,
+        "risk": 0.04882812,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "f6de54065cafdf224dddd759"
+      },
+      {
+        "cost": 1.729777018,
+        "risk": -0.87890625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "c95bcc2e64e1b6ff5b0ae38e"
+      },
+      {
+        "cost": 1.666259766,
+        "risk": 1.33463542,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "47ea5db34b93e7c124da8e7e"
+      }
+    ],
+    "winner": [
+      "max( age / fill, ( age - recent * price) / 0.5)",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 6,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "0f9fe2ee2e217f893eb9f242d8bf03005011f3908aa6a93a9d4f06890d234f0e",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.787923177,
+        "risk": 0.04882812,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "f6de54065cafdf224dddd759"
+      }
+    ],
+    "winner": [
+      "min( age / fill, max( age - recent * price, 0.5 * age))",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 6,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "0f9fe2ee2e217f893eb9f242d8bf03005011f3908aa6a93a9d4f06890d234f0e",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.787923177,
+        "risk": 0.04882812,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "f6de54065cafdf224dddd759"
+      }
+    ],
+    "winner": [
+      "min( age / fill, max( age - recent * price, 0.5 * age))",
+      "0 * seen"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 7,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( hits / fast - slow) * 1 + load)"
+      ]
+    ],
+    "adapter": "9e8c284aa3af3658c0c801f3608828359b4a2f3525a74059f643a559ff8391a4",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.791748047,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6321c0c3cb35e2756af82c6a"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( hits / fast - slow) * 1 + load)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 7,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( hits / fast - slow) * 1 + load)"
+      ]
+    ],
+    "adapter": "3fe857a3868e3e3d1e5636d28384c0fc4bf6118d38206efd2431cb7b147ba7e2",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.791748047,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6321c0c3cb35e2756af82c6a"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( hits / fast - slow) * 1 + load)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 7,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( hits / fast - slow) * 1 + load)"
+      ]
+    ],
+    "adapter": "5c2283f9dffc8283ed1bb9e6f759ef8599497277e2d125def368b3d92d47a589",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.791748047,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6321c0c3cb35e2756af82c6a"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( hits / fast - slow) * 1 + load)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 7,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( hits / fast - slow) * 1 + load)"
+      ]
+    ],
+    "adapter": "37b08507997da342166ca8e27e1c065b84e916ad1d45e9cf76529a6348bdb834",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.791748047,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6321c0c3cb35e2756af82c6a"
+      }
+    ],
+    "winner": [
+      "age",
+      "( ( hits / fast - slow) * 1 + load)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 8,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+      ]
+    ],
+    "adapter": "3ac00024d5276afe1b02449ee146547e86431e9bd48b992285e40d54459ad203",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.622639974,
+        "risk": -1.07421875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "22e9cd3964220defe46bfd2e"
+      }
+    ],
+    "winner": [
+      "age",
+      "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 8,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+      ]
+    ],
+    "adapter": "9b99da403bee8c259d4fdd9a04291d2f4ef9c38fbb2a274635cd63a211691387",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.622639974,
+        "risk": -1.07421875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "22e9cd3964220defe46bfd2e"
+      }
+    ],
+    "winner": [
+      "age",
+      "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 8,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+      ]
+    ],
+    "adapter": "e6b9f9fd068ea2602ea098b189f575ae68c8a08ab067f1ca5b4fda260d69f76a",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.622639974,
+        "risk": -1.07421875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "22e9cd3964220defe46bfd2e"
+      }
+    ],
+    "winner": [
+      "age",
+      "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 8,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+      ]
+    ],
+    "adapter": "b48efe2e124e832ff7b28d9834b1e7db81573641d9da6bd0ee09efc71dc79ac3",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.622639974,
+        "risk": -1.07421875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "22e9cd3964220defe46bfd2e"
+      }
+    ],
+    "winner": [
+      "age",
+      "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "paired",
+    "rep": 9,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "1dab1093c63ed697ddd02284e040e6cc27a5fa5cfd50dda9f38cb4841d37eb1e",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      }
+    ],
+    "winner": "base"
+  },
+  {
+    "task": "cache",
+    "arm": "fixed",
+    "rep": 9,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "min( ( gap / slow + fast / 1 - hits), 0.5)"
+      ]
+    ],
+    "adapter": "58cc1fb0b1bd486d111bf4a13fadadf94041af56f4a7195db02d09bfc4878a46",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.636067708,
+        "risk": -0.5859375,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6802e2ae2c5cbc497804094c"
+      }
+    ],
+    "winner": [
+      "age",
+      "min( ( gap / slow + fast / 1 - hits), 0.5)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "whole",
+    "rep": 9,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ],
+      [
+        "age",
+        "( ( fast / slow - 0.5) * value + hits)"
+      ],
+      [
+        "min( age, max( cost / recent, fill / burst) + demand - uses)",
+        "( ( fast / slow - 0.5) * value + hits)"
+      ]
+    ],
+    "adapter": "ceb873561cfa2e42c29daf8374d244f216cfd81005f81c1399d09453c90a0f4b",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.630777995,
+        "risk": 0.69986979,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "a1d7c3fceda130302be401bb"
+      },
+      {
+        "cost": 1.628417969,
+        "risk": 0.52083333,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "a872c2af242902dd5eeafec8"
+      }
+    ],
+    "winner": [
+      "min( age, max( cost / recent, fill / burst) + demand - uses)",
+      "( ( fast / slow - 0.5) * value + hits)"
+    ]
+  },
+  {
+    "task": "cache",
+    "arm": "pooled",
+    "rep": 9,
+    "seq": [
+      [
+        "age",
+        "0 * seen"
+      ]
+    ],
+    "adapter": "738c89a415a0e615c127d5dc93ce4ec686081067af5db5c866b3d8092264dd61",
+    "validation": [
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      },
+      {
+        "cost": 1.792399089,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "de827df2a7eb1f988c77bb0a"
+      }
+    ],
+    "winner": "base"
+  }
+]

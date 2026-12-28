@@ -1,0 +1,942 @@
+{
+  "task": "cache",
+  "arm": "whole",
+  "rep": 0,
+  "step": 3,
+  "seed": 831006,
+  "parent": [
+    "age",
+    "0 * seen"
+  ],
+  "before": "7b35a638d52e72a7675d0c5383af8439daa024c23818c3a8f0f571bebd9c604b",
+  "after": "dac9c360fd24f0dc00ede3f90a95b58ad89ee33c75eb8e9a4ace50dbb6e49aad",
+  "system": "You design Python scheduling algorithms. Follow the user's output format. Do not use Markdown.",
+  "query": "Manage 12 cache slots. On each miss, if the cache is full, bypass the incoming item when alarm >= 0.5, else evict the resident with the highest basis. Minimize total retrieval cost per request, keeping miss rate within one percentage point above LRU. Protect frequently reused and expensive items. A normalized constraint above 1 violates the limit; constraint component 0 = miss rate.\nCurrent basis and alarm: [\"age\",\"0 * seen\"]\nCurrent measured cost, maximum normalized constraint and scene: {\"cost\":1.991699219,\"metric\":0,\"risk\":0.0,\"scene\":\"switch\"}\nLast trial: {\"constraint\":0.0,\"cost\":1.991699219,\"distinct_paths\":9,\"failed\":15,\"failure_component\":0,\"failure_scene\":\"switch\",\"max_violation\":36.65364583,\"reversals\":1,\"worst_component\":0,\"worst_scene\":\"switch\"}\nDiagnose the main issue and suggest a change in ONE short sentence.",
+  "diagnosis": {
+    "raw": " The high miss rate exceeds the target by more than 1%, leading to excessive rejections. Suggestion: Implement a mechanism to reduce the miss rate closer to LRU's performance while ensuring frequent access to key",
+    "tokens": [
+      576,
+      1550,
+      3116,
+      4379,
+      35275,
+      279,
+      2169,
+      553,
+      803,
+      1091,
+      220,
+      16,
+      13384,
+      6388,
+      311,
+      26541,
+      312,
+      24575,
+      13,
+      328,
+      42116,
+      25,
+      31075,
+      264,
+      16953,
+      311,
+      7949,
+      279,
+      3116,
+      4379,
+      12128,
+      311,
+      444,
+      36003,
+      594,
+      5068,
+      1393,
+      22573,
+      20757,
+      2615,
+      311,
+      1376
+    ]
+  },
+  "queries": {
+    "basis": "Manage 12 cache slots. On each miss, if the cache is full, bypass the incoming item when alarm >= 0.5, else evict the resident with the highest basis. Minimize total retrieval cost per request, keeping miss rate within one percentage point above LRU. Protect frequently reused and expensive items. A normalized constraint above 1 violates the limit; constraint component 0 = miss rate.\nCurrent basis and alarm: [\"age\",\"0 * seen\"]\nCurrent measured cost, maximum normalized constraint and scene: {\"cost\":1.991699219,\"metric\":0,\"risk\":0.0,\"scene\":\"switch\"}\nLast trial: {\"constraint\":0.0,\"cost\":1.991699219,\"distinct_paths\":9,\"failed\":15,\"failure_component\":0,\"failure_scene\":\"switch\",\"max_violation\":36.65364583,\"reversals\":1,\"worst_component\":0,\"worst_scene\":\"switch\"}\nDiagnosis: The high miss rate exceeds the target by more than 1%, leading to excessive rejections. Suggestion: Implement a mechanism to reduce the miss rate closer to LRU's performance while ensuring frequent access to key\nComplete just the new eviction priority for a resident. age: time since last hit/64, uses: its hits or references in last 64/8, cost: its miss cost/12, recent: its references in last 8/4, price: incoming cost/12, demand: incoming count in last 64/8, fill: age since insertion/64, burst: recent miss fraction. Combine at least two of the listed variables into one short Python formula using arithmetic, min, max or abs. End with newline.",
+    "guard": "Manage 12 cache slots. On each miss, if the cache is full, bypass the incoming item when alarm >= 0.5, else evict the resident with the highest basis. Minimize total retrieval cost per request, keeping miss rate within one percentage point above LRU. Protect frequently reused and expensive items. A normalized constraint above 1 violates the limit; constraint component 0 = miss rate.\nCurrent basis and alarm: [\"age\",\"0 * seen\"]\nCurrent measured cost, maximum normalized constraint and scene: {\"cost\":1.991699219,\"metric\":0,\"risk\":0.0,\"scene\":\"switch\"}\nLast trial: {\"constraint\":0.0,\"cost\":1.991699219,\"distinct_paths\":9,\"failed\":15,\"failure_component\":0,\"failure_scene\":\"switch\",\"max_violation\":36.65364583,\"reversals\":1,\"worst_component\":0,\"worst_scene\":\"switch\"}\nDiagnosis: The high miss rate exceeds the target by more than 1%, leading to excessive rejections. Suggestion: Implement a mechanism to reduce the miss rate closer to LRU's performance while ensuring frequent access to key\nComplete just the new veto for incoming item. gap: time since last request for it/64, seen: references to it in last 64/8, value: miss cost/12, hits: recent system hit fraction, fast: references to it in last 8/4, slow: fraction of distinct items in last 64, load: recent system miss fraction. Combine at least two of the listed variables into one short Python formula using arithmetic, min, max or abs. End with newline."
+  },
+  "batch": {
+    "basis": [
+      {
+        "raw": " max( age / ( fill * 1 / 1 + burst), uses)",
+        "tokens": [
+          1932,
+          7,
+          4231,
+          608,
+          320,
+          5155,
+          353,
+          220,
+          16,
+          608,
+          220,
+          16,
+          488,
+          20524,
+          8,
+          11,
+          5711,
+          8
+        ]
+      },
+      {
+        "raw": " min( age, abs( recent - fill * burst * demand / cost))",
+        "tokens": [
+          1308,
+          7,
+          4231,
+          11,
+          3647,
+          7,
+          3213,
+          481,
+          5155,
+          353,
+          20524,
+          353,
+          7479,
+          608,
+          2783,
+          8,
+          8
+        ]
+      },
+      {
+        "raw": " min( age / ( fill + 1) * 2, cost / 1)",
+        "tokens": [
+          1308,
+          7,
+          4231,
+          608,
+          320,
+          5155,
+          488,
+          220,
+          16,
+          8,
+          353,
+          220,
+          17,
+          11,
+          2783,
+          608,
+          220,
+          16,
+          8
+        ]
+      }
+    ],
+    "guard": [
+      {
+        "raw": " ( ( fast + slow - load * 2) / 1)",
+        "tokens": [
+          320,
+          320,
+          4937,
+          488,
+          6301,
+          481,
+          2795,
+          353,
+          220,
+          17,
+          8,
+          608,
+          220,
+          16,
+          8
+        ]
+      },
+      {
+        "raw": " ( ( fast / slow - load * hits) + seen)",
+        "tokens": [
+          320,
+          320,
+          4937,
+          608,
+          6301,
+          481,
+          2795,
+          353,
+          12983,
+          8,
+          488,
+          3884,
+          8
+        ]
+      },
+      {
+        "raw": " ( ( hits * fast + slow * fast / 2))",
+        "tokens": [
+          320,
+          320,
+          12983,
+          353,
+          4937,
+          488,
+          6301,
+          353,
+          4937,
+          608,
+          220,
+          17,
+          8,
+          8
+        ]
+      }
+    ]
+  },
+  "parsed": [
+    [
+      "age",
+      "max( age / ( fill * 1 / 1 + burst), uses)",
+      "min( age, abs( recent - fill * burst * demand / cost))",
+      "min( age / ( fill + 1) * 2, cost / 1)"
+    ],
+    [
+      "0 * seen",
+      "( ( fast + slow - load * 2) / 1)",
+      "( ( fast / slow - load * hits) + seen)",
+      "( ( hits * fast + slow * fast / 2))"
+    ]
+  ],
+  "matrix": [
+    {
+      "i": 0,
+      "j": 0,
+      "A": {
+        "cost": 2.046549479,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "3f085e4ca603aeafa36a1260"
+      },
+      "B": {
+        "cost": 1.936848958,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "b7a7f20db9123d7e43c5303d"
+      },
+      "all": {
+        "cost": 1.991699219,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1666cfdc6e91d69d141f4c16"
+      }
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "A": {
+        "cost": 2.058268229,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "f75cf8ed23f16457a7108d86"
+      },
+      "B": {
+        "cost": 1.936848958,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "b7a7f20db9123d7e43c5303d"
+      },
+      "all": {
+        "cost": 1.997558594,
+        "risk": 0.1953125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "3851ae5fb5f17745cfc10baa"
+      }
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "A": {
+        "cost": 2.718098958,
+        "risk": 11.84895833,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "0c611622ae0fe2abfd9e32a5"
+      },
+      "B": {
+        "cost": 2.086588542,
+        "risk": 9.765625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "168a4b6b52fdebcb4ee79681"
+      },
+      "all": {
+        "cost": 2.40234375,
+        "risk": 10.80729167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "9051d60b3eb886de759291bf"
+      }
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "A": {
+        "cost": 2.046549479,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "3f085e4ca603aeafa36a1260"
+      },
+      "B": {
+        "cost": 1.936848958,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "b7a7f20db9123d7e43c5303d"
+      },
+      "all": {
+        "cost": 1.991699219,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1666cfdc6e91d69d141f4c16"
+      }
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "A": {
+        "cost": 3.255533854,
+        "risk": 17.96875,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "5c484971810c6f007d6c47e9"
+      },
+      "B": {
+        "cost": 2.620442708,
+        "risk": 22.65625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "599de515a15b9e757b69b77e"
+      },
+      "all": {
+        "cost": 2.937988281,
+        "risk": 20.3125,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "e726ad449cb41c1fff06f60e"
+      }
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "A": {
+        "cost": 3.255859375,
+        "risk": 17.96875,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "c242bfa36fee55676636e10c"
+      },
+      "B": {
+        "cost": 2.615234375,
+        "risk": 22.65625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "2b1d7ce45066d35b2505b409"
+      },
+      "all": {
+        "cost": 2.935546875,
+        "risk": 20.3125,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "f31c833952dd009e96d9aec7"
+      }
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "A": {
+        "cost": 3.653320312,
+        "risk": 21.35416667,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "4c32b47593c8338d6b8e14cf"
+      },
+      "B": {
+        "cost": 2.656901042,
+        "risk": 24.34895833,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "1e400f1c3744bdf90d2c92bf"
+      },
+      "all": {
+        "cost": 3.155110677,
+        "risk": 22.8515625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "b6e180018b351655919b28de"
+      }
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "A": {
+        "cost": 3.260742188,
+        "risk": 17.96875,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "c8172d86ee0991bd01dffa35"
+      },
+      "B": {
+        "cost": 2.615234375,
+        "risk": 22.65625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "b5ad62f3c8523b7f7f3f32d6"
+      },
+      "all": {
+        "cost": 2.937988281,
+        "risk": 20.3125,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "9c20651f25bbd2d7f6feb4e0"
+      }
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "A": {
+        "cost": 1.953125,
+        "risk": 4.16666667,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "d128f7bbb3d483529c7f728f"
+      },
+      "B": {
+        "cost": 1.913736979,
+        "risk": 5.46875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "9cb1d6c9c01f025f430a9327"
+      },
+      "all": {
+        "cost": 1.93343099,
+        "risk": 4.81770833,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "4a5ecddd0a5e9f26345ee819"
+      }
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "A": {
+        "cost": 1.953125,
+        "risk": 4.16666667,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "d128f7bbb3d483529c7f728f"
+      },
+      "B": {
+        "cost": 1.915039062,
+        "risk": 5.46875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "782271c3a9bd2a6b782dd5a7"
+      },
+      "all": {
+        "cost": 1.934082031,
+        "risk": 4.81770833,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "654455e21a49c58b0946d6e5"
+      }
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "A": {
+        "cost": 2.841796875,
+        "risk": 16.66666667,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "e88b8c3c55dd1e41997a7a86"
+      },
+      "B": {
+        "cost": 2.180664062,
+        "risk": 14.84375,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "a4ef461058c429f002aaa071"
+      },
+      "all": {
+        "cost": 2.511230469,
+        "risk": 15.75520833,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "15864ed32780b57f35cb6759"
+      }
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "A": {
+        "cost": 1.953125,
+        "risk": 4.16666667,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "d128f7bbb3d483529c7f728f"
+      },
+      "B": {
+        "cost": 1.913736979,
+        "risk": 5.46875,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "9cb1d6c9c01f025f430a9327"
+      },
+      "all": {
+        "cost": 1.93343099,
+        "risk": 4.81770833,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "4a5ecddd0a5e9f26345ee819"
+      }
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "A": {
+        "cost": 3.091145833,
+        "risk": 8.46354167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "335c2c0d400793edf4d56106"
+      },
+      "B": {
+        "cost": 2.763020833,
+        "risk": 13.93229167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "b20b029b54b0dd8fae000c8c"
+      },
+      "all": {
+        "cost": 2.927083333,
+        "risk": 11.19791667,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "0a599a6498e272d63e2d19ef"
+      }
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "A": {
+        "cost": 3.091145833,
+        "risk": 8.46354167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "335c2c0d400793edf4d56106"
+      },
+      "B": {
+        "cost": 2.763020833,
+        "risk": 13.93229167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "b20b029b54b0dd8fae000c8c"
+      },
+      "all": {
+        "cost": 2.927083333,
+        "risk": 11.19791667,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "0a599a6498e272d63e2d19ef"
+      }
+    },
+    {
+      "i": 3,
+      "j": 2,
+      "A": {
+        "cost": 3.751302083,
+        "risk": 16.015625,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "1e1b29df16f0e16cb612d0e9"
+      },
+      "B": {
+        "cost": 3.001953125,
+        "risk": 23.95833333,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "539995031066940e82e7b24c"
+      },
+      "all": {
+        "cost": 3.376627604,
+        "risk": 19.98697917,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "0b313ca186593ec53460428b"
+      }
+    },
+    {
+      "i": 3,
+      "j": 3,
+      "A": {
+        "cost": 3.091145833,
+        "risk": 8.46354167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "335c2c0d400793edf4d56106"
+      },
+      "B": {
+        "cost": 2.759114583,
+        "risk": 13.93229167,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "124fd854ef798c38b4ef0f3e"
+      },
+      "all": {
+        "cost": 2.925130208,
+        "risk": 11.19791667,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "27fa872f6f3e96c232dc5ae4"
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "axis": 0,
+      "a": 1,
+      "b": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 4,
+      "direction": -1
+    },
+    {
+      "axis": 0,
+      "a": 1,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 4,
+      "direction": -1
+    },
+    {
+      "axis": 0,
+      "a": 2,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "reversal",
+      "support": 4,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 1,
+      "b": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 4,
+      "direction": 1
+    },
+    {
+      "axis": 1,
+      "a": 1,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          0,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 0,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 2,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 4,
+      "direction": -1
+    }
+  ],
+  "preference": [
+    {
+      "kind": "basis",
+      "positive": 2,
+      "negative": 1
+    },
+    {
+      "kind": "guard",
+      "positive": 3,
+      "negative": 2
+    }
+  ],
+  "training": {
+    "start": [
+      [
+        -2.8210184574127197,
+        -4.31203031539917
+      ],
+      [
+        -3.5274136066436768,
+        -3.420576333999634
+      ]
+    ],
+    "finish": [
+      [
+        -2.7159862518310547,
+        -4.305843830108643
+      ],
+      [
+        -3.39912748336792,
+        -3.43780517578125
+      ]
+    ],
+    "loss": [
+      0.6931471824645996,
+      0.6361715793609619
+    ],
+    "grad_norm": [
+      0.6203237771987915,
+      0.6474733948707581
+    ]
+  },
+  "winner": [
+    0,
+    0
+  ],
+  "leader": [
+    "age",
+    "0 * seen"
+  ],
+  "feedback": {
+    "cost": 1.991699219,
+    "constraint": 0.0,
+    "worst_scene": "switch",
+    "worst_component": 0,
+    "failed": 13,
+    "max_violation": 22.8515625,
+    "failure_scene": "hot",
+    "failure_component": 0,
+    "reversals": 1,
+    "distinct_paths": 13
+  }
+}

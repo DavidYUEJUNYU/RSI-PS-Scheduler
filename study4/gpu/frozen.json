@@ -1,0 +1,1909 @@
+[
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 0,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( ( fast * spread - slow * fast / 2), 0.5)"
+      ]
+    ],
+    "adapter": "cbbd409efa36e8899d2be5c68ee6dc077da0aa2ee15d215470fa49e27254e974",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1389.80482103,
+        "risk": 0.78698575,
+        "scene": "low",
+        "metric": 1,
+        "sig": "a81eeabfac12c7fdaf5c8143"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( fast * spread - slow * fast / 2), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 0,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( ( fast * spread - slow * fast / 2), 0.5)"
+      ]
+    ],
+    "adapter": "cbbd409efa36e8899d2be5c68ee6dc077da0aa2ee15d215470fa49e27254e974",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1389.80482103,
+        "risk": 0.78698575,
+        "scene": "low",
+        "metric": 1,
+        "sig": "a81eeabfac12c7fdaf5c8143"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( fast * spread - slow * fast / 2), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 0,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( ( fast * spread - slow * fast / 2), 0.5)"
+      ]
+    ],
+    "adapter": "21bfc9db69f096152b6c7e9eedfef3583cd380318646c414a8a96e1c1b13ad19",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1389.80482103,
+        "risk": 0.78698575,
+        "scene": "low",
+        "metric": 1,
+        "sig": "a81eeabfac12c7fdaf5c8143"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( fast * spread - slow * fast / 2), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 0,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( ( fast * spread - slow * fast / 2), 0.5)"
+      ]
+    ],
+    "adapter": "441682bc28ccf3c9917e9f1748839823400442b996c3942eec2daa903b753a0d",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1389.80482103,
+        "risk": 0.78698575,
+        "scene": "low",
+        "metric": 1,
+        "sig": "a81eeabfac12c7fdaf5c8143"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( fast * spread - slow * fast / 2), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 1,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "min( ( fast - spread * 1 / 2 - 2), 1)"
+      ]
+    ],
+    "adapter": "c473434416c3cd861a45b5b5f7f46b0f1a170e9924ca52220711ba4e948f7969",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1607.451489328,
+        "risk": 0.01508874,
+        "scene": "high",
+        "metric": 0,
+        "sig": "612b33f563e4bf712cee096f"
+      },
+      {
+        "cost": 1386.488421586,
+        "risk": 0.81816584,
+        "scene": "low",
+        "metric": 1,
+        "sig": "e1506a00e816026aaa644ecf"
+      }
+    ],
+    "winner": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 1,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "min( ( fast - spread * 1 / 2 - 2), 1)"
+      ]
+    ],
+    "adapter": "cf1e0fac71ff4b51f8ac3c4cd9be5eb8ecade9376b553e27bcda47d14bbacee3",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1607.451489328,
+        "risk": 0.01508874,
+        "scene": "high",
+        "metric": 0,
+        "sig": "612b33f563e4bf712cee096f"
+      },
+      {
+        "cost": 1386.488421586,
+        "risk": 0.81816584,
+        "scene": "low",
+        "metric": 1,
+        "sig": "e1506a00e816026aaa644ecf"
+      }
+    ],
+    "winner": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 1,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "min( ( fast - spread * 1 / 2 - 2), 1)"
+      ]
+    ],
+    "adapter": "29e141d596e0f2a1825bb19b6459586d43798982f642ba00ea6821f5a5bced4e",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1607.451489328,
+        "risk": 0.01508874,
+        "scene": "high",
+        "metric": 0,
+        "sig": "612b33f563e4bf712cee096f"
+      },
+      {
+        "cost": 1386.488421586,
+        "risk": 0.81816584,
+        "scene": "low",
+        "metric": 1,
+        "sig": "e1506a00e816026aaa644ecf"
+      }
+    ],
+    "winner": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 1,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "fast + spread"
+      ],
+      [
+        "min( ( life - fill * 1 / 1) * 0.5, 1)",
+        "min( ( fast - spread * 1 / 2 - 2), 1)"
+      ]
+    ],
+    "adapter": "8b89a6d51f97ef1db4e61d18681c7465cb2a96b03b9efa48515c7c095e3bd8fb",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1607.451489328,
+        "risk": 0.01508874,
+        "scene": "high",
+        "metric": 0,
+        "sig": "612b33f563e4bf712cee096f"
+      },
+      {
+        "cost": 1386.488421586,
+        "risk": 0.81816584,
+        "scene": "low",
+        "metric": 1,
+        "sig": "e1506a00e816026aaa644ecf"
+      }
+    ],
+    "winner": [
+      "min( ( life - fill * 1 / 1) * 0.5, 1)",
+      "min( ( fast - spread * 1 / 2 - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 2,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / 1) * 0.5"
+      ]
+    ],
+    "adapter": "2716b58368f078b7062795c64d5f2689d6e6c1e711ea9f77958a3676b6179f88",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1385.105973894,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "90e8f79e0a72235ce48e45ab"
+      }
+    ],
+    "winner": [
+      "life",
+      "( ( peak - floor) / 1) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 2,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / 1) * 0.5"
+      ]
+    ],
+    "adapter": "7ba5dabbcfdc5cc8dbca082a482e9977a8927104deb81330fb4676a07764e075",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1385.105973894,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "90e8f79e0a72235ce48e45ab"
+      }
+    ],
+    "winner": [
+      "life",
+      "( ( peak - floor) / 1) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 2,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( max( peak, floor * queue / 2) - fast - slow)"
+      ],
+      [
+        "abs( ( life - floor * size - late * fill))",
+        "( max( peak, floor * queue / 2) - fast - slow)"
+      ]
+    ],
+    "adapter": "d31db8e394e6f765d102388bbcee2a901b67035eba35d4064f5c8997c35a73db",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      },
+      {
+        "cost": 1387.07056473,
+        "risk": 0.76703814,
+        "scene": "low",
+        "metric": 1,
+        "sig": "94ee11bddcc485b991e0c767"
+      }
+    ],
+    "winner": [
+      "life",
+      "( max( peak, floor * queue / 2) - fast - slow)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 2,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( max( peak, floor * queue / 2) - fast - slow)"
+      ]
+    ],
+    "adapter": "1627b8ec5186be76a33d7e772e03998694f6754d878b918621197eeca913bd4f",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      }
+    ],
+    "winner": [
+      "life",
+      "( max( peak, floor * queue / 2) - fast - slow)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 3,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, min( fill, floor * size / 1 * late / wait))",
+        "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+      ]
+    ],
+    "adapter": "4bda49d649c3a1fc59e02ed40c1c7dd35700c9685b86c1c721835cdf30852a14",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.864520967,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6826777ddcd35a3d2b5224f2"
+      }
+    ],
+    "winner": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 3,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, min( fill, floor * size / 1 * late / wait))",
+        "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+      ]
+    ],
+    "adapter": "417b1fd19de8e6a95e430adcc813ea41b5484094c60ba8132e07f079f69cd49a",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.864520967,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6826777ddcd35a3d2b5224f2"
+      }
+    ],
+    "winner": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 3,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, min( fill, floor * size / 1 * late / wait))",
+        "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+      ]
+    ],
+    "adapter": "507321d672d9ab6906b3c461fe312ed7d3b816d8b2628d72009a00a14d47e74e",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.864520967,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6826777ddcd35a3d2b5224f2"
+      }
+    ],
+    "winner": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 3,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, min( fill, floor * size / 1 * late / wait))",
+        "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+      ]
+    ],
+    "adapter": "9a101c6d72d12a70cb3fea075b2c9d45ce14cd60344bc19b9eb9790dc4a57603",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.864520967,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6826777ddcd35a3d2b5224f2"
+      }
+    ],
+    "winner": [
+      "max( life, min( fill, floor * size / 1 * late / wait))",
+      "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 4,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue * fast - spread)"
+      ],
+      [
+        "life",
+        "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+      ]
+    ],
+    "adapter": "6f51273bb6e778ce206b014eb32c71a1daf49d28046557442d4050ecc1122c22",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1452.814947025,
+        "risk": 0.95047646,
+        "scene": "low",
+        "metric": 1,
+        "sig": "003d63ac27a1581c0b6c2eac"
+      },
+      {
+        "cost": 1385.896285619,
+        "risk": 0.84948245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2fb14179ede8b84756334eed"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 4,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue * fast - spread)"
+      ],
+      [
+        "life",
+        "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+      ]
+    ],
+    "adapter": "a79dd74ee1bc31cd3b2fee813c970f49df6d761d90ed77fff4a269d8e100ff98",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1452.814947025,
+        "risk": 0.95047646,
+        "scene": "low",
+        "metric": 1,
+        "sig": "003d63ac27a1581c0b6c2eac"
+      },
+      {
+        "cost": 1385.896285619,
+        "risk": 0.84948245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2fb14179ede8b84756334eed"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 4,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue * fast - spread)"
+      ],
+      [
+        "life",
+        "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+      ]
+    ],
+    "adapter": "656accd84f2866d3534b6ccdbdb675deb9268adfbbc797f41b36812659f8d33d",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1452.814947025,
+        "risk": 0.95047646,
+        "scene": "low",
+        "metric": 1,
+        "sig": "003d63ac27a1581c0b6c2eac"
+      },
+      {
+        "cost": 1385.896285619,
+        "risk": 0.84948245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2fb14179ede8b84756334eed"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 4,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue * fast - spread)"
+      ],
+      [
+        "life",
+        "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+      ]
+    ],
+    "adapter": "d60bb7ee07ed549b9762a50a6eca203ef3df8c13c31bab01b20354ebf6d7d87a",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1452.814947025,
+        "risk": 0.95047646,
+        "scene": "low",
+        "metric": 1,
+        "sig": "003d63ac27a1581c0b6c2eac"
+      },
+      {
+        "cost": 1385.896285619,
+        "risk": 0.84948245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2fb14179ede8b84756334eed"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 5,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+      ]
+    ],
+    "adapter": "ac1037d35f9059246ffbc153fa016e446de552837fa1953dd41b9eca1932d0ad",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1558.242278472,
+        "risk": 0.39429355,
+        "scene": "low",
+        "metric": 1,
+        "sig": "347334a1a7da605970782d5f"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 5,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+      ]
+    ],
+    "adapter": "cdfa1c7f4c810846c2d399453355fa9d7d8ac8aa466b9bcac205cb9f729ace1b",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1558.242278472,
+        "risk": 0.39429355,
+        "scene": "low",
+        "metric": 1,
+        "sig": "347334a1a7da605970782d5f"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 5,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+      ]
+    ],
+    "adapter": "918d96a248bf1c5164aea60797ddd4831fb1b86802b41a7df1089b5765cbea3f",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1558.242278472,
+        "risk": 0.39429355,
+        "scene": "low",
+        "metric": 1,
+        "sig": "347334a1a7da605970782d5f"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 5,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+      ]
+    ],
+    "adapter": "496c9452332b83215295c965e3b2350fea5ef8267ab59fdff6fce9b4bd0014f3",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1558.242278472,
+        "risk": 0.39429355,
+        "scene": "low",
+        "metric": 1,
+        "sig": "347334a1a7da605970782d5f"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 6,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+      ]
+    ],
+    "adapter": "314e4bb7a08f4b847a16b49fd523ed9a9d95e4e68c92876fef9c4b5bf50d5b6c",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.851965756,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d658cde58b3f0d0c00beb697"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 6,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+      ]
+    ],
+    "adapter": "16bbd9c9fb36f080d5bd05824f886af005940623d47ec13c6fd3972a3fc1a6a9",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.851965756,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d658cde58b3f0d0c00beb697"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 6,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+      ]
+    ],
+    "adapter": "314e4bb7a08f4b847a16b49fd523ed9a9d95e4e68c92876fef9c4b5bf50d5b6c",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.851965756,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d658cde58b3f0d0c00beb697"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 6,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+      ]
+    ],
+    "adapter": "314e4bb7a08f4b847a16b49fd523ed9a9d95e4e68c92876fef9c4b5bf50d5b6c",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1384.851965756,
+        "risk": 0.84237689,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d658cde58b3f0d0c00beb697"
+      }
+    ],
+    "winner": [
+      "life",
+      "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 7,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+      ],
+      [
+        "life",
+        "( pressure * queue / fast - 2 + fast)"
+      ]
+    ],
+    "adapter": "3493822742ac58acb39edfa9d9f49b91b7a37ac753f890d6aeae252513910297",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1388.919674191,
+        "risk": 0.82224446,
+        "scene": "low",
+        "metric": 1,
+        "sig": "f8197d94482f83df72a5a861"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      }
+    ],
+    "winner": [
+      "life",
+      "( pressure * queue / fast - 2 + fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 7,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+      ],
+      [
+        "life",
+        "( pressure * queue / fast - 2 + fast)"
+      ]
+    ],
+    "adapter": "3fe857a3868e3e3d1e5636d28384c0fc4bf6118d38206efd2431cb7b147ba7e2",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1388.919674191,
+        "risk": 0.82224446,
+        "scene": "low",
+        "metric": 1,
+        "sig": "f8197d94482f83df72a5a861"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      }
+    ],
+    "winner": [
+      "life",
+      "( pressure * queue / fast - 2 + fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 7,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+      ],
+      [
+        "life",
+        "( pressure * queue / fast - 2 + fast)"
+      ]
+    ],
+    "adapter": "451521728247223419b121d328bb6eea327a3315d9399b416133b7b8ce598a6f",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1388.919674191,
+        "risk": 0.82224446,
+        "scene": "low",
+        "metric": 1,
+        "sig": "f8197d94482f83df72a5a861"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      }
+    ],
+    "winner": [
+      "life",
+      "( pressure * queue / fast - 2 + fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 7,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "min( max( pressure * queue / fast - 2, fast * queue), queue)"
+      ],
+      [
+        "life",
+        "( pressure * queue / fast - 2 + fast)"
+      ]
+    ],
+    "adapter": "8d945827c9fe7fcf1777c36cc0d0995d35857027522eaa6126ffdeac1a9b4a55",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1388.919674191,
+        "risk": 0.82224446,
+        "scene": "low",
+        "metric": 1,
+        "sig": "f8197d94482f83df72a5a861"
+      },
+      {
+        "cost": 1384.623284687,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5e3332360c2510bba7d99c20"
+      }
+    ],
+    "winner": [
+      "life",
+      "( pressure * queue / fast - 2 + fast)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 8,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue) * 1 / 1"
+      ],
+      [
+        "life",
+        "min( ( peak - floor + 2 * queue - 2), 1)"
+      ]
+    ],
+    "adapter": "1fa35f3cf99bdf3cc26d7f15971fd6b3b0128bdd09259e2aacebae1d27cc4b63",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1608.135442473,
+        "risk": 0.47291148,
+        "scene": "low",
+        "metric": 1,
+        "sig": "384055d987fafbcd1f9ff16e"
+      },
+      {
+        "cost": 1384.714519884,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5d497776aa5ca9266d7890f9"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 8,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue) * 1 / 1"
+      ],
+      [
+        "life",
+        "min( ( peak - floor + 2 * queue - 2), 1)"
+      ]
+    ],
+    "adapter": "9b99da403bee8c259d4fdd9a04291d2f4ef9c38fbb2a274635cd63a211691387",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1608.135442473,
+        "risk": 0.47291148,
+        "scene": "low",
+        "metric": 1,
+        "sig": "384055d987fafbcd1f9ff16e"
+      },
+      {
+        "cost": 1384.714519884,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5d497776aa5ca9266d7890f9"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 8,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue) * 1 / 1"
+      ],
+      [
+        "life",
+        "min( ( peak - floor + 2 * queue - 2), 1)"
+      ]
+    ],
+    "adapter": "ef0b3ac4b780fd14b919346071c19de83d9ea215fa921933a079adfa1332a7e6",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1608.135442473,
+        "risk": 0.47291148,
+        "scene": "low",
+        "metric": 1,
+        "sig": "384055d987fafbcd1f9ff16e"
+      },
+      {
+        "cost": 1384.714519884,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5d497776aa5ca9266d7890f9"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 8,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "life",
+        "( ( peak - floor) / queue) * 1 / 1"
+      ],
+      [
+        "life",
+        "min( ( peak - floor + 2 * queue - 2), 1)"
+      ]
+    ],
+    "adapter": "2face522d7b35849ebd2ae4828c11915039d3dd8123c9807384c0a0d780c6441",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1608.135442473,
+        "risk": 0.47291148,
+        "scene": "low",
+        "metric": 1,
+        "sig": "384055d987fafbcd1f9ff16e"
+      },
+      {
+        "cost": 1384.714519884,
+        "risk": 0.84461382,
+        "scene": "low",
+        "metric": 1,
+        "sig": "5d497776aa5ca9266d7890f9"
+      }
+    ],
+    "winner": [
+      "life",
+      "min( ( peak - floor + 2 * queue - 2), 1)"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "paired",
+    "rep": 9,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+        "min( ( peak - floor) / 2, 0.5)"
+      ]
+    ],
+    "adapter": "6e10bdc8982fdf8cb292591b1702d04b736bb71b429f4d24939a33cde4ecf2c7",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1386.208238941,
+        "risk": 0.96357795,
+        "scene": "low",
+        "metric": 1,
+        "sig": "262c876b83f8371b35475277"
+      }
+    ],
+    "winner": [
+      "life",
+      "fast + spread"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "fixed",
+    "rep": 9,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+        "min( ( peak - floor) / 2, 0.5)"
+      ]
+    ],
+    "adapter": "58cc1fb0b1bd486d111bf4a13fadadf94041af56f4a7195db02d09bfc4878a46",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1386.208238941,
+        "risk": 0.96357795,
+        "scene": "low",
+        "metric": 1,
+        "sig": "262c876b83f8371b35475277"
+      }
+    ],
+    "winner": [
+      "life",
+      "fast + spread"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "whole",
+    "rep": 9,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+        "min( ( peak - floor) / 2, 0.5)"
+      ]
+    ],
+    "adapter": "864c1671483c5f8b24db4b163de306648cd723ea71bf47073ff17586c4ccb8c1",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1386.208238941,
+        "risk": 0.96357795,
+        "scene": "low",
+        "metric": 1,
+        "sig": "262c876b83f8371b35475277"
+      }
+    ],
+    "winner": [
+      "life",
+      "fast + spread"
+    ]
+  },
+  {
+    "task": "gpu",
+    "arm": "pooled",
+    "rep": 9,
+    "seq": [
+      [
+        "life",
+        "fast + spread"
+      ],
+      [
+        "max( life, max( late, wait * 0.5 / 1) - 0.5 * 1)",
+        "min( ( peak - floor) / 2, 0.5)"
+      ]
+    ],
+    "adapter": "864c1671483c5f8b24db4b163de306648cd723ea71bf47073ff17586c4ccb8c1",
+    "validation": [
+      {
+        "cost": 1839.757427855,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "ab9250f0f9c8abdcaf7570a9"
+      },
+      {
+        "cost": 1608.580936874,
+        "risk": 0.03643937,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "3cac8b3ee7f5bec87a488f4c"
+      },
+      {
+        "cost": 1386.208238941,
+        "risk": 0.96357795,
+        "scene": "low",
+        "metric": 1,
+        "sig": "262c876b83f8371b35475277"
+      }
+    ],
+    "winner": [
+      "life",
+      "fast + spread"
+    ]
+  }
+]
