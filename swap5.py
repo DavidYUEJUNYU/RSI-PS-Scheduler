@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from statistics import mean
 from collections import Counter
-from src.study5 import read_data,write_data,catalog,rounds,DOMAINS,SCENARIOS,STRESS,calc,bad,record
+from src.study5 import archived,read_data,write_data,catalog,rounds,DOMAINS,SCENARIOS,STRESS,calc,bad,record
 from src.experiment import load,idof,canon
 from src.analysis4 import report_csv
 from src.train5 import N
@@ -64,7 +64,7 @@ def combine(out,task,pool,verify):
         path=tdir/f'rows_{start:04d}.json.gz'
         if pool:
             raw=dict(zip(chunk,pool.map(sample,[(task,registry[k]) for k in chunk])))
-            if verify or path.exists():assert raw==read_data(path)
+            if verify or path.exists():assert archived(raw)==read_data(path)
             else:write_data(path,raw)
         else:raw=read_data(path)
         assert sorted(raw)==chunk

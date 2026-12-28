@@ -120,6 +120,9 @@ def write_data(path,data):
     temp=path.with_suffix('.tmp')
     temp.write_bytes(gzip.compress(b,compresslevel=5,mtime=0))
     temp.replace(path)
+def archived(row):
+    # JSON represents tuples as arrays. Preserve every value, including full-precision floats.
+    return json.loads(json.dumps(row,allow_nan=False))
 def read_data(path):return json.loads(gzip.decompress(path.read_bytes()))
 
 def data(out,mode,task,policies,pool,verify):
@@ -139,7 +142,7 @@ def data(out,mode,task,policies,pool,verify):
         if pool and (not path.exists() or verify):
             now=dict(zip(ks,pool.map(collect,[(task,index[k],mode) for k in ks])))
             if verify or path.exists():
-                if old!=now:raise ValueError(str(path)+' differs in replay')
+                if old!=archived(now):raise ValueError(str(path)+' differs in replay')
             else:write_data(path,now)
         else:now=old
         res.update(now)
