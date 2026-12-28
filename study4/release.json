@@ -1,0 +1,14 @@
+{
+  "version": "4.0.0",
+  "tasks": [
+    "gpu",
+    "cache"
+  ],
+  "units": "normalized constraints, raw energy J per 1000 output tokens or retrieval cost per access",
+  "protocols": [
+    "TRANSFER.md",
+    "FOLLOWUP.md"
+  ],
+  "model_replay": "generation_audit.txt",
+  "offline_replay": "README.md"
+}
