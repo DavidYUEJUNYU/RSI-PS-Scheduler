@@ -1,0 +1,18 @@
+{
+  "target": {
+    "gpu": "transfer",
+    "cache": "direction"
+  },
+  "raw": {
+    "gpu_prior": 3.0517578125e-05,
+    "gpu_frozen": 3.0517578125e-05,
+    "cache_prior": 0.007781982421875,
+    "cache_frozen": 0.0050048828125
+  },
+  "corrected": {
+    "gpu_prior": 0.0001220703125,
+    "gpu_frozen": 0.0001220703125,
+    "cache_frozen": 0.010009765625,
+    "cache_prior": 0.010009765625
+  }
+}
