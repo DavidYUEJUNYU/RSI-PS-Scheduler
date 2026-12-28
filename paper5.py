@@ -173,8 +173,14 @@ def row(title,k,x,bold=False):
     return result
 def table(x,methods):
     return [[3.8,2.9,2.8,3.3,2.8],[['方法','显卡能耗','节能率','回源代价','降幅']]+
-            [row(title,k,x,k in ('paired','transfer')) for k,title in methods]]
+            [row(title,k,x,k=='paired') for k,title in methods]]
 t5=table(direct,[('base','任务参照'),('uniform','均匀抽样'),('frozen','冻结模型'),('random','等量随机'),('paired','域内学习'),('transfer_random','随机迁移'),('transfer','异域权重')])
 t6=table(test,[('v4','第四版'),('hand','手工程序'),('frozen','冻结模型'),('random','等量随机'),('paired','域内学习'),('transfer','异域权重')])
+for tab in (t5,t6):
+    for r in tab[1][1:]:
+        for i in range(1,len(r)):
+            r[i]=r[i].replace('-','负')
+        if tab is t6 and r[0].lstrip('*')=='手工程序':
+            for i in (1,2):r[i]='*'+r[i]
 dump(out/'tables.json',dict(t5=t5,t6=t6))
 print('PASS eight figures and tables 5 and 6')
