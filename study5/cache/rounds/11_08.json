@@ -1,0 +1,1808 @@
+{
+  "task": "cache",
+  "rep": 11,
+  "step": 8,
+  "seed": 772228,
+  "panels": [
+    [
+      4500,
+      4501
+    ],
+    [
+      4510,
+      4511
+    ]
+  ],
+  "before": {
+    "paired": "a93874df83fc2549d8000cf7b8d25600f91fffd56ee889060858322692f25521",
+    "random": "9731e48cd8e74bd6d17c0e6295ba24ccf34eddb925d330ef4d288de1f4b98319"
+  },
+  "parent": [
+    "gain * value - risk",
+    "gain + value - cost"
+  ],
+  "prompts": [
+    "Eviction. Gain measures saved price. Value measures staleness. Cost measures victim price. Risk measures recent use. Rank alternative actions using priority. Require a positive margin before allowing a deviation. Maximize net savings under constraints. Use gain, value, cost and risk. Write one arithmetic expression for priority using three distinct variables and +, - or *.",
+    "Eviction. Gain measures saved price. Value measures staleness. Cost measures victim price. Risk measures recent use. Rank alternative actions using priority. Require a positive margin before allowing a deviation. Maximize net savings under constraints. Use gain, value, cost and risk. Write one arithmetic expression for margin using three distinct variables and +, - or *."
+  ],
+  "rows": [
+    {
+      "role": 0,
+      "ids": [
+        0,
+        5,
+        1,
+        6,
+        3
+      ],
+      "p": [
+        [
+          0.9549676179885864,
+          0.015031768009066582,
+          0.015000000596046448,
+          0.015000533312559128
+        ],
+        [
+          0.14915035665035248,
+          0.2756596803665161,
+          0.5751899480819702
+        ],
+        [
+          0.9465001225471497,
+          0.02002137154340744,
+          0.033478427678346634
+        ],
+        [
+          0.1686529815196991,
+          0.02430572919547558,
+          0.8070412278175354
+        ],
+        [
+          0.06366907805204391,
+          0.9363309741020203
+        ]
+      ],
+      "code": "gain - value * risk"
+    },
+    {
+      "role": 0,
+      "ids": [
+        0,
+        6,
+        1,
+        6,
+        3
+      ],
+      "p": [
+        [
+          0.9549676179885864,
+          0.015031768009066582,
+          0.015000000596046448,
+          0.015000533312559128
+        ],
+        [
+          0.14915035665035248,
+          0.2756596803665161,
+          0.5751899480819702
+        ],
+        [
+          0.95945143699646,
+          0.02001986838877201,
+          0.020528694614768028
+        ],
+        [
+          0.09363807737827301,
+          0.6322976350784302,
+          0.2740643322467804
+        ],
+        [
+          0.03814653307199478,
+          0.9618533849716187
+        ]
+      ],
+      "code": "gain * value * risk"
+    },
+    {
+      "role": 0,
+      "ids": [
+        3,
+        5,
+        0,
+        6,
+        2
+      ],
+      "p": [
+        [
+          0.6024838089942932,
+          0.1325158840045333,
+          0.13250000029802322,
+          0.13250026665627956
+        ],
+        [
+          0.21090138206879297,
+          0.24522492537895837,
+          0.543873647848765
+        ],
+        [
+          0.6462633709112803,
+          0.17706987137595812,
+          0.17666672418514887
+        ],
+        [
+          0.1954602344582478,
+          0.1798651653031508,
+          0.6246745685736338
+        ],
+        [
+          0.7349888384342194,
+          0.2650111271068454
+        ]
+      ],
+      "code": "risk - gain * cost"
+    },
+    {
+      "role": 0,
+      "ids": [
+        3,
+        5,
+        0,
+        6,
+        1
+      ],
+      "p": [
+        [
+          0.6024838089942932,
+          0.1325158840045333,
+          0.13250000029802322,
+          0.13250026665627956
+        ],
+        [
+          0.21090138206879297,
+          0.24522492537895837,
+          0.543873647848765
+        ],
+        [
+          0.6462633709112803,
+          0.17706987137595812,
+          0.17666672418514887
+        ],
+        [
+          0.1954602344582478,
+          0.1798651653031508,
+          0.6246745685736338
+        ],
+        [
+          0.7349888384342194,
+          0.2650111271068454
+        ]
+      ],
+      "code": "risk - gain * value"
+    },
+    {
+      "role": 1,
+      "ids": [
+        0,
+        4,
+        1,
+        6,
+        3
+      ],
+      "p": [
+        [
+          0.9549425840377808,
+          0.015056992881000042,
+          0.015000060200691223,
+          0.01500022504478693
+        ],
+        [
+          0.23558309674263,
+          0.33222293853759766,
+          0.4321939945220947
+        ],
+        [
+          0.9567455053329468,
+          0.020102789625525475,
+          0.023151781409978867
+        ],
+        [
+          0.028062747791409492,
+          0.4940573573112488,
+          0.47787991166114807
+        ],
+        [
+          0.33109813928604126,
+          0.6689018607139587
+        ]
+      ],
+      "code": "gain + value * risk"
+    },
+    {
+      "role": 1,
+      "ids": [
+        3,
+        6,
+        0,
+        5,
+        1
+      ],
+      "p": [
+        [
+          0.9549425840377808,
+          0.015056992881000042,
+          0.015000060200691223,
+          0.01500022504478693
+        ],
+        [
+          0.19390727579593658,
+          0.21981891989707947,
+          0.586273729801178
+        ],
+        [
+          0.9596448540687561,
+          0.02035471424460411,
+          0.02000032365322113
+        ],
+        [
+          0.28222164511680603,
+          0.5574212670326233,
+          0.16035713255405426
+        ],
+        [
+          0.9696390628814697,
+          0.03036092408001423
+        ]
+      ],
+      "code": "risk * gain - value"
+    },
+    {
+      "role": 1,
+      "ids": [
+        1,
+        5,
+        0,
+        6,
+        2
+      ],
+      "p": [
+        [
+          0.6024712920188904,
+          0.13252849644050002,
+          0.1325000301003456,
+          0.13250011252239347
+        ],
+        [
+          0.2337141806880633,
+          0.40811268488566077,
+          0.35817312697569526
+        ],
+        [
+          0.6466544369856516,
+          0.17666746831188598,
+          0.17667808725188175
+        ],
+        [
+          0.19764965834716955,
+          0.19535634542504945,
+          0.6069940129915873
+        ],
+        [
+          0.29251234605908394,
+          0.7074876129627228
+        ]
+      ],
+      "code": "value - gain * cost"
+    },
+    {
+      "role": 1,
+      "ids": [
+        0,
+        5,
+        1,
+        4,
+        3
+      ],
+      "p": [
+        [
+          0.6024712920188904,
+          0.13252849644050002,
+          0.1325000301003456,
+          0.13250011252239347
+        ],
+        [
+          0.28445821503798163,
+          0.33277813593546546,
+          0.382763663927714
+        ],
+        [
+          0.6449486414591471,
+          0.17675342007229725,
+          0.17829792077342668
+        ],
+        [
+          0.3749983559052149,
+          0.18036713420102993,
+          0.44463450709978736
+        ],
+        [
+          0.274267990142107,
+          0.7257319688796997
+        ]
+      ],
+      "code": "gain - value + risk"
+    }
+  ],
+  "cells": [
+    {
+      "i": 0,
+      "j": 0,
+      "A": {
+        "cost": 1.811197917,
+        "risk": 0.65104167,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "ea80220e4a726d40f0576bfe"
+      },
+      "B": {
+        "cost": 1.597005208,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "4d66cee6956cf30d5fa22c0e"
+      },
+      "all": {
+        "cost": 1.704101562,
+        "risk": 0.71614583,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "aa1a928bf79582d0d49635f0"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "A": {
+        "cost": 1.821940104,
+        "risk": 0.65104167,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "e0f6366f49518ddd9eaf5906"
+      },
+      "B": {
+        "cost": 1.617838542,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "cd5c9f1bfe26c2c21bcb504b"
+      },
+      "all": {
+        "cost": 1.719889323,
+        "risk": 0.71614583,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "19446f5a1b9ae9c0888d7809"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "A": {
+        "cost": 1.874674479,
+        "risk": 0.65104167,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "936071c324629515f43e5786"
+      },
+      "B": {
+        "cost": 1.669270833,
+        "risk": 0.52083333,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9d283c904c81fff8341c112d"
+      },
+      "all": {
+        "cost": 1.771972656,
+        "risk": 0.5859375,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "b977f3d749e8ba468ffdb928"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "A": {
+        "cost": 1.837239583,
+        "risk": 0.0,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "8b3b3f337e9defe1d0a2c008"
+      },
+      "B": {
+        "cost": 1.645833333,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "e0bfc20bf4906363ad334f6f"
+      },
+      "all": {
+        "cost": 1.741536458,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5e681bc0e51c3cc6b0213248"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 0,
+      "j": 4,
+      "A": {
+        "cost": 1.838541667,
+        "risk": 0.65104167,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "4209b879504156835332a467"
+      },
+      "B": {
+        "cost": 1.6328125,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "e9bf231ba467a422e9efb7d2"
+      },
+      "all": {
+        "cost": 1.735677083,
+        "risk": 0.71614583,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "42380db9f7f9ec60439b5a51"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "A": {
+        "cost": 1.879882812,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "de55d8e8437cd42de92ebb11"
+      },
+      "B": {
+        "cost": 1.675455729,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "bd901ff810eeb764ff6a5da7"
+      },
+      "all": {
+        "cost": 1.777669271,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "cecdf47383b4bd8bbfbd0a7c"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "A": {
+        "cost": 1.866210938,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "102cb8ec410b24a98a5a02e6"
+      },
+      "B": {
+        "cost": 1.693359375,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "d9b38aed449509a01a2d07fd"
+      },
+      "all": {
+        "cost": 1.779785156,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "c22f4fe3b7db2978d8bee28f"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "A": {
+        "cost": 1.965494792,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "be2cd53406bf90c06caef059"
+      },
+      "B": {
+        "cost": 1.698567708,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "47e45092589f5951cb8cf65f"
+      },
+      "all": {
+        "cost": 1.83203125,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "d6b021d2bdd1dba5c871046d"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "A": {
+        "cost": 1.901692708,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "59c5f5eb0f42f2273f21e29d"
+      },
+      "B": {
+        "cost": 1.683919271,
+        "risk": 0.78125,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "c14ed2f0d271ba621d68bdb0"
+      },
+      "all": {
+        "cost": 1.79280599,
+        "risk": 0.71614583,
+        "scene": "hot",
+        "metric": 0,
+        "sig": "46342d41128223747edde326"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "A": {
+        "cost": 1.918619792,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "03d189980315a11026bc445a"
+      },
+      "B": {
+        "cost": 1.704101562,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "0ca19dc0afc30ee7f6dc9225"
+      },
+      "all": {
+        "cost": 1.811360677,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "4673ee9339df8e21a241d22a"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "A": {
+        "cost": 1.959309896,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "a0e507956918e5c3fc3b775c"
+      },
+      "B": {
+        "cost": 1.694986979,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "4b3b3293807e9252b0ed18cc"
+      },
+      "all": {
+        "cost": 1.827148438,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "460a3421125f1c2d313e5f6e"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "A": {
+        "cost": 1.962890625,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "d3c1da2c7a784f9da72dadf6"
+      },
+      "B": {
+        "cost": 1.696614583,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "ee073862c02aa6534f7cf7f6"
+      },
+      "all": {
+        "cost": 1.829752604,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "17d7625f51535731b922910e"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "A": {
+        "cost": 1.969726562,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "033e3267aca7aeaa8cdd33c2"
+      },
+      "B": {
+        "cost": 1.713867188,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "54f0c4c184bdf73252119f86"
+      },
+      "all": {
+        "cost": 1.841796875,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "8c3c6aae1e77f657e156dc8d"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "A": {
+        "cost": 1.962890625,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "73b037a28f5e440d1fd54110"
+      },
+      "B": {
+        "cost": 1.6953125,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5894c937a361be142462c8ef"
+      },
+      "all": {
+        "cost": 1.829101562,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "759ce0ff874c5964480594a5"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "A": {
+        "cost": 1.975585938,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1948c7155ff3542002b5b092"
+      },
+      "B": {
+        "cost": 1.677408854,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "e53d7bc0df3dd861b010880d"
+      },
+      "all": {
+        "cost": 1.826497396,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "53b789c227a47c30695b8324"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "A": {
+        "cost": 1.968098958,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "3f93a5b4514371b004564566"
+      },
+      "B": {
+        "cost": 1.740885417,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "487218cd5a68f3ab8313e242"
+      },
+      "all": {
+        "cost": 1.854492188,
+        "risk": 0.78125,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "be5cfc76522a51cade44e58c"
+      },
+      "weak": "mixed",
+      "bad": 0
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "A": {
+        "cost": 2.016276042,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "0a2d5363e5c660bcd1bbafec"
+      },
+      "B": {
+        "cost": 1.745442708,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "84e629be293ddc783eda0d88"
+      },
+      "all": {
+        "cost": 1.880859375,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "1cfb48a9b1472c2dd5451f48"
+      },
+      "weak": "switch",
+      "bad": 0
+    },
+    {
+      "i": 3,
+      "j": 2,
+      "A": {
+        "cost": 1.981119792,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "a58564011a1d42a095a4c3a8"
+      },
+      "B": {
+        "cost": 1.725260417,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "338939e9c7f92fbdbc1a8006"
+      },
+      "all": {
+        "cost": 1.853190104,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9ee0a58da4ec35e8435e2fd1"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 3,
+      "j": 3,
+      "A": {
+        "cost": 2.067708333,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "fa6f719acd26f99d08f85835"
+      },
+      "B": {
+        "cost": 1.784505208,
+        "risk": 0.78125,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "5d811787e6c029c358e06f11"
+      },
+      "all": {
+        "cost": 1.926106771,
+        "risk": 0.78125,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "c1aa0b2cf2339d210feadeb5"
+      },
+      "weak": "switch",
+      "bad": 0
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "A": {
+        "cost": 2.045898438,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6eee946d6d342dbc0470da2d"
+      },
+      "B": {
+        "cost": 1.745442708,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "a75c480728e7eb3ad0ce658b"
+      },
+      "all": {
+        "cost": 1.895670573,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "ec658e2a01d678fe0ee54baa"
+      },
+      "weak": "switch",
+      "bad": 0
+    },
+    {
+      "i": 4,
+      "j": 0,
+      "A": {
+        "cost": 1.970703125,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "e5cb607ce8b8c6d5b6f2dde6"
+      },
+      "B": {
+        "cost": 1.737304688,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "43b5d2e84b4767803f78e62c"
+      },
+      "all": {
+        "cost": 1.854003906,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5a392ee6d5aeb1d2699e3416"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 4,
+      "j": 1,
+      "A": {
+        "cost": 2.011067708,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "cac451ee41dd18c87d9f2ba5"
+      },
+      "B": {
+        "cost": 1.742838542,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "11542a95c3f7dc4d7740253b"
+      },
+      "all": {
+        "cost": 1.876953125,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "e6bcbcbe80388def0362e2d9"
+      },
+      "weak": "switch",
+      "bad": 0
+    },
+    {
+      "i": 4,
+      "j": 2,
+      "A": {
+        "cost": 1.990559896,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "079169d7af800935e03d689d"
+      },
+      "B": {
+        "cost": 1.734700521,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "48252104ffbed420e93b6482"
+      },
+      "all": {
+        "cost": 1.862630208,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5217c448d59b3acf7f7a9cf7"
+      },
+      "weak": "scan",
+      "bad": 0
+    },
+    {
+      "i": 4,
+      "j": 3,
+      "A": {
+        "cost": 2.039388021,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "27e8aafedb09be7eacc8faf1"
+      },
+      "B": {
+        "cost": 1.766601562,
+        "risk": 0.78125,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "4814d798c7d3633129a4180b"
+      },
+      "all": {
+        "cost": 1.902994792,
+        "risk": 0.78125,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "a2bbc659d5087975571393fd"
+      },
+      "weak": "switch",
+      "bad": 0
+    },
+    {
+      "i": 4,
+      "j": 4,
+      "A": {
+        "cost": 2.030924479,
+        "risk": 0.78125,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "b90bab8479f9dde6662ab36f"
+      },
+      "B": {
+        "cost": 1.746419271,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "878609b853c8ba1191920ce1"
+      },
+      "all": {
+        "cost": 1.888671875,
+        "risk": 0.78125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "5966856ff8cc4cf6928bdc68"
+      },
+      "weak": "switch",
+      "bad": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "axis": 0,
+      "a": 1,
+      "b": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    },
+    {
+      "axis": 0,
+      "a": 1,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 5,
+      "direction": 1
+    },
+    {
+      "axis": 0,
+      "a": 1,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 5,
+      "direction": 1
+    },
+    {
+      "axis": 0,
+      "a": 2,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 5,
+      "direction": 1
+    },
+    {
+      "axis": 0,
+      "a": 2,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "stable",
+      "distinct": "stable",
+      "robust": "stable",
+      "support": 5,
+      "direction": 1
+    },
+    {
+      "axis": 0,
+      "a": 3,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 1,
+      "b": 2,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 1,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 4,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 1,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 4,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 2,
+      "b": 3,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 2,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    },
+    {
+      "axis": 1,
+      "a": 3,
+      "b": 4,
+      "partners": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "votes": [
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ]
+      ],
+      "duplicate": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "pooled": "reversal",
+      "distinct": "reversal",
+      "robust": "reversal",
+      "support": 5,
+      "direction": 0
+    }
+  ],
+  "labels": {
+    "paired": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "random": [
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "rehearsal": [
+    [
+      3,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      7,
+      2
+    ]
+  ],
+  "feedback": {
+    "leader": [
+      "gain * value - risk",
+      "gain + value - cost"
+    ],
+    "saved": 8.5,
+    "weak": "scan",
+    "bad": 0
+  },
+  "training": {
+    "paired": {
+      "loss": [
+        1.5258930921554565,
+        1.8751978874206543,
+        1.4541258811950684
+      ],
+      "norm": [
+        2.8518526554107666,
+        15.131694793701172,
+        6.980626106262207
+      ],
+      "initial": [
+        [
+          -1.6715593338012695,
+          -9.684995651245117
+        ],
+        [
+          -1.6715593338012695,
+          -6.209657669067383
+        ],
+        [
+          -3.4546780586242676,
+          -6.689644813537598
+        ],
+        [
+          -1.1342803239822388,
+          -6.613908767700195
+        ],
+        [
+          -3.8974480628967285,
+          -7.769777297973633
+        ],
+        [
+          -2.446119546890259,
+          -10.330375671386719
+        ]
+      ],
+      "end": [
+        [
+          -1.717993140220642,
+          -9.841282844543457
+        ],
+        [
+          -1.717993140220642,
+          -6.366175651550293
+        ],
+        [
+          -1.977323055267334,
+          -5.417460918426514
+        ],
+        [
+          -1.5388352870941162,
+          -5.792968273162842
+        ],
+        [
+          -2.9133360385894775,
+          -7.511927127838135
+        ],
+        [
+          -1.4420716762542725,
+          -9.584287643432617
+        ]
+      ]
+    },
+    "random": {
+      "loss": [
+        1.6354892253875732,
+        1.2301456928253174,
+        1.137970209121704
+      ],
+      "norm": [
+        8.53676986694336,
+        2.4129631519317627,
+        1.7529340982437134
+      ],
+      "initial": [
+        [
+          -3.1129086017608643,
+          -5.730072975158691
+        ],
+        [
+          -0.9676567912101746,
+          -9.205456733703613
+        ],
+        [
+          -3.042893171310425,
+          -6.512080192565918
+        ],
+        [
+          -1.5290894508361816,
+          -15.102909088134766
+        ],
+        [
+          -4.335308074951172,
+          -7.62015438079834
+        ],
+        [
+          -3.1665759086608887,
+          -10.786652565002441
+        ]
+      ],
+      "end": [
+        [
+          -1.137242078781128,
+          -7.163379669189453
+        ],
+        [
+          -1.6347534656524658,
+          -10.63638973236084
+        ],
+        [
+          -4.243651866912842,
+          -7.6943511962890625
+        ],
+        [
+          -1.4158663749694824,
+          -15.872517585754395
+        ],
+        [
+          -3.389824867248535,
+          -9.27220344543457
+        ],
+        [
+          -1.3722680807113647,
+          -12.84799575805664
+        ]
+      ]
+    }
+  },
+  "after": {
+    "paired": "c65d76e6bc5b7cf12d1a07d0daca22023b162572f44fcccce4648a8748f11e40",
+    "random": "8e490d6362bdffa1a6342573d1f91dbd7a8959b062a5345a425d1bbe1ab97d62"
+  }
+}
