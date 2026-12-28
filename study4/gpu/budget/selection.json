@@ -1,0 +1,1479 @@
+{
+  "paired": {
+    "winner": {
+      "group": "paired_safe",
+      "rep": 3,
+      "policy": {
+        "overlay": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ]
+      },
+      "cost": 1471.657656717,
+      "risk": 0.1400245,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1dd76e0a782f539ccbef1637",
+      "bad": 3,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1835.467587131,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "9992dc12a36c313e98aac613",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 0,
+        "policy": [
+          "life",
+          "min( ( fast * spread - slow * fast / 2), 0.5)"
+        ],
+        "cost": 1388.384347196,
+        "risk": 0.7134815,
+        "scene": "low",
+        "metric": 1,
+        "sig": "8796c3c48a5aae0d22935630",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 1,
+        "policy": [
+          "min( ( life - fill * 1 / 1) * 0.5, 1)",
+          "min( ( fast - spread * 1 / 2 - 2), 1)"
+        ],
+        "cost": 1383.895300319,
+        "risk": 0.76991433,
+        "scene": "low",
+        "metric": 1,
+        "sig": "472998b1dbfecc9e2c44e770",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 2,
+        "policy": [
+          "life",
+          "( ( peak - floor) / 1) * 0.5"
+        ],
+        "cost": 1382.924541521,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "14103b888ac2cd5dfcacd349",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 3,
+        "policy": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ],
+        "cost": 1382.917579185,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2c870d6ae38c01ae89b5f45d",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 4,
+        "policy": [
+          "life",
+          "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+        ],
+        "cost": 1383.740240117,
+        "risk": 0.76645848,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0895bb90231be47efecdd85c",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 5,
+        "policy": [
+          "life",
+          "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+        ],
+        "cost": 1552.465419308,
+        "risk": 0.43204625,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6cd672f1c074fa7564b92b09",
+        "bad": 7,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 6,
+        "policy": [
+          "life",
+          "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+        ],
+        "cost": 1382.802735429,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "3cb162a16dc0db32ee103d2c",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 7,
+        "policy": [
+          "life",
+          "( pressure * queue / fast - 2 + fast)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 8,
+        "policy": [
+          "life",
+          "min( ( peak - floor + 2 * queue - 2), 1)"
+        ],
+        "cost": 1382.66932183,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "334d4faf6e8d9d52ef06a244",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 9,
+        "policy": [
+          "life",
+          "fast + spread"
+        ],
+        "cost": 1617.705999121,
+        "risk": 0.00747565,
+        "scene": "high",
+        "metric": 0,
+        "sig": "380d971532a8a3d625b6a52d",
+        "bad": 5,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( fast * spread - slow * fast / 2), 0.5)"
+          ]
+        },
+        "cost": 1472.24675044,
+        "risk": 0.14751094,
+        "scene": "low",
+        "metric": 1,
+        "sig": "74e935f1faf047a9704468b5",
+        "bad": 4,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 1,
+        "policy": {
+          "overlay": [
+            "min( ( life - fill * 1 / 1) * 0.5, 1)",
+            "min( ( fast - spread * 1 / 2 - 2), 1)"
+          ]
+        },
+        "cost": 1472.152131147,
+        "risk": 0.14617134,
+        "scene": "low",
+        "metric": 1,
+        "sig": "01d535b9e4039eef68435a26",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "life",
+            "( ( peak - floor) / 1) * 0.5"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "max( life, min( fill, floor * size / 1 * late / wait))",
+            "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+          ]
+        },
+        "cost": 1471.657656717,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "1dd76e0a782f539ccbef1637",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+          ]
+        },
+        "cost": 1471.996208219,
+        "risk": 0.13931626,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d9973a43bd580732c6a2ac2b",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+          ]
+        },
+        "cost": 1600.464910045,
+        "risk": 0.20509161,
+        "scene": "low",
+        "metric": 1,
+        "sig": "38d3597efa132ddee4bfbb11",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "life",
+            "( pressure * queue / fast - 2 + fast)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( peak - floor + 2 * queue - 2), 1)"
+          ]
+        },
+        "cost": 1471.664105274,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0bc31e4a76bcc297ec46ebd0",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "life",
+            "fast + spread"
+          ]
+        },
+        "cost": 1637.857616733,
+        "risk": 0.01333294,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "8e9941677eabca1992b66d4c",
+        "bad": 2,
+        "eligible": true
+      }
+    ]
+  },
+  "fixed": {
+    "winner": {
+      "group": "fixed_safe",
+      "rep": 3,
+      "policy": {
+        "overlay": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ]
+      },
+      "cost": 1471.657656717,
+      "risk": 0.1400245,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1dd76e0a782f539ccbef1637",
+      "bad": 3,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1835.467587131,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "9992dc12a36c313e98aac613",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed",
+        "rep": 0,
+        "policy": [
+          "life",
+          "min( ( fast * spread - slow * fast / 2), 0.5)"
+        ],
+        "cost": 1388.384347196,
+        "risk": 0.7134815,
+        "scene": "low",
+        "metric": 1,
+        "sig": "8796c3c48a5aae0d22935630",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 1,
+        "policy": [
+          "min( ( life - fill * 1 / 1) * 0.5, 1)",
+          "min( ( fast - spread * 1 / 2 - 2), 1)"
+        ],
+        "cost": 1383.895300319,
+        "risk": 0.76991433,
+        "scene": "low",
+        "metric": 1,
+        "sig": "472998b1dbfecc9e2c44e770",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 2,
+        "policy": [
+          "life",
+          "( ( peak - floor) / 1) * 0.5"
+        ],
+        "cost": 1382.924541521,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "14103b888ac2cd5dfcacd349",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 3,
+        "policy": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ],
+        "cost": 1382.917579185,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2c870d6ae38c01ae89b5f45d",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 4,
+        "policy": [
+          "life",
+          "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+        ],
+        "cost": 1383.740240117,
+        "risk": 0.76645848,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0895bb90231be47efecdd85c",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 5,
+        "policy": [
+          "life",
+          "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+        ],
+        "cost": 1552.465419308,
+        "risk": 0.43204625,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6cd672f1c074fa7564b92b09",
+        "bad": 7,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 6,
+        "policy": [
+          "life",
+          "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+        ],
+        "cost": 1382.802735429,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "3cb162a16dc0db32ee103d2c",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 7,
+        "policy": [
+          "life",
+          "( pressure * queue / fast - 2 + fast)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 8,
+        "policy": [
+          "life",
+          "min( ( peak - floor + 2 * queue - 2), 1)"
+        ],
+        "cost": 1382.66932183,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "334d4faf6e8d9d52ef06a244",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 9,
+        "policy": [
+          "life",
+          "fast + spread"
+        ],
+        "cost": 1617.705999121,
+        "risk": 0.00747565,
+        "scene": "high",
+        "metric": 0,
+        "sig": "380d971532a8a3d625b6a52d",
+        "bad": 5,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( fast * spread - slow * fast / 2), 0.5)"
+          ]
+        },
+        "cost": 1472.24675044,
+        "risk": 0.14751094,
+        "scene": "low",
+        "metric": 1,
+        "sig": "74e935f1faf047a9704468b5",
+        "bad": 4,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 1,
+        "policy": {
+          "overlay": [
+            "min( ( life - fill * 1 / 1) * 0.5, 1)",
+            "min( ( fast - spread * 1 / 2 - 2), 1)"
+          ]
+        },
+        "cost": 1472.152131147,
+        "risk": 0.14617134,
+        "scene": "low",
+        "metric": 1,
+        "sig": "01d535b9e4039eef68435a26",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "life",
+            "( ( peak - floor) / 1) * 0.5"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "max( life, min( fill, floor * size / 1 * late / wait))",
+            "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+          ]
+        },
+        "cost": 1471.657656717,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "1dd76e0a782f539ccbef1637",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+          ]
+        },
+        "cost": 1471.996208219,
+        "risk": 0.13931626,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d9973a43bd580732c6a2ac2b",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+          ]
+        },
+        "cost": 1600.464910045,
+        "risk": 0.20509161,
+        "scene": "low",
+        "metric": 1,
+        "sig": "38d3597efa132ddee4bfbb11",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "life",
+            "( pressure * queue / fast - 2 + fast)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( peak - floor + 2 * queue - 2), 1)"
+          ]
+        },
+        "cost": 1471.664105274,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0bc31e4a76bcc297ec46ebd0",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "life",
+            "fast + spread"
+          ]
+        },
+        "cost": 1637.857616733,
+        "risk": 0.01333294,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "8e9941677eabca1992b66d4c",
+        "bad": 2,
+        "eligible": true
+      }
+    ]
+  },
+  "whole": {
+    "winner": {
+      "group": "whole_safe",
+      "rep": 3,
+      "policy": {
+        "overlay": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ]
+      },
+      "cost": 1471.657656717,
+      "risk": 0.1400245,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1dd76e0a782f539ccbef1637",
+      "bad": 3,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1835.467587131,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "9992dc12a36c313e98aac613",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole",
+        "rep": 0,
+        "policy": [
+          "life",
+          "min( ( fast * spread - slow * fast / 2), 0.5)"
+        ],
+        "cost": 1388.384347196,
+        "risk": 0.7134815,
+        "scene": "low",
+        "metric": 1,
+        "sig": "8796c3c48a5aae0d22935630",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 1,
+        "policy": [
+          "min( ( life - fill * 1 / 1) * 0.5, 1)",
+          "min( ( fast - spread * 1 / 2 - 2), 1)"
+        ],
+        "cost": 1383.895300319,
+        "risk": 0.76991433,
+        "scene": "low",
+        "metric": 1,
+        "sig": "472998b1dbfecc9e2c44e770",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 2,
+        "policy": [
+          "life",
+          "( max( peak, floor * queue / 2) - fast - slow)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 3,
+        "policy": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ],
+        "cost": 1382.917579185,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2c870d6ae38c01ae89b5f45d",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 4,
+        "policy": [
+          "life",
+          "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+        ],
+        "cost": 1383.740240117,
+        "risk": 0.76645848,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0895bb90231be47efecdd85c",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 5,
+        "policy": [
+          "life",
+          "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+        ],
+        "cost": 1552.465419308,
+        "risk": 0.43204625,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6cd672f1c074fa7564b92b09",
+        "bad": 7,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 6,
+        "policy": [
+          "life",
+          "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+        ],
+        "cost": 1382.802735429,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "3cb162a16dc0db32ee103d2c",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 7,
+        "policy": [
+          "life",
+          "( pressure * queue / fast - 2 + fast)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 8,
+        "policy": [
+          "life",
+          "min( ( peak - floor + 2 * queue - 2), 1)"
+        ],
+        "cost": 1382.66932183,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "334d4faf6e8d9d52ef06a244",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 9,
+        "policy": [
+          "life",
+          "fast + spread"
+        ],
+        "cost": 1617.705999121,
+        "risk": 0.00747565,
+        "scene": "high",
+        "metric": 0,
+        "sig": "380d971532a8a3d625b6a52d",
+        "bad": 5,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( fast * spread - slow * fast / 2), 0.5)"
+          ]
+        },
+        "cost": 1472.24675044,
+        "risk": 0.14751094,
+        "scene": "low",
+        "metric": 1,
+        "sig": "74e935f1faf047a9704468b5",
+        "bad": 4,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 1,
+        "policy": {
+          "overlay": [
+            "min( ( life - fill * 1 / 1) * 0.5, 1)",
+            "min( ( fast - spread * 1 / 2 - 2), 1)"
+          ]
+        },
+        "cost": 1472.152131147,
+        "risk": 0.14617134,
+        "scene": "low",
+        "metric": 1,
+        "sig": "01d535b9e4039eef68435a26",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "life",
+            "( max( peak, floor * queue / 2) - fast - slow)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "max( life, min( fill, floor * size / 1 * late / wait))",
+            "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+          ]
+        },
+        "cost": 1471.657656717,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "1dd76e0a782f539ccbef1637",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+          ]
+        },
+        "cost": 1471.996208219,
+        "risk": 0.13931626,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d9973a43bd580732c6a2ac2b",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+          ]
+        },
+        "cost": 1600.464910045,
+        "risk": 0.20509161,
+        "scene": "low",
+        "metric": 1,
+        "sig": "38d3597efa132ddee4bfbb11",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "life",
+            "( pressure * queue / fast - 2 + fast)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( peak - floor + 2 * queue - 2), 1)"
+          ]
+        },
+        "cost": 1471.664105274,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0bc31e4a76bcc297ec46ebd0",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "life",
+            "fast + spread"
+          ]
+        },
+        "cost": 1637.857616733,
+        "risk": 0.01333294,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "8e9941677eabca1992b66d4c",
+        "bad": 2,
+        "eligible": true
+      }
+    ]
+  },
+  "pooled": {
+    "winner": {
+      "group": "pooled_safe",
+      "rep": 3,
+      "policy": {
+        "overlay": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ]
+      },
+      "cost": 1471.657656717,
+      "risk": 0.1400245,
+      "scene": "low",
+      "metric": 1,
+      "sig": "1dd76e0a782f539ccbef1637",
+      "bad": 3,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1835.467587131,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "9992dc12a36c313e98aac613",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 0,
+        "policy": [
+          "life",
+          "min( ( fast * spread - slow * fast / 2), 0.5)"
+        ],
+        "cost": 1388.384347196,
+        "risk": 0.7134815,
+        "scene": "low",
+        "metric": 1,
+        "sig": "8796c3c48a5aae0d22935630",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 1,
+        "policy": [
+          "min( ( life - fill * 1 / 1) * 0.5, 1)",
+          "min( ( fast - spread * 1 / 2 - 2), 1)"
+        ],
+        "cost": 1383.895300319,
+        "risk": 0.76991433,
+        "scene": "low",
+        "metric": 1,
+        "sig": "472998b1dbfecc9e2c44e770",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 2,
+        "policy": [
+          "life",
+          "( max( peak, floor * queue / 2) - fast - slow)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 3,
+        "policy": [
+          "max( life, min( fill, floor * size / 1 * late / wait))",
+          "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+        ],
+        "cost": 1382.917579185,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "2c870d6ae38c01ae89b5f45d",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 4,
+        "policy": [
+          "life",
+          "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+        ],
+        "cost": 1383.740240117,
+        "risk": 0.76645848,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0895bb90231be47efecdd85c",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 5,
+        "policy": [
+          "life",
+          "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+        ],
+        "cost": 1552.465419308,
+        "risk": 0.43204625,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6cd672f1c074fa7564b92b09",
+        "bad": 7,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 6,
+        "policy": [
+          "life",
+          "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+        ],
+        "cost": 1382.802735429,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "3cb162a16dc0db32ee103d2c",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 7,
+        "policy": [
+          "life",
+          "( pressure * queue / fast - 2 + fast)"
+        ],
+        "cost": 1382.644217634,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "4447bd9bdb8733cd793bc8d2",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 8,
+        "policy": [
+          "life",
+          "min( ( peak - floor + 2 * queue - 2), 1)"
+        ],
+        "cost": 1382.66932183,
+        "risk": 0.76754827,
+        "scene": "low",
+        "metric": 1,
+        "sig": "334d4faf6e8d9d52ef06a244",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 9,
+        "policy": [
+          "life",
+          "fast + spread"
+        ],
+        "cost": 1617.705999121,
+        "risk": 0.00747565,
+        "scene": "high",
+        "metric": 0,
+        "sig": "380d971532a8a3d625b6a52d",
+        "bad": 5,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( fast * spread - slow * fast / 2), 0.5)"
+          ]
+        },
+        "cost": 1472.24675044,
+        "risk": 0.14751094,
+        "scene": "low",
+        "metric": 1,
+        "sig": "74e935f1faf047a9704468b5",
+        "bad": 4,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 1,
+        "policy": {
+          "overlay": [
+            "min( ( life - fill * 1 / 1) * 0.5, 1)",
+            "min( ( fast - spread * 1 / 2 - 2), 1)"
+          ]
+        },
+        "cost": 1472.152131147,
+        "risk": 0.14617134,
+        "scene": "low",
+        "metric": 1,
+        "sig": "01d535b9e4039eef68435a26",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "life",
+            "( max( peak, floor * queue / 2) - fast - slow)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "max( life, min( fill, floor * size / 1 * late / wait))",
+            "min( max( floor * pressure / 1, 0.5 * peak * fast), 0.5)"
+          ]
+        },
+        "cost": 1471.657656717,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "1dd76e0a782f539ccbef1637",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( max( peak / floor - 1, 0.5 * 0.5 * 0.5), 1)"
+          ]
+        },
+        "cost": 1471.996208219,
+        "risk": 0.13931626,
+        "scene": "low",
+        "metric": 1,
+        "sig": "d9973a43bd580732c6a2ac2b",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( fast / pressure - 1) * 1, 0.5) * 0.5"
+          ]
+        },
+        "cost": 1600.464910045,
+        "risk": 0.20509161,
+        "scene": "low",
+        "metric": 1,
+        "sig": "38d3597efa132ddee4bfbb11",
+        "bad": 2,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "life",
+            "max( ( peak - floor) / 2, 0.5 * pressure * fast)"
+          ]
+        },
+        "cost": 1471.873849539,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "6b17172fa1158fdba2f8b146",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "life",
+            "( pressure * queue / fast - 2 + fast)"
+          ]
+        },
+        "cost": 1471.665667053,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "c36c3d17035c497ab3310c69",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "life",
+            "min( ( peak - floor + 2 * queue - 2), 1)"
+          ]
+        },
+        "cost": 1471.664105274,
+        "risk": 0.1400245,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0bc31e4a76bcc297ec46ebd0",
+        "bad": 3,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "life",
+            "fast + spread"
+          ]
+        },
+        "cost": 1637.857616733,
+        "risk": 0.01333294,
+        "scene": "burst",
+        "metric": 0,
+        "sig": "8e9941677eabca1992b66d4c",
+        "bad": 2,
+        "eligible": true
+      }
+    ]
+  },
+  "manual": {
+    "winner": {
+      "group": "manual_safe",
+      "rep": 0,
+      "policy": {
+        "overlay": [
+          "fill + life / 8 - late / 8",
+          "0 * pressure"
+        ]
+      },
+      "cost": 1482.372479518,
+      "risk": 0.1627356,
+      "scene": "low",
+      "metric": 1,
+      "sig": "0dbcef28673a2a7f312eb0a9",
+      "bad": 1,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1835.467587131,
+        "risk": 0.0,
+        "scene": "mid",
+        "metric": 4,
+        "sig": "9992dc12a36c313e98aac613",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "manual",
+        "rep": 0,
+        "policy": [
+          "fill + life / 8 - late / 8",
+          "0 * pressure"
+        ],
+        "cost": 1391.794862619,
+        "risk": 0.68591895,
+        "scene": "low",
+        "metric": 1,
+        "sig": "7d92da205fd7af011d1c4e2f",
+        "bad": 8,
+        "eligible": false
+      },
+      {
+        "group": "manual_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "fill + life / 8 - late / 8",
+            "0 * pressure"
+          ]
+        },
+        "cost": 1482.372479518,
+        "risk": 0.1627356,
+        "scene": "low",
+        "metric": 1,
+        "sig": "0dbcef28673a2a7f312eb0a9",
+        "bad": 1,
+        "eligible": true
+      }
+    ]
+  }
+}

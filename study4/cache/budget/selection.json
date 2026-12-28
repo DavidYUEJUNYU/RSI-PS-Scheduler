@@ -1,0 +1,1404 @@
+{
+  "paired": {
+    "winner": {
+      "group": "paired",
+      "rep": 6,
+      "policy": [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ],
+      "cost": 1.839660645,
+      "risk": 0.20345052,
+      "scene": "switch",
+      "metric": 0,
+      "sig": "1d273d31e037801068b915c6",
+      "bad": 0,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 2,
+        "policy": [
+          "min( age, cost * recent / demand + price / fill)",
+          "0 * seen"
+        ],
+        "cost": 1.833638509,
+        "risk": -0.01627604,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "43c9bdbfa980c4fd4b97e1db",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 3,
+        "policy": [
+          "age",
+          "( hits + fast / slow - load * 0.5)"
+        ],
+        "cost": 1.849609375,
+        "risk": 0.69986979,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "292ed1596b6dccf5ae4040cc",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 4,
+        "policy": [
+          "age",
+          "( ( gap + seen - value * hits + fast))"
+        ],
+        "cost": 1.569030762,
+        "risk": 0.50455729,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "28aa57ec23d60bc93c4f558f",
+        "bad": 19,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 5,
+        "policy": [
+          "age",
+          "( hits + fast * slow - seen * ( 1))"
+        ],
+        "cost": 1.737833659,
+        "risk": 1.03352865,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "773fff3745c73f648ff8e24a",
+        "bad": 20,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 6,
+        "policy": [
+          "min( age / fill, max( age - recent * price, 0.5 * age))",
+          "0 * seen"
+        ],
+        "cost": 1.839660645,
+        "risk": 0.20345052,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1d273d31e037801068b915c6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 7,
+        "policy": [
+          "age",
+          "( ( hits / fast - slow) * 1 + load)"
+        ],
+        "cost": 1.842142741,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "cb23b2db3178b011261234a6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired",
+        "rep": 8,
+        "policy": [
+          "age",
+          "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+        ],
+        "cost": 1.655395508,
+        "risk": -0.36621094,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "91fa3ff41997a43e4b3fd045",
+        "bad": 9,
+        "eligible": false
+      },
+      {
+        "group": "paired",
+        "rep": 9,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "min( age, cost * recent / demand + price / fill)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.832987467,
+        "risk": 0.06510417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "63153d849b1838b985e40aa8",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "paired_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast / slow - load * 0.5)"
+          ]
+        },
+        "cost": 1.837463379,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "f26b4c780928662416abdd45",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "paired_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( gap + seen - value * hits + fast))"
+          ]
+        },
+        "cost": 1.702006022,
+        "risk": 0.74869792,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1bf976952461d2c66422771d",
+        "bad": 61,
+        "eligible": false
+      },
+      {
+        "group": "paired_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast * slow - seen * ( 1))"
+          ]
+        },
+        "cost": 1.762207031,
+        "risk": 0.6266276,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "20378ec49db8ab8b5ff3bc8a",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "paired_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "min( age / fill, max( age - recent * price, 0.5 * age))",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.83984375,
+        "risk": 0.21158854,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6c753f554f2b24c3b6b65843",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( hits / fast - slow) * 1 + load)"
+          ]
+        },
+        "cost": 1.8418986,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "b85356384370db4dd42d29fb",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "paired_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "age",
+            "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+          ]
+        },
+        "cost": 1.720031738,
+        "risk": 0.00813802,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "30e1dddc6f9fa9f317ffc746",
+        "bad": 35,
+        "eligible": false
+      },
+      {
+        "group": "paired_safe",
+        "rep": 9,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      }
+    ]
+  },
+  "fixed": {
+    "winner": {
+      "group": "fixed_safe",
+      "rep": 7,
+      "policy": {
+        "overlay": [
+          "age",
+          "( ( hits / fast - slow) * 1 + load)"
+        ]
+      },
+      "cost": 1.8418986,
+      "risk": 0.00813802,
+      "scene": "mixed",
+      "metric": 0,
+      "sig": "b85356384370db4dd42d29fb",
+      "bad": 0,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed",
+        "rep": 0,
+        "policy": [
+          "age",
+          "( hits + fast - slow) / ( load - fast)"
+        ],
+        "cost": 1.81060791,
+        "risk": 0.08138021,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "b6d76da1c12320d549d5d1b4",
+        "bad": 26,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed",
+        "rep": 2,
+        "policy": [
+          "min( age, cost * recent / demand + price / fill)",
+          "0 * seen"
+        ],
+        "cost": 1.833638509,
+        "risk": -0.01627604,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "43c9bdbfa980c4fd4b97e1db",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 3,
+        "policy": [
+          "age",
+          "( hits + fast / slow - load * 0.5)"
+        ],
+        "cost": 1.849609375,
+        "risk": 0.69986979,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "292ed1596b6dccf5ae4040cc",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 4,
+        "policy": [
+          "min( ( age / fill + recent / demand - price), age)",
+          "0 * seen"
+        ],
+        "cost": 1.837483724,
+        "risk": 0.65104167,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "55d668f1fad7178afde5468f",
+        "bad": 20,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 5,
+        "policy": [
+          "age",
+          "( hits + fast * slow - seen * ( 1))"
+        ],
+        "cost": 1.737833659,
+        "risk": 1.03352865,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "773fff3745c73f648ff8e24a",
+        "bad": 20,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 6,
+        "policy": [
+          "max( age / fill, ( age - recent * price) / 0.5)",
+          "0 * seen"
+        ],
+        "cost": 1.754679362,
+        "risk": -0.60221354,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "4a29e6b35c5661cc1b7429e2",
+        "bad": 8,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 7,
+        "policy": [
+          "age",
+          "( ( hits / fast - slow) * 1 + load)"
+        ],
+        "cost": 1.842142741,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "cb23b2db3178b011261234a6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed",
+        "rep": 8,
+        "policy": [
+          "age",
+          "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+        ],
+        "cost": 1.655395508,
+        "risk": -0.36621094,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "91fa3ff41997a43e4b3fd045",
+        "bad": 9,
+        "eligible": false
+      },
+      {
+        "group": "fixed",
+        "rep": 9,
+        "policy": [
+          "age",
+          "min( ( gap / slow + fast / 1 - hits), 0.5)"
+        ],
+        "cost": 1.652526855,
+        "risk": -0.24414062,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "b0af9e0a9d74594478758dd4",
+        "bad": 13,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast - slow) / ( load - fast)"
+          ]
+        },
+        "cost": 1.821940104,
+        "risk": 0.1546224,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "cdcf417eaa6c66a153027242",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "min( age, cost * recent / demand + price / fill)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.832987467,
+        "risk": 0.06510417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "63153d849b1838b985e40aa8",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast / slow - load * 0.5)"
+          ]
+        },
+        "cost": 1.837463379,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "f26b4c780928662416abdd45",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "min( ( age / fill + recent / demand - price), age)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.835327148,
+        "risk": 0.21158854,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "0a844765f043b9a46de2f32e",
+        "bad": 21,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast * slow - seen * ( 1))"
+          ]
+        },
+        "cost": 1.762207031,
+        "risk": 0.6266276,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "20378ec49db8ab8b5ff3bc8a",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "max( age / fill, ( age - recent * price) / 0.5)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.771097819,
+        "risk": -0.27669271,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "5abfc1c120690843794fdcec",
+        "bad": 23,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( hits / fast - slow) * 1 + load)"
+          ]
+        },
+        "cost": 1.8418986,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "b85356384370db4dd42d29fb",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "age",
+            "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+          ]
+        },
+        "cost": 1.720031738,
+        "risk": 0.00813802,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "30e1dddc6f9fa9f317ffc746",
+        "bad": 35,
+        "eligible": false
+      },
+      {
+        "group": "fixed_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "age",
+            "min( ( gap / slow + fast / 1 - hits), 0.5)"
+          ]
+        },
+        "cost": 1.73063151,
+        "risk": -0.35807292,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "12187309c671ad45f3ab5886",
+        "bad": 51,
+        "eligible": false
+      }
+    ]
+  },
+  "whole": {
+    "winner": {
+      "group": "whole",
+      "rep": 6,
+      "policy": [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ],
+      "cost": 1.839660645,
+      "risk": 0.20345052,
+      "scene": "switch",
+      "metric": 0,
+      "sig": "1d273d31e037801068b915c6",
+      "bad": 0,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole",
+        "rep": 0,
+        "policy": [
+          "age",
+          "( hits + fast - slow) / ( load - fast)"
+        ],
+        "cost": 1.81060791,
+        "risk": 0.08138021,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "b6d76da1c12320d549d5d1b4",
+        "bad": 26,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole",
+        "rep": 2,
+        "policy": [
+          "min( age, cost * recent / demand + price / fill)",
+          "0 * seen"
+        ],
+        "cost": 1.833638509,
+        "risk": -0.01627604,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "43c9bdbfa980c4fd4b97e1db",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 3,
+        "policy": [
+          "age",
+          "( hits + fast / slow - load * 0.5)"
+        ],
+        "cost": 1.849609375,
+        "risk": 0.69986979,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "292ed1596b6dccf5ae4040cc",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 4,
+        "policy": [
+          "age",
+          "( ( gap + seen - value * hits + fast))"
+        ],
+        "cost": 1.569030762,
+        "risk": 0.50455729,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "28aa57ec23d60bc93c4f558f",
+        "bad": 19,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 5,
+        "policy": [
+          "age",
+          "( hits + fast * slow - seen * ( 1))"
+        ],
+        "cost": 1.737833659,
+        "risk": 1.03352865,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "773fff3745c73f648ff8e24a",
+        "bad": 20,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 6,
+        "policy": [
+          "min( age / fill, max( age - recent * price, 0.5 * age))",
+          "0 * seen"
+        ],
+        "cost": 1.839660645,
+        "risk": 0.20345052,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1d273d31e037801068b915c6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole",
+        "rep": 7,
+        "policy": [
+          "age",
+          "( ( hits / fast - slow) * 1 + load)"
+        ],
+        "cost": 1.842142741,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "cb23b2db3178b011261234a6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole",
+        "rep": 8,
+        "policy": [
+          "age",
+          "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+        ],
+        "cost": 1.655395508,
+        "risk": -0.36621094,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "91fa3ff41997a43e4b3fd045",
+        "bad": 9,
+        "eligible": false
+      },
+      {
+        "group": "whole",
+        "rep": 9,
+        "policy": [
+          "min( age, max( cost / recent, fill / burst) + demand - uses)",
+          "( ( fast / slow - 0.5) * value + hits)"
+        ],
+        "cost": 1.678161621,
+        "risk": 0.75683594,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "18ecab3b826a886526148c8f",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast - slow) / ( load - fast)"
+          ]
+        },
+        "cost": 1.821940104,
+        "risk": 0.1546224,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "cdcf417eaa6c66a153027242",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "min( age, cost * recent / demand + price / fill)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.832987467,
+        "risk": 0.06510417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "63153d849b1838b985e40aa8",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast / slow - load * 0.5)"
+          ]
+        },
+        "cost": 1.837463379,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "f26b4c780928662416abdd45",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( gap + seen - value * hits + fast))"
+          ]
+        },
+        "cost": 1.702006022,
+        "risk": 0.74869792,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1bf976952461d2c66422771d",
+        "bad": 61,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast * slow - seen * ( 1))"
+          ]
+        },
+        "cost": 1.762207031,
+        "risk": 0.6266276,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "20378ec49db8ab8b5ff3bc8a",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "min( age / fill, max( age - recent * price, 0.5 * age))",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.83984375,
+        "risk": 0.21158854,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6c753f554f2b24c3b6b65843",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( hits / fast - slow) * 1 + load)"
+          ]
+        },
+        "cost": 1.8418986,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "b85356384370db4dd42d29fb",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "whole_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "age",
+            "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+          ]
+        },
+        "cost": 1.720031738,
+        "risk": 0.00813802,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "30e1dddc6f9fa9f317ffc746",
+        "bad": 35,
+        "eligible": false
+      },
+      {
+        "group": "whole_safe",
+        "rep": 9,
+        "policy": {
+          "overlay": [
+            "min( age, max( cost / recent, fill / burst) + demand - uses)",
+            "( ( fast / slow - 0.5) * value + hits)"
+          ]
+        },
+        "cost": 1.754964193,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "6386aa10b6d2a5e2cd295cf3",
+        "bad": 53,
+        "eligible": false
+      }
+    ]
+  },
+  "pooled": {
+    "winner": {
+      "group": "pooled",
+      "rep": 6,
+      "policy": [
+        "min( age / fill, max( age - recent * price, 0.5 * age))",
+        "0 * seen"
+      ],
+      "cost": 1.839660645,
+      "risk": 0.20345052,
+      "scene": "switch",
+      "metric": 0,
+      "sig": "1d273d31e037801068b915c6",
+      "bad": 0,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 2,
+        "policy": [
+          "min( age, cost * recent / demand + price / fill)",
+          "0 * seen"
+        ],
+        "cost": 1.833638509,
+        "risk": -0.01627604,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "43c9bdbfa980c4fd4b97e1db",
+        "bad": 14,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 3,
+        "policy": [
+          "age",
+          "( hits + fast / slow - load * 0.5)"
+        ],
+        "cost": 1.849609375,
+        "risk": 0.69986979,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "292ed1596b6dccf5ae4040cc",
+        "bad": 36,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 4,
+        "policy": [
+          "age",
+          "( ( gap + seen - value * hits + fast))"
+        ],
+        "cost": 1.569030762,
+        "risk": 0.50455729,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "28aa57ec23d60bc93c4f558f",
+        "bad": 19,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 5,
+        "policy": [
+          "age",
+          "( hits + fast * slow - seen * ( 1))"
+        ],
+        "cost": 1.737833659,
+        "risk": 1.03352865,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "773fff3745c73f648ff8e24a",
+        "bad": 20,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 6,
+        "policy": [
+          "min( age / fill, max( age - recent * price, 0.5 * age))",
+          "0 * seen"
+        ],
+        "cost": 1.839660645,
+        "risk": 0.20345052,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1d273d31e037801068b915c6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 7,
+        "policy": [
+          "age",
+          "( ( hits / fast - slow) * 1 + load)"
+        ],
+        "cost": 1.842142741,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "cb23b2db3178b011261234a6",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled",
+        "rep": 8,
+        "policy": [
+          "age",
+          "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+        ],
+        "cost": 1.655395508,
+        "risk": -0.36621094,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "91fa3ff41997a43e4b3fd045",
+        "bad": 9,
+        "eligible": false
+      },
+      {
+        "group": "pooled",
+        "rep": 9,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 1,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 2,
+        "policy": {
+          "overlay": [
+            "min( age, cost * recent / demand + price / fill)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.832987467,
+        "risk": 0.06510417,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "63153d849b1838b985e40aa8",
+        "bad": 15,
+        "eligible": false
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 3,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast / slow - load * 0.5)"
+          ]
+        },
+        "cost": 1.837463379,
+        "risk": 0.390625,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "f26b4c780928662416abdd45",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 4,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( gap + seen - value * hits + fast))"
+          ]
+        },
+        "cost": 1.702006022,
+        "risk": 0.74869792,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "1bf976952461d2c66422771d",
+        "bad": 61,
+        "eligible": false
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 5,
+        "policy": {
+          "overlay": [
+            "age",
+            "( hits + fast * slow - seen * ( 1))"
+          ]
+        },
+        "cost": 1.762207031,
+        "risk": 0.6266276,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "20378ec49db8ab8b5ff3bc8a",
+        "bad": 34,
+        "eligible": false
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 6,
+        "policy": {
+          "overlay": [
+            "min( age / fill, max( age - recent * price, 0.5 * age))",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.83984375,
+        "risk": 0.21158854,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "6c753f554f2b24c3b6b65843",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 7,
+        "policy": {
+          "overlay": [
+            "age",
+            "( ( hits / fast - slow) * 1 + load)"
+          ]
+        },
+        "cost": 1.8418986,
+        "risk": 0.00813802,
+        "scene": "mixed",
+        "metric": 0,
+        "sig": "b85356384370db4dd42d29fb",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 8,
+        "policy": {
+          "overlay": [
+            "age",
+            "max( abs( seen - fast / slow) / 2, 0.5 * gap)"
+          ]
+        },
+        "cost": 1.720031738,
+        "risk": 0.00813802,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "30e1dddc6f9fa9f317ffc746",
+        "bad": 35,
+        "eligible": false
+      },
+      {
+        "group": "pooled_safe",
+        "rep": 9,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      }
+    ]
+  },
+  "manual": {
+    "winner": {
+      "group": "base",
+      "rep": 0,
+      "policy": "base",
+      "cost": 1.841918945,
+      "risk": 0.0,
+      "scene": "switch",
+      "metric": 0,
+      "sig": "8ded67aa786a6d5bfe2f8a79",
+      "bad": 0,
+      "eligible": true
+    },
+    "candidates": [
+      {
+        "group": "base",
+        "rep": 0,
+        "policy": "base",
+        "cost": 1.841918945,
+        "risk": 0.0,
+        "scene": "switch",
+        "metric": 0,
+        "sig": "8ded67aa786a6d5bfe2f8a79",
+        "bad": 0,
+        "eligible": true
+      },
+      {
+        "group": "manual",
+        "rep": 0,
+        "policy": [
+          "age / (cost + 0.1)",
+          "0 * seen"
+        ],
+        "cost": 1.563191732,
+        "risk": 3.125,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "9602e93d11ef07d4e4cac7fb",
+        "bad": 99,
+        "eligible": false
+      },
+      {
+        "group": "manual_safe",
+        "rep": 0,
+        "policy": {
+          "overlay": [
+            "age / (cost + 0.1)",
+            "0 * seen"
+          ]
+        },
+        "cost": 1.732462565,
+        "risk": 1.03352865,
+        "scene": "scan",
+        "metric": 0,
+        "sig": "1fd3b43de80e8eb1bc6f450e",
+        "bad": 90,
+        "eligible": false
+      }
+    ]
+  }
+}
