@@ -150,3 +150,93 @@ def train(out,net,pool,mode):
     weights=[learn(out,net,pool,i,mode) for i in range(16)]
     record(out/'endpoints.json',weights,mode!='train')
     print('PASS source',mode,len(weights))
+
+def target_catalog(out,task,net,mode):
+    sealed=load(out/'endpoints.json')
+    assert len(sealed)==16
+    clean=clean_forms()
+    assert len(clean)==20
+    groups={k:[] for k in ('frozen','ordinary','direction','prior')}
+    qs=prompts(task)
+    for r,h in enumerate(sealed):
+        seed=960000+r
+        first=load(out/'source'/'rounds'/f'{r:02d}_01.json')['before']
+        assert h==load(out/'source'/'rounds'/f'{r:02d}_08.json')['after']
+        assert first['ordinary']==first['direction']
+        for arm in groups:
+            path=out/task/'new'/f'{arm}_{r:02d}.json'
+            if arm=='prior':
+                rng=random.Random(seed)
+                codes=[rng.choice(clean) for _ in range(2*K)]
+                ref=None;rows=None
+            else:
+                ref=first['direction'] if arm=='frozen' else h[arm]
+                w=checked_adapter(out/'source',ref)
+                if net:
+                    net.restore(w)
+                    assert fingerprint(net.snapshot())==ref
+                    generated=net.generate(qs,K,seed)
+                    if arm=='frozen':
+                        net.enable=False
+                        compare_generation(net.generate(qs,K,seed),generated)
+                        net.enable=True
+                    if mode=='audit' or path.exists():
+                        rows=load(path)['rows']
+                        compare_generation(rows,generated)
+                    else:rows=generated
+                else:rows=load(path)['rows']
+                check_batch(rows,seed,K)
+                codes=[x['code'] for x in rows]
+            pairs=[list(p) for p in zip(codes[:K],codes[K:])]
+            record(path,dict(arm=arm,rep=r,source=SOURCE if ref else None,model=ref,target=task,seed=seed,
+                  prompts=qs if ref else None,rows=rows,policies=pairs),mode!='generate')
+            groups[arm].append(pairs)
+        if net:print('draws',task,r,len(groups)*K,flush=True)
+    return groups
+
+TARGETS={'cache':range(5500,5532),'gpu':range(5600,5616)}
+def collect_follow(job):
+    original=TASKS['test']
+    TASKS['test']=TARGETS[job[0]]
+    try:return collect(job)
+    finally:TASKS['test']=original
+class FollowPool:
+    def __init__(self,pool):self.pool=pool
+    def map(self,fn,items):
+        assert fn is collect
+        return self.pool.map(collect_follow,items)
+
+def diagnose(out,net,pool,mode):
+    from .study5 import flip,catalog_flat
+    groups={t:target_catalog(out,t,net,mode) for t in ('cache','gpu')}
+    if net:
+        print('PASS',mode,'source-only draws')
+        return
+    verify=mode!='test'
+    original=TASKS['test']
+    for task,g in groups.items():
+        path=out/task/'test'
+        TASKS['test']=TARGETS[task]
+        try:
+            res=data(out,'test',task,catalog_flat(g),FollowPool(pool) if pool else None,verify)
+            table=summarize_set(task,'test',g,res)
+        finally:TASKS['test']=original
+        d=table['direction']
+        for arm in ('ordinary','prior'):
+            a,b=table[arm]['by_rep'],d['by_rep']
+            delta=np.subtract(a,b)
+            d['compare'][arm]=dict(rep=estimate(a,b),p=flip(delta),win=int(np.sum(delta>1e-10)),loss=int(np.sum(delta< -1e-10)))
+        if task=='cache':
+            stats=holm({k:d['compare'][k]['p'] for k in ('frozen','ordinary')})
+            record(path/'adjusted.json',stats,verify)
+            print('Holm',stats,flush=True)
+        for name in g:
+            by_role=[]
+            for i in (0,1):
+                codes=[p[i] for rr in g[name] for p in rr]
+                by_role.append(dict(n=len(codes),clean=sum(not any(violations(c)) for c in codes),
+                       wrong_risk=sum(violations(c)[3]>0 for c in codes)))
+            table[name]['directions']=by_role
+            print(task,name,table[name]['saved'],table[name]['bad'],table[name]['total'],flush=True)
+        record(path/'summary.json',table,verify)
+        print('PASS',task,mode,flush=True)
