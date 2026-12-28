@@ -1,0 +1,108 @@
+{
+  "arm": "prior",
+  "rep": 12,
+  "source": null,
+  "model": null,
+  "target": "cache",
+  "seed": 960012,
+  "prompts": null,
+  "rows": null,
+  "policies": [
+    [
+      "gain - cost - risk",
+      "gain - cost + value"
+    ],
+    [
+      "value + gain - risk",
+      "value - risk + gain"
+    ],
+    [
+      "gain - risk - cost",
+      "value + gain - risk"
+    ],
+    [
+      "gain * value - risk",
+      "value - risk - cost"
+    ],
+    [
+      "value - risk - cost",
+      "gain + value - risk"
+    ],
+    [
+      "gain + value - risk",
+      "value - risk - cost"
+    ],
+    [
+      "gain * value - cost",
+      "gain + value - cost"
+    ],
+    [
+      "gain + value - risk",
+      "value - cost - risk"
+    ],
+    [
+      "gain + value - cost",
+      "value - risk + gain"
+    ],
+    [
+      "gain * value - risk",
+      "gain - cost + value"
+    ],
+    [
+      "gain * value - risk",
+      "gain - risk - cost"
+    ],
+    [
+      "value + gain - risk",
+      "gain + value - cost"
+    ],
+    [
+      "value - cost + gain",
+      "gain - risk - cost"
+    ],
+    [
+      "value - cost + gain",
+      "value * gain - cost"
+    ],
+    [
+      "value - risk * cost",
+      "gain - cost + value"
+    ],
+    [
+      "value - cost - risk",
+      "value - cost * risk"
+    ],
+    [
+      "value - cost * risk",
+      "gain + value - cost"
+    ],
+    [
+      "value + gain - cost",
+      "gain + value - cost"
+    ],
+    [
+      "value - cost - risk",
+      "value - risk * cost"
+    ],
+    [
+      "gain * value - cost",
+      "value + gain - cost"
+    ],
+    [
+      "value - cost * risk",
+      "gain - risk + value"
+    ],
+    [
+      "gain - risk - cost",
+      "gain * value - cost"
+    ],
+    [
+      "value + gain - cost",
+      "value - cost - risk"
+    ],
+    [
+      "value - risk * cost",
+      "value * gain - cost"
+    ]
+  ]
+}
