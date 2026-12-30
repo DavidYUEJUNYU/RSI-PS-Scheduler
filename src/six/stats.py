@@ -139,6 +139,15 @@ def source_metrics(root,t):
         if method not in matrix or other not in matrix:continue
         groups[title]=dict(method=method,reference=other,
                 **contrast(matrix[method],matrix[other],both=title in ('direct','picked','vs_expert','vs_base','vs_v5')))
+    for k in (1,4,12):
+        m='online_'+str(k)
+        for other in ('frozen','uniform','masked','lora','head','random','offline','pooled','stable','nodiag'):
+            b=other+'_'+str(k)
+            groups['budget_'+str(k)+'_'+other]=dict(method=m,reference=b,**contrast(matrix[m],matrix[b]))
+    for m in ('r03','r06','online'):
+        for b in ('frozen','r03','r06'):
+            if m==b:continue
+            groups['epoch_'+m+'_'+b]=dict(method='raw_'+m,reference='raw_'+b,**contrast(matrix['raw_'+m],matrix['raw_'+b]))
     if t=='pack':
         for source in ('gpu','cache'):
             for arm,refarm in [('from_'+source,'frozen'),('lora_'+source,'frozen'),(source+'2','fresh2')]:
@@ -308,6 +317,8 @@ def overview(root,out,tasks,extras=False):
     for t in tasks:
         z=source_metrics(root,t)
         from .repair import repair
+        from .cases import cases
+        z['cases']=cases(root,t,extras)
         z['mechanism']=interaction(root,t)
         z['repair']=repair(root,t)
         z['training'],rows=process(root,t);logs.extend(rows)
