@@ -39,6 +39,11 @@ def run(args,folder):
             command.extend(['--source',str(folder),'--examples',str(folder/'composition')])
         if phase in ('train','audit-model'):command.extend(['--model',str(args.model.resolve())])
         step(*command)
+    def rollout(phase):
+        command=['-m','src.six.rollout',phase,'--out',str(folder/'rollout'),'--workers',str(args.workers)]
+        if args.action=='local':command.extend(['--source',str(folder),'--base',str(folder)])
+        if phase=='train':command.extend(['--model',str(args.model.resolve())])
+        step(*command)
     def first_error(phase):
         command=['-m','src.six.first_error',phase,'--out',str(folder/'first_error')]
         if args.action=='local': command.extend(['--base',str(folder)])
@@ -94,6 +99,7 @@ def run(args,folder):
             compose('verify')
             distill('verify')
             first_error('verify')
+            rollout('verify')
             latency('verify')
             accounting('verify')
             request('verify')
@@ -155,6 +161,10 @@ def run(args,folder):
     distill('test')
     distill('report')
     first_error('analyze')
+    rollout('train')
+    freeze('policy',[folder/'rollout'])
+    rollout('test')
+    rollout('report')
     if args.measure:
         stage('board-smoke',['gpu'])
         stage('board-plan',['gpu'])
