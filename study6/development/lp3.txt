@@ -1,0 +1,68 @@
+EVALUATE gpu 0 6.0 4.0 direct 12.07 first12 25.85 best 25.85 parent 23.53 different 24
+gpu online 70881 1 choice (8, 5) cost 0.7367 main 8 flip 10 lr 0.00265 seconds [1.7  0.25 0.99]
+gpu online 70881 2 choice (2, 0) cost 0.729 main 8 flip 10 lr 0.00265 seconds [1.39 0.27 0.96]
+gpu online 70881 3 choice (0, 0) cost 0.729 main 8 flip 10 lr 0.00265 seconds [1.39 0.21 0.82]
+gpu online 70881 4 choice (0, 0) cost 0.729 main 5 flip 10 lr 0.00265 seconds [1.39 0.28 0.82]
+gpu online 70881 5 choice (0, 0) cost 0.729 main 4 flip 10 lr 0.00265 seconds [1.4  0.26 0.66]
+EVALUATE gpu 5 6.0 4.0 direct 18.39 first12 26.98 best 27.0 parent 26.96 different 24
+gpu online 70881 6 choice (0, 0) cost 0.729 main 8 flip 10 lr 0.00265 seconds [1.47 0.3  0.91]
+gpu online 70881 7 choice (11, 12) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.64 0.22 0.9 ]
+gpu online 70881 8 choice (0, 0) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.51 0.29 0.9 ]
+gpu online 70881 9 choice (0, 0) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.5  0.14 0.89]
+gpu online 70881 10 choice (0, 0) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.46 0.25 1.04]
+EVALUATE gpu 10 6.0 4.0 direct 22.96 first12 26.99 best 26.99 parent 27.06 different 16
+EVALUATE gpu 10 0.0 0.0 direct 22.96 first12 26.99 best 26.99 parent 27.06 different 24
+EVALUATE gpu 10 24.0 12.0 direct 25.64 first12 27.04 best 27.18 parent 27.06 different 23
+EVALUATE gpu 10 18.0 0.0 direct 24.88 first12 26.99 best 27.18 parent 27.06 different 14
+EVALUATE gpu 10 72.0 32.0 direct 24.97 first12 27.17 best 27.18 parent 27.06 different 18
+EVALUATE gpu 0 6.0 4.0 direct 14.45 first12 25.16 best 25.16 parent 23.53 different 24
+gpu online 70882 1 choice (9, 4) cost 0.7365 main 8 flip 10 lr 0.00265 seconds [1.41 0.25 0.67]
+gpu online 70882 2 choice (0, 0) cost 0.7365 main 8 flip 10 lr 0.00265 seconds [1.44 0.14 1.04]
+gpu online 70882 3 choice (0, 6) cost 0.7365 main 8 flip 10 lr 0.00265 seconds [1.34 0.19 0.96]
+gpu online 70882 4 choice (5, 10) cost 0.7321 main 8 flip 10 lr 0.00265 seconds [1.2  0.19 1.04]
+gpu online 70882 5 choice (0, 0) cost 0.7321 main 8 flip 10 lr 0.00265 seconds [1.48 0.19 1.13]
+EVALUATE gpu 5 6.0 4.0 direct 25.07 first12 26.78 best 26.78 parent 26.73 different 24
+gpu online 70882 6 choice (10, 1) cost 0.7293 main 8 flip 10 lr 0.00265 seconds [1.83 0.18 1.12]
+gpu online 70882 7 choice (7, 9) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.63 0.2  0.91]
+gpu online 70882 8 choice (0, 0) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.48 0.12 0.97]
+gpu online 70882 9 choice (0, 0) cost 0.7283 main 8 flip 0 lr 0.00265 seconds [1.69 0.14 0.96]
+gpu online 70882 10 choice (0, 0) cost 0.7283 main 8 flip 10 lr 0.00265 seconds [1.68 0.11 0.97]
+EVALUATE gpu 10 6.0 4.0 direct 25.77 first12 26.94 best 27.06 parent 27.06 different 22
+EVALUATE gpu 10 0.0 0.0 direct 22.77 first12 26.74 best 27.14 parent 27.06 different 24
+EVALUATE gpu 10 24.0 12.0 direct 25.7 first12 27.18 best 27.18 parent 27.06 different 22
+EVALUATE gpu 10 18.0 0.0 direct 25.82 first12 27.05 best 27.32 parent 27.06 different 21
+EVALUATE gpu 10 72.0 32.0 direct 26.21 first12 27.05 best 27.3 parent 27.06 different 23
+EVALUATE cache 0 6.0 4.0 direct -0.06 first12 8.16 best 9.24 parent 10.47 different 24
+cache online 70881 1 choice (0, 0) cost 0.889 main 8 flip 10 lr 0.00265 seconds [1.53 0.17 0.86]
+cache online 70881 2 choice (12, 0) cost 0.8886 main 8 flip 10 lr 0.00265 seconds [1.49 0.19 1.  ]
+cache online 70881 3 choice (0, 0) cost 0.8886 main 8 flip 10 lr 0.00265 seconds [1.7  0.22 1.26]
+cache online 70881 4 choice (0, 0) cost 0.8886 main 8 flip 10 lr 0.00265 seconds [1.5  0.12 1.06]
+cache online 70881 5 choice (10, 6) cost 0.8506 main 8 flip 10 lr 0.00265 seconds [1.52 0.15 0.99]
+EVALUATE cache 5 6.0 4.0 direct 7.7 first12 12.01 best 12.01 parent 13.03 different 23
+cache online 70881 6 choice (0, 0) cost 0.8506 main 8 flip 10 lr 0.00265 seconds [1.5  0.16 0.92]
+cache online 70881 7 choice (0, 0) cost 0.8506 main 5 flip 10 lr 0.00265 seconds [1.54 0.1  0.85]
+cache online 70881 8 choice (0, 1) cost 0.8505 main 5 flip 10 lr 0.00265 seconds [1.57 0.16 0.84]
+cache online 70881 9 choice (0, 0) cost 0.8505 main 8 flip 10 lr 0.00265 seconds [1.56 0.1  0.99]
+cache online 70881 10 choice (0, 0) cost 0.8505 main 6 flip 10 lr 0.00265 seconds [1.54 0.19 0.91]
+EVALUATE cache 10 6.0 4.0 direct 6.77 first12 10.53 best 10.53 parent 12.76 different 24
+EVALUATE cache 10 0.0 0.0 direct 6.58 first12 8.91 best 9.71 parent 12.76 different 23
+EVALUATE cache 10 24.0 12.0 direct 3.14 first12 8.53 best 9.4 parent 12.76 different 23
+EVALUATE cache 10 18.0 0.0 direct 4.41 first12 10.47 best 10.47 parent 12.76 different 23
+EVALUATE cache 10 72.0 32.0 direct 1.78 first12 8.02 best 8.02 parent 12.76 different 23
+EVALUATE cache 0 6.0 4.0 direct -0.27 first12 7.06 best 7.37 parent 10.47 different 24
+cache online 70882 1 choice (8, 0) cost 0.8828 main 8 flip 10 lr 0.00265 seconds [1.49 0.19 0.76]
+cache online 70882 2 choice (0, 0) cost 0.8828 main 8 flip 10 lr 0.00265 seconds [1.62 0.1  0.99]
+cache online 70882 3 choice (0, 5) cost 0.8826 main 8 flip 10 lr 0.00265 seconds [1.48 0.09 0.9 ]
+cache online 70882 4 choice (0, 0) cost 0.8826 main 8 flip 10 lr 0.00265 seconds [1.54 0.1  1.  ]
+cache online 70882 5 choice (0, 0) cost 0.8826 main 8 flip 10 lr 0.00265 seconds [1.64 0.12 1.15]
+EVALUATE cache 5 6.0 4.0 direct 5.85 first12 10.7 best 10.7 parent 9.65 different 24
+cache online 70882 6 choice (0, 0) cost 0.8826 main 8 flip 10 lr 0.00265 seconds [1.55 0.13 0.99]
+cache online 70882 7 choice (0, 4) cost 0.8812 main 8 flip 10 lr 0.00265 seconds [1.53 0.12 1.27]
+cache online 70882 8 choice (0, 10) cost 0.8806 main 8 flip 10 lr 0.00265 seconds [1.56 0.15 1.05]
+cache online 70882 9 choice (0, 0) cost 0.8806 main 8 flip 10 lr 0.00265 seconds [1.65 0.1  0.99]
+cache online 70882 10 choice (0, 0) cost 0.8806 main 8 flip 10 lr 0.00265 seconds [1.49 0.1  1.06]
+EVALUATE cache 10 6.0 4.0 direct 7.22 first12 9.53 best 10.61 parent 9.76 different 19
+EVALUATE cache 10 0.0 0.0 direct 6.24 first12 10.7 best 10.7 parent 9.76 different 19
+EVALUATE cache 10 24.0 12.0 direct 6.52 first12 8.66 best 9.03 parent 9.76 different 17
+EVALUATE cache 10 18.0 0.0 direct 7.05 first12 9.03 best 9.03 parent 9.76 different 13
+EVALUATE cache 10 72.0 32.0 direct 7.92 first12 9.6 best 9.6 parent 9.76 different 16

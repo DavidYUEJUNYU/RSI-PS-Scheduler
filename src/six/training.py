@@ -21,7 +21,7 @@ def put_weights(w,h,path):
 def adapt_id(w):return fingerprint(w.snapshot())
 
 def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
-         amp=AMP,scale=SCALE,lr=LR,steps=STEPS,checks=None,init=None,quiet=False,keepall=True):
+         amp=AMP,scale=SCALE,lr=LR,steps=STEPS,checks=None,init=None,quiet=False,keepall=True,extra=True):
     path=Path(path)
     learning=arm in ('online','nodiag','plainlive','stable','adapt')
     guided=arm in ('online','prompt','plainlive','stable','adapt')
@@ -33,7 +33,7 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
     else:
         assert arm=='urn';h=Head();first=None
     z=dict(task=task,arm=arm,seed=seed,n=n,rounds=rounds,amp=amp,scale=scale,lr=lr,steps=steps,
-           initial_adapter=first,init_file_sha=sha(init) if init else None,
+           extra=extra,initial_adapter=first,init_file_sha=sha(init) if init else None,
            panels=[a.seeds for a in panels],start=START,env=w.info.copy() if w else {},utc=utc(),history=[])
     parent=START
     replay=[];last=''
@@ -53,7 +53,7 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
             rows=w.generate(task,n,seed_j+1,h if learning else None,
                    parent if arm!='blind' else (None,None),note=issue,
                    explore=True,amp=amp,scale=scale,show=False)
-        grid=combine(rows,n,parent)
+        grid=combine(rows,n,parent,extra)
         gen=time.perf_counter()
         stats,dig=panel_stats(panels,grid)
         ev=labels(stats,dig,grid)
@@ -67,7 +67,9 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
         before=adapt_id(w) if learning else None
         mid=time.perf_counter()
         if learning:
-            update=w.update(task,train,lr=lr,steps=steps)
+            cur_lr=lr*(1.-.72*(j/max(1,rounds-1))**1.5)
+            update=w.update(task,train,lr=cur_lr,steps=steps)
+            update['lr']=cur_lr
             h.add(train,flips)
         else:update={}
         final=adapt_id(w) if learning else None
@@ -86,7 +88,7 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
         parent=new
         if checks:checks(j+1,w,h,parent)
     z.update(elapsed_s=time.perf_counter()-timer,deploy=parent,
-             evaluation_budget=rounds*((n+1)**2+1)*sum(len(a.work) for a in panels),
+             evaluation_budget=rounds*((n*(2 if extra else 1)+1)**2+1)*sum(len(a.work) for a in panels),
              final_adapter=adapt_id(w) if w else None)
     write(path/'history.json.gz',z)
     return z

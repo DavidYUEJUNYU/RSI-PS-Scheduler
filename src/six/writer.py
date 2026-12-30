@@ -8,18 +8,18 @@ from .semantic import (FIELDS,VOCAB,FREE,FIXED,allowed,uniforms,draw,line,ids,sh
 ROLE=('priority','margin')
 ABOUT={
  'gpu':'Minimize energy by routing requests to occupied GPUs. Avoid extra start delay or stalls. gain is overlap, value is packing, cost is wait, risk is exposure, room is slack, load is occupancy, past is remaining service on the default GPU, loss is overload.',
- 'cache':'Minimize retrieval cost at a fixed miss budget. Rank possible victims, including the incoming key. gain is a price difference, value is staleness, cost is sqrt price, risk is reuse, room is slack, load is shadow membership, past is frequency, loss is reuse times cost.',
+ 'cache':'Minimize retrieval cost at a fixed miss budget. Rank possible victims, including the incoming key. gain is a price difference, value is forecast fallback loss, cost is sqrt price, risk is reuse, room is slack, load is shadow membership, past is frequency, loss is reuse times cost.',
  'pack':'Minimize opened bins. Choose an existing bin or open a new one. gain is occupancy, value is tight fit, cost is opening, risk is wasted space, room is residual, load is pressure, past is empirical fit, loss is unusable space.'}
 PROMPT='Write Python: a binary arithmetic expression if one field > another else a binary arithmetic expression. Use only the given fields and + - * /.'
 ROLE_MSG=('Higher priority wins among admitted actions.','A positive margin admits an alternative.')
 TEMP=1.38
 EPS=.012
-LR=.00145
+LR=.00265
 STEPS=3
 REPULSE=.76
 IMITATE=.31
-AMP=1.4
-SCALE=3.
+AMP=6.
+SCALE=4.
 def ask(task,k,note=''):
     return ABOUT[task]+' '+ROLE_MSG[k]+(' '+note if note else '')+' '+PROMPT
 def diagnosis(task,program,stats,last):

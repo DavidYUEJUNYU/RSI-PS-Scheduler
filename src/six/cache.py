@@ -9,15 +9,15 @@ SCENES=('hot','scan','switch','mixed','drift','longscan')
 HAND=('gain + value - risk','gain + value - risk')
 # bypass, frequency mix, staleness, relative price exponent, missing limit in integer percent
 PARAM=np.array([1.,.6,32.,1.,1.,0.,0.,0.,.04,.5,0.,0.])
-# mode 6 uses the bounded Bayesian change-point filter and a square-root price feature.
-DEPLOY=np.array([1.,.6,32.,.5,1.,0.,0.,6.,.01,.3,1.,24.])
+# mode 8 uses the bounded Bayesian change-point filter and a square-root price feature.
+DEPLOY=np.array([1.,.6,32.,.5,1.,0.,0.,8.,.01,.3,1.,24.])
 EXPERT=('-loss - risk * 0.25','1')
 @lru_cache(8192)
 def input_cache(sc,seed):
     return tuple(np.asarray(z,dtype=np.int64) for z in stream(sc,int(seed)))
 
 @njit(cache=True,nogil=True)
-def simulate_cache(trace,prices,mode,prog,opt,predict):
+def simulate_cache(trace,prices,mode,prog,opt,predict,tape):
     # resident order is the insertion order. It matches the v5 Python dict tie breaker.
     n=len(trace);slots=0
     shadow=np.zeros(96,np.uint8)
@@ -168,6 +168,16 @@ def simulate_cache(trace,prices,mode,prog,opt,predict):
                                     vals[0]=.5-price*prob
                                     vals[2]=price*prob
                                     vals[1]=1.-prob
+                            if opt[7]==8.:
+                                # Compare the foregone reuse of the fallback to that of this victim.
+                                v0=predict[i,live[ref]]*opt[11]
+                                vals[0]=(m-prices[j])/12.
+                                vals[1]=np.sqrt(m/12.)*v0/(1.+v0)
+                                vals[2]=price
+                        if len(tape)>1:
+                            r=detail[10];detail[10]+=1
+                            assert r<len(tape)
+                            tape[r,:8]=vals;tape[r,8]=i;tape[r,9]=1. if h==ref else 0.
                         if h!=ref and score(prog[1],vals,stack)<=0:continue
                         z=score(prog[0],vals,stack)
                         if z>top:top=z;choice=h
@@ -200,9 +210,9 @@ DUMMY=np.zeros((1,1))
 EMPTY=np.zeros((2,LIM),np.int32)
 @lru_cache(8192)
 def base6(sc,seed,key='main'):
-    return simulate_cache(*input_cache(sc,seed),0,EMPTY,PARAM,DUMMY)
-def policy_run(sc,seed,program=HAND,mode=2,opt=None,key='main'):
+    return simulate_cache(*input_cache(sc,seed),0,EMPTY,PARAM,DUMMY,DUMMY)
+def policy_run(sc,seed,program=HAND,mode=2,opt=None,key='main',tape=DUMMY):
     if mode==0:return base6(sc,seed,key)
     opt=(DEPLOY if mode==2 else PARAM) if opt is None else opt
     pred=forecast(sc,seed,opt[8],opt[9]) if mode==2 and opt[7]>=6 else DUMMY
-    return simulate_cache(*input_cache(sc,seed),mode,compile_pair(program),opt,pred)
+    return simulate_cache(*input_cache(sc,seed),mode,compile_pair(program),opt,pred,tape)

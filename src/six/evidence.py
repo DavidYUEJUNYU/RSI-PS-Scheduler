@@ -7,8 +7,18 @@ MARGIN=.0002
 NMAIN=4
 NCROSS=10
 START=('gain - cost if risk > room else gain - risk','value - risk if load > room else gain - cost')
-def combine(rows,n,parent):
-    return [[parent[k]]+[r['code'] for r in rows[k*n:(k+1)*n]] for k in range(2)]
+def project(s,left):
+    # A syntax-level intervention. Keep the model's condition but transplant
+    # the same arithmetic branch into BOTH outcomes. It may fail in replay.
+    v=s.split()
+    branch=v[:3] if left else v[8:]
+    return ' '.join(branch+v[3:8]+branch)
+def combine(rows,n,parent,extra=True):
+    groups=[]
+    for k in range(2):
+        proposed=[r['code'] for r in rows[k*n:(k+1)*n]]
+        groups.append([parent[k]]+proposed+([project(s,i%2==0) for i,s in enumerate(proposed)] if extra else []))
+    return groups
 
 def choose(stats):
     # stats has shape (2,R,C,p). No reference baseline can enter the learning labels as a new program.
@@ -29,7 +39,11 @@ def labels(stats,digests,grid,margin=MARGIN):
         key=digests.swapaxes(1,2) if r else digests
         rows,cols=grid[r],grid[1-r]
         same=[];pooled=[];rev=[]
-        for i,k in combinations(range(len(rows)),2):
+        unique=[]
+        for ix in range(len(rows)):
+            if not any(np.array_equal(key[:,ix],key[:,q]) for q in unique):
+                unique.append(ix)
+        for i,k in combinations(unique,2):
             if rows[i]==rows[k]:continue
             diff=z[:,k,:]-z[:,i,:]  # positive means row i wins
             seen=set();plus=[];minus=[]
@@ -58,8 +72,11 @@ def labels(stats,digests,grid,margin=MARGIN):
                 score=np.sort(-diff[:,minus].max(0))[-2:].mean()
                 same.append((float(score),r,k,i,minus,[]))
         tally[r]=len(rev)
-        stable.extend(independent(same,NMAIN))
-        plain.extend(independent(pooled,NMAIN))
+        # Lower joint cost against the best available partner AND in the mean.
+        # Prefer a difficult alternative in addition to an easy reference negative.
+        quality=.65*z.max(axis=0).min(axis=1)+.35*z.mean(axis=(0,2))
+        stable.extend(independent(same,NMAIN,quality))
+        plain.extend(independent(pooled,NMAIN,z.mean(axis=(0,2))))
         cross.extend(rev)
     selected=[];used=set()
     # Prefer high lower bounds, then keep diverse rectangles before taking more near-duplicates.
@@ -74,17 +91,19 @@ def labels(stats,digests,grid,margin=MARGIN):
         if len(selected)>=NCROSS:break
     return dict(stable=stable,pooled=plain,cross=selected,rectangles=tally,disagree=nunstable,ties=nflat)
 
-def independent(items,k):
-    selected=[];top=set();seen=set()
-    for z in sorted(items,key=lambda h:-h[0]):
-        if z[2] in top:continue
-        top.add(z[2]);seen.add((z[2],z[3]));selected.append(z)
-        if len(selected)==min(2,k):break
-    for z in sorted(items,key=lambda h:-h[0]):
-        if (z[2],z[3]) in seen:continue
-        seen.add((z[2],z[3]));selected.append(z)
-        if len(selected)>=k:break
-    return selected
+def independent(items,k,quality):
+    order=sorted(items,key=lambda a:(quality[a[2]],quality[a[3]],-a[0]))
+    if not order:return []
+    out=[]
+    for target in dict.fromkeys(z[2] for z in order):
+        local=[z for z in order if z[2]==target]
+        out.append(local[0])
+        if len(local)>1:out.append(local[-1])
+        if len(out)>=k:break
+    for z in order:
+        if len(out)>=k:break
+        if z not in out:out.append(z)
+    return out[:k]
 
 def examples(grid,e,n='stable'):
     main=[(role,grid[role][a],grid[role][b]) for _,role,a,b,*_ in e[n]]

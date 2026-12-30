@@ -30,7 +30,7 @@ def input_gpu(sc,seed):
 
 @njit(cache=True)
 def choose(now,counts,load,recent,active,kv,life,L,g,t,thr,prog,opt,base,billed,credits,
-           v5,medium,stack,vals,details):
+           v5,medium,stack,vals,details,tape,request):
     m=load[base]
     if m>2 and (v5 or not medium):return base
     gap=PA*L+PB+(A*(m+1)+B*(kv[base]+L+1)+C)
@@ -84,6 +84,10 @@ def choose(now,counts,load,recent,active,kv,life,L,g,t,thr,prog,opt,base,billed,
             if not next_tick and load[j]-m<=4 and z<relief:
                 relief=z;pick=j
             continue
+        if len(tape)>1:
+            p=details[10];details[10]+=1
+            assert p<len(tape)
+            tape[p,:8]=vals;tape[p,8]=request;tape[p,9]=0.
         if score(prog[1],vals,stack)<=0:continue
         s=score(prog[0],vals,stack)
         if s>best:
@@ -116,7 +120,7 @@ def wait_est(j,now,tick,kv,start,pos,end,ids,ends,sizes,recent,t):
             must=False
 
 @njit(cache=True,nogil=True)
-def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr):
+def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr,tape):
     # mode 0 least load, 1 fifth edition, 2 sixth, 3 round robin.
     n=len(sizes)
     now=np.zeros(4)
@@ -242,7 +246,7 @@ def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr):
                         frac=opt[12] if med else opt[10]
                         budget[f]=max(0.,cnt[f]*.635*frac+(ref[i,f]-stall[f])*opt[15])
                 j=choose(now,counts,loads,recent,pending,kv,life,L,k,t,thr,prog,opt,b,bill,budget,
-                        v5,med,stack,vals,details)
+                        v5,med,stack,vals,details,tape,i)
                 if j!=b:
                     for f in range(4):budget[f]-=bill[j,f]
                     details[0]+=1
@@ -264,11 +268,12 @@ def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr):
     for f in range(4):raw[f+1]=stall[f]/max(1,cnt[f]*127)
     return E,raw,dest,prefix,details
 
+DUMMY=np.zeros((1,10))
 EMPTY=np.zeros((2,LIM),np.int32)
 @lru_cache(4096)
 def base6(sc,seed,key='main'):
-    return simulate6(*input_gpu(sc,seed),0,EMPTY,PARAM,np.empty((1,4),dtype=np.int64),np.array(ALT[key]))
-def policy_run(sc,seed,program=HAND,mode=2,opt=None,key='main'):
+    return simulate6(*input_gpu(sc,seed),0,EMPTY,PARAM,np.empty((1,4),dtype=np.int64),np.array(ALT[key]),DUMMY)
+def policy_run(sc,seed,program=HAND,mode=2,opt=None,key='main',tape=DUMMY):
     data=input_gpu(sc,seed);b=base6(sc,seed,key)
     if mode==0:return b
-    return simulate6(*data,mode,compile_pair(program),(DEPLOY if mode==2 else PARAM) if opt is None else opt,b[3],np.array(ALT[key]))
+    return simulate6(*data,mode,compile_pair(program),(DEPLOY if mode==2 else PARAM) if opt is None else opt,b[3],np.array(ALT[key]),tape)
