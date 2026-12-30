@@ -320,7 +320,10 @@ def overview(root,out,tasks,extras=False):
                 stat=z['mechanism']['score']['comparisons']['shuffle'] if name=='conditional' else z['contrast'][name]
                 tests.append(dict(task=t,test=name,**fields(stat)))
         if t!='cache':z['external']=public(root,t)
-        if extras and t=='gpu':z['hardware']=hardware(root)
+        if extras:
+            from .diagnostic import digest
+            z['diagnosis']=digest(root,t)
+            if t=='gpu':z['hardware']=hardware(root)
         raw[t]=z
     if len(tests)==6:
         for row,p in zip(tests,holm([q['p'] for q in tests])):row.update(holm=p)

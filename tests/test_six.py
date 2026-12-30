@@ -21,6 +21,8 @@ class TestingProtocol(TestCase):
             for r in range(cfg.REPS):groups.extend(map(set,cfg.ranges(t,r)))
             for g in range(3):groups.extend(map(set,cfg.witnesses(t,g)))
             groups.extend([set(cfg.calibration(t)),set(cfg.confirmation(t))])
+            from src.six.diagnostic import split
+            for r in range(cfg.REPS):groups.extend(map(set,split(t,r)))
             self.assertTrue(set(cfg.confirmation(t,64))<=set(cfg.confirmation(t)))
         groups.extend([set(range(32000,32016)),set(range(38000,38048))])
         for a,b in combinations(groups,2):self.assertTrue(a.isdisjoint(b))
@@ -118,6 +120,12 @@ class Language(TestCase):
                 seq=code(s);v=np.empty(LIM)
                 actual=[score(seq,c[:8],v)>(0. if role else score(seq,c[8:],v)) for c in data.T]
                 np.testing.assert_allclose(h.raw(role,z),actual)
+    def test_diagnostic_probe(self):
+        from src.six.diagnostic import sensitivity
+        pr=compile_pair(('gain - load','gain - room'))
+        z=np.zeros((16,72));z[0,1::2]=1.
+        np.testing.assert_allclose(sensitivity(pr,z,0),[1.,1.])
+        np.testing.assert_allclose(sensitivity(pr,z,1),[0.,0.])
     def test_factors(self):
         grid=[list(q) for q in zip(*uniform(908,6))]
         u=np.arange(6)/10.

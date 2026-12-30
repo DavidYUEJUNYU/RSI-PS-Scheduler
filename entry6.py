@@ -46,6 +46,11 @@ def main():
             return raw_model(a.out,a.model,a.tasks,a.start,a.end,stage=='text')
         if stage=='rect':return trial(a.source,a.out,a.tasks,a.workers,a.stage.startswith('verify'))
         return (challenge_pred if stage=='predict' else actual_pred)(a.source,a.out,a.tasks,a.stage.startswith('verify'))
+    if a.stage in ('diagnose','diagnosis-test','verify-diagnosis'):
+        from src.six.diagnostic import diagnostic_sample,assess
+        if a.stage=='diagnose':
+            return diagnostic_sample(a.source,a.out,a.model,a.tasks,a.start,a.end)
+        return assess(a.source,a.out,a.tasks,a.workers,a.stage=='verify-diagnosis')
     if a.stage in ('board-plan','board-smoke','board','verify-board'):
         from src.six.silicon import run,plan,board_data
         if a.stage=='board-plan':return plan(a.source,a.out)
