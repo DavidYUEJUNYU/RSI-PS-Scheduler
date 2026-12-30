@@ -16,6 +16,7 @@ from src.six import splits as cfg
 from src.six.io import read,write,sha
 from src.six.experiment import is_complete,check
 from src.six.metrology import window_metrics
+from src.six.fixed_tokens import summarize_outputs
 
 NEW='online_12'
 BASES=('base','v5')
@@ -144,6 +145,10 @@ def main():
     if opts.verify:
         from src.six.replay import identical
         identical(result,read(opts.analysis/'sensitivity.json'))
+    lengths=summarize_outputs(opts.source)
+    if opts.verify:identical(lengths,read(opts.analysis/'fixed_tokens.json'))
+    write(dst/'fixed_tokens.json',lengths)
+    print('Fixed output positions',lengths['totals'][NEW]['positions'],'past first EOS',lengths['totals'][NEW]['after_stop'])
     write(dst/'sensitivity.json',result)
     with (dst/'paired_windows.csv').open('w',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]))
