@@ -33,6 +33,10 @@ def run(args,folder):
             command.extend(['--source',str(folder)])
             if phase=='draw':command.extend(['--model',str(args.model.resolve())])
         step(*command)
+    def latency(phase):
+        command=['-m','src.six.latency',phase,'--out',str(folder/'latency'),'--workers',str(args.workers)]
+        if args.action=='local':command.extend(['--source',str(folder)])
+        step(*command)
     def results():
         stage('report')
         gold=json.loads((HOME/'study6/analysis/results.json').read_text(encoding='utf-8'))
@@ -66,6 +70,7 @@ def run(args,folder):
                 stage(s)
             flat('verify')
             compose('verify')
+            latency('verify')
         stage('verify-board',['gpu'])
         results()
         return
@@ -110,6 +115,7 @@ def run(args,folder):
     for phase in ('fit','blind','validate','test','report'):flat(phase)
     compose('draw')
     freeze('behavior',[folder/'composition'])
+    latency('test')
     compose('test')
     compose('report')
     if args.measure:
