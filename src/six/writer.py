@@ -18,8 +18,8 @@ LR=.00265
 STEPS=3
 REPULSE=.76
 IMITATE=.31
-AMP=6.
-SCALE=4.
+AMP=18.
+SCALE=12.
 def ask(task,k,note=''):
     return ABOUT[task]+' '+ROLE_MSG[k]+(' '+note if note else '')+' '+PROMPT
 def diagnosis(task,program,stats,last):
@@ -108,7 +108,7 @@ class Writer6(OnlineWriter):
                     r=rows[j];q=r['prefix']
                     assert len(q)==pos
                     opts=allowed(q)
-                    delta=shift(k,q,guide[j]) if head else np.zeros(len(opts))
+                    delta=head.delta(k,q,guide[j]) if head else np.zeros(len(opts))
                     delta=np.clip(delta,-5.,5.)
                     w=logits[j,list(opts)]+delta
                     p=np.exp(w-w.max());p/=p.sum()

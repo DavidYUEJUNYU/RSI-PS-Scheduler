@@ -2,6 +2,7 @@
 import time,random,os
 from pathlib import Path
 import numpy as np
+from .probes import sample
 from .semantic import uniform,Head,ids
 from .bench import Panel,domain
 from .evidence import combine,choose,labels,examples,review,panel_stats,START,summary
@@ -28,7 +29,7 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
     path.mkdir(parents=True,exist_ok=True)
     if w:
         w.reset(seed)
-        h=restore(w,init) if init else Head()
+        h=restore(w,init) if init else Head(sample(task,[p.seeds[0] for p in panels]) if learning else None)
         first=adapt_id(w)
     else:
         assert arm=='urn';h=Head();first=None

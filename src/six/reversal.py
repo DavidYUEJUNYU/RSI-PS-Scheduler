@@ -32,7 +32,8 @@ def contrasts(stats,threshold=.0002):
 def probe_scores(h,grid):
     a,b=[np.stack([features(k,q) for q in codes]) for k,codes in enumerate(grid)]
     main=a@h.simple[0][:,None]+(b@h.simple[1])[None,:]
-    inter=np.einsum('ij,jk,lk->il',a,h.cross,b,optimize=True)
+    r,g=[np.stack([h.local.response(q) for q in codes]) for codes in grid]
+    inter=(r*h.weights())@g.T/len(h.cross)
     return main,inter
 
 def measure(vals,index):

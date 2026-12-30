@@ -68,8 +68,8 @@ def probes():
     x[0,::4]*=-1
     return x
 
-def primitive():
-    v=probes()
+def primitive(v=None,binary=False):
+    if v is None:v=probes()
     # Centering is shared. Both sides are legal and have different operands.
     byrole=[{},{}]
     tests={}
@@ -80,7 +80,7 @@ def primitive():
         for j,s in enumerate((lhs+rhs,lhs-rhs,lhs*rhs,np.divide(lhs,rhs,out=np.zeros(PROBES),where=abs(rhs)>=1e-5))):
             # Bounded monotone score and binary authorization. The dispatcher's
             # physical arithmetic remains unchanged.
-            byrole[0][a,8+j,b]=np.tanh(s)
+            byrole[0][a,8+j,b]=(s>0).astype(np.float64) if binary else np.tanh(s)
             byrole[1][a,8+j,b]=(s>0).astype(np.float64)
     def prefixes(table):
         raw=list(table.items())
@@ -108,40 +108,62 @@ def shift(role,prefix,h):
     seq=tuple(prefix)
     return np.einsum('ij,j->i',children(role,seq)-vector(role,seq),h)
 
+class LocalMap:
+    """A local activation at a concrete eligible action, not a learned reward label."""
+    def __init__(self,obs):
+        self.obs=np.ascontiguousarray(obs,dtype=np.float64)
+        assert self.obs.shape==(8,PROBES)
+        # One positive-mask table for both roles. Even when rank may be negative
+        # the mask is an observable proxy, never the external evaluation criterion.
+        a,self.test=primitive(self.obs,True)
+        self.branch=a[0]
+        self.cache={}
+    def vector(self,seq):
+        seq=tuple(seq)
+        if seq not in self.cache:
+            left=self.branch[seq[:3]]
+            right=self.branch[seq[8:]]
+            keep=self.test[seq[4:7]]
+            self.cache[seq]=left*keep+right*(1.-keep)-self.branch[()]
+        return self.cache[seq]
+    def response(self,c):
+        return self.vector(ids(c)) if c else np.zeros(PROBES)
+    def bias(self,prefix,w):
+        seq=tuple(prefix)
+        pool=np.stack([self.vector(seq+(x,)) for x in allowed(seq)])
+        return np.einsum('ij,j->i',pool-self.vector(seq),w)/PROBES
+
 class Head:
-    """Additive and crossed preference components. Always trainable without CUDA."""
-    def __init__(self):
+    """A main effect on synthetic points, a conditional effect grounded in current observations."""
+    def __init__(self,obs=None):
         self.simple=np.zeros((2,PROBES))
-        self.cross=np.zeros((PROBES,PROBES))
+        self.cross=np.zeros(PROBES)
         self.nmain=np.zeros(2,dtype=np.int64)
         self.nflip=0
-
+        self.local=LocalMap(obs if obs is not None else probes())
     def add(self,ordinary,flip):
-        # Passive-aggressive updates with a small ridge in the denominator.
-        # An intervention contrast has no additive program or partner main effect.
         for role,better,worse in ordinary:
             diff=features(role,better)-features(role,worse)
             e=1.-self.simple[role]@diff
             if e>0:self.simple[role]+=.42*e*diff/(diff@diff+.07)
             self.nmain[role]+=1
         for rank1,rank2,gate1,gate2 in flip:
-            x=features(0,rank1)-features(0,rank2)
-            y=features(1,gate1)-features(1,gate2)
-            e=1.-np.einsum('i,ij,j->',x,self.cross,y)
-            if e>0:self.cross+=.65*e*np.outer(x,y)/((x@x)*(y@y)+.035)
+            x=self.local.response(rank1)-self.local.response(rank2)
+            y=self.local.response(gate1)-self.local.response(gate2)
+            self.cross+=x*y
             self.nflip+=1
         assert np.isfinite(self.cross).all() and np.isfinite(self.simple).all()
-
+    def weights(self):
+        return self.cross/max(1.,np.sqrt(np.mean(self.cross**2)))
     def residual(self,role,partner,amp=1.,scale=1.):
-        v=features(1-role,partner)
-        z=np.einsum('ij,j->i',self.cross.T if role else self.cross,v)
-        return amp*self.simple[role]+scale*z
-
+        return amp*self.simple[role],scale*self.weights()*self.local.response(partner)
+    def delta(self,role,prefix,h):
+        return shift(role,prefix,h[0])+self.local.bias(prefix,h[1])
     def state(self):
-        return dict(mean=self.simple,inter=self.cross,ns=self.nmain,nf=np.array([self.nflip],np.int64))
+        return dict(mean=self.simple,inter=self.cross,ns=self.nmain,nf=np.array([self.nflip],np.int64),obs=self.local.obs)
     @classmethod
     def from_state(cls,d):
-        m=cls()
+        m=cls(d['obs'])
         m.simple=d['mean'].copy();m.cross=d['inter'].copy()
         m.nmain=d['ns'].copy();m.nflip=int(d['nf'][0])
         return m
