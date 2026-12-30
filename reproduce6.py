@@ -39,6 +39,10 @@ def run(args,folder):
             command.extend(['--source',str(folder),'--examples',str(folder/'composition')])
         if phase in ('train','audit-model'):command.extend(['--model',str(args.model.resolve())])
         step(*command)
+    def first_error(phase):
+        command=['-m','src.six.first_error',phase,'--out',str(folder/'first_error')]
+        if args.action=='local': command.extend(['--base',str(folder)])
+        step(*command)
     def request(phase,prefix=False):
         command=['-m','src.six.request',phase,'--out',str(folder/('prefix' if prefix else 'request')),'--workers',str(args.workers)]
         if prefix:command.append('--prefix')
@@ -89,6 +93,7 @@ def run(args,folder):
             flat('verify')
             compose('verify')
             distill('verify')
+            first_error('verify')
             latency('verify')
             accounting('verify')
             request('verify')
@@ -149,6 +154,7 @@ def run(args,folder):
     compose('report')
     distill('test')
     distill('report')
+    first_error('analyze')
     if args.measure:
         stage('board-smoke',['gpu'])
         stage('board-plan',['gpu'])
