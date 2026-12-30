@@ -108,62 +108,130 @@ def shift(role,prefix,h):
     seq=tuple(prefix)
     return np.einsum('ij,j->i',children(role,seq)-vector(role,seq),h)
 
+TRIPLES=tuple(k for k in BRANCH[0] if len(k)==3)
+CMP=tuple(k for k in TEST if len(k)==3)
+TRI_INDEX={k:j for j,k in enumerate(TRIPLES)}
+SUFFIX={prefix:np.array([j for j,t in enumerate(TRIPLES) if t[:len(prefix)]==prefix])
+        for prefix in dict.fromkeys(t[:k] for k in range(4) for t in TRIPLES)}
+TEST_INDEX={prefix:np.array([j for j,t in enumerate(CMP) if t[:len(prefix)]==prefix])
+        for prefix in dict.fromkeys(t[:k] for k in range(4) for t in CMP)}
+
+def evaluate_arms(v):
+    a,b,c=np.array(TRIPLES).T
+    x=v[a];y=v[c]
+    u=np.stack((x+y,x-y,x*y,np.divide(x,y,out=np.zeros_like(x),where=np.abs(y)>=1e-5)))
+    s=u[b-8,np.arange(len(b))].clip(-1.e6,1.e6)
+    i,_,j=np.array(CMP).T
+    return s,v[i]>v[j]
+
 class LocalMap:
-    """A local activation at a concrete eligible action, not a learned reward label."""
+    """Exact uniform suffix mean of alternative-win and gate indicators on probe pairs."""
     def __init__(self,obs):
         self.obs=np.ascontiguousarray(obs,dtype=np.float64)
-        assert self.obs.shape==(8,PROBES)
-        # One positive-mask table for both roles. Even when rank may be negative
-        # the mask is an observable proxy, never the external evaluation criterion.
-        a,self.test=primitive(self.obs,True)
-        self.branch=a[0]
+        assert self.obs.shape==(16,PROBES)
+        self.val,u=evaluate_arms(obs[:8])
+        self.ref,v=evaluate_arms(obs[8:])
+        # Three partial code regimes: unknown left, unknown comparison, unknown right.
+        # The same arithmetic branch is evaluated at both inputs when a comparison agrees.
+        self.pattern=np.stack((u&v,~u&~v,u&~v,~u&v)).astype(float)
+        self.cond={k:self.pattern[:,j,:].mean(1) for k,j in TEST_INDEX.items()}
+        self.pos=(self.val>0).astype(float)
+        self.eligible={k:self.pos[j].mean(0) for k,j in SUFFIX.items()}
+        win=self.val>self.ref
+        vs=self.val[:,None,:]>self.ref[None,:,:]
+        # mixed cases average over an unobserved legal right clause
+        W=np.stack((win,np.broadcast_to(win.mean(0),win.shape),vs.mean(1),vs.mean(0))).astype(float)
+        self.ranking={k:W[:,j].mean(1) for k,j in SUFFIX.items()}
         self.cache={}
-    def vector(self,seq):
-        seq=tuple(seq)
-        if seq not in self.cache:
-            left=self.branch[seq[:3]]
-            right=self.branch[seq[8:]]
-            keep=self.test[seq[4:7]]
-            self.cache[seq]=left*keep+right*(1.-keep)-self.branch[()]
-        return self.cache[seq]
-    def response(self,c):
-        return self.vector(ids(c)) if c else np.zeros(PROBES)
-    def bias(self,prefix,w):
-        seq=tuple(prefix)
-        pool=np.stack([self.vector(seq+(x,)) for x in allowed(seq)])
-        return np.einsum('ij,j->i',pool-self.vector(seq),w)/PROBES
+        self.origin=(self.raw(0,()),self.raw(1,()))
+    def raw(self,role,q):
+        cond=self.cond[q[4:7]]
+        if role:
+            p=cond[0]+cond[2]
+            return p*self.eligible[q[:3]]+(1-p)*self.eligible[q[8:]]
+        if len(q)<=8:
+            return (cond*self.ranking[q[:3]]).sum(0)
+        k=TRI_INDEX[q[:3]];ix=SUFFIX[q[8:]]
+        a=np.where(cond[0]+cond[2]>0,self.val[k],self.val[ix])
+        b=np.where(cond[0]+cond[3]>0,self.ref[k],self.ref[ix])
+        return (a>b).mean(0)
+    def vector(self,role,seq):
+        q=tuple(seq);key=role,q
+        if key not in self.cache:self.cache[key]=self.raw(role,q)-self.origin[role]
+        return self.cache[key]
+    def response(self,role,c):
+        return self.vector(role,ids(c)) if c else np.zeros(PROBES)
+    def bias(self,role,prefix,w):
+        if not np.any(w):return np.zeros(len(allowed(prefix)))
+        q=tuple(prefix)
+        pool=np.stack([self.vector(role,q+(x,)) for x in allowed(q)])
+        return np.einsum('ij,j->i',pool-self.vector(role,q),w)/PROBES
+
+def normalized(v):
+    return v/max(1.e-10,np.sqrt(np.mean(v**2)))
 
 class Head:
-    """A main effect on synthetic points, a conditional effect grounded in current observations."""
+    """Main effects, double-centered interaction and a separate reversal contrast."""
     def __init__(self,obs=None):
         self.simple=np.zeros((2,PROBES))
-        self.cross=np.zeros(PROBES)
+        self.cross=np.zeros((2,PROBES))
+        self.gram=np.stack((30.*np.eye(PROBES),30.*np.eye(PROBES)))
+        self.rhs=np.zeros_like(self.cross)
         self.nmain=np.zeros(2,dtype=np.int64)
         self.nflip=0
-        self.local=LocalMap(obs if obs is not None else probes())
-    def add(self,ordinary,flip):
+        self.local=LocalMap(obs if obs is not None else np.vstack((probes(),np.zeros((8,PROBES)))))
+        self.component='both'
+    def responses(self,grid):
+        return [np.stack([self.local.response(k,s) for s in codes]) for k,codes in enumerate(grid)]
+    def observe(self,which,x,y):
+        self.gram[which]+=x.T@x
+        self.rhs[which]+=x.T@y
+        self.cross[which]=np.linalg.solve(self.gram[which],self.rhs[which])
+    def add(self,ordinary,flip,grid=None,outcome=None,permutation=None):
         for role,better,worse in ordinary:
             diff=features(role,better)-features(role,worse)
             e=1.-self.simple[role]@diff
             if e>0:self.simple[role]+=.42*e*diff/(diff@diff+.07)
             self.nmain[role]+=1
-        for rank1,rank2,gate1,gate2 in flip:
-            x=self.local.response(rank1)-self.local.response(rank2)
-            y=self.local.response(gate1)-self.local.response(gate2)
-            self.cross+=x*y
-            self.nflip+=1
+        if grid is not None:
+            a,b=self.responses(grid)
+            # Include frequency: the surface describes all scheduled executions.
+            # Double centering eliminates arbitrary additive rank and gate quality.
+            x=(a-a.mean(0))[:,None,:]*(b-b.mean(0))[None,:,:]
+            u=-np.array(outcome)
+            if permutation is not None:u=u[:,:,permutation]
+            z=u-u.mean(1,keepdims=True)-u.mean(2,keepdims=True)+u.mean((1,2),keepdims=True)
+            y=np.where(z[0]*z[1]>0,z.mean(0),0.)
+            self.observe(0,x.reshape(-1,PROBES),y.ravel())
+        if flip:
+            contrast=[]
+            f=self.local.response
+            for r1,r2,g1,g2 in flip:
+                contrast.append((f(0,r1)-f(0,r2))*(f(1,g1)-f(1,g2)))
+                self.nflip+=1
+            self.observe(1,np.stack(contrast),np.ones(len(contrast)))
         assert np.isfinite(self.cross).all() and np.isfinite(self.simple).all()
-    def weights(self):
-        return self.cross/max(1.,np.sqrt(np.mean(self.cross**2)))
+    def weights(self,which=None):
+        w=which or self.component
+        a,b=map(normalized,self.cross)
+        if w=='both':return normalized(a+b)
+        if w=='surface':return a
+        if w=='flip':return b
+        if w=='ones':return np.ones(PROBES)
+        if w=='polarity':return np.full(PROBES,np.sign(self.rhs[1].sum()))
+        if w=='mask':return np.zeros(PROBES)
+        raise ValueError(w)
     def residual(self,role,partner,amp=1.,scale=1.):
-        return amp*self.simple[role],scale*self.weights()*self.local.response(partner)
+        return amp*self.simple[role],scale*self.weights()*self.local.response(1-role,partner)
     def delta(self,role,prefix,h):
-        return shift(role,prefix,h[0])+self.local.bias(prefix,h[1])
+        return shift(role,prefix,h[0])+self.local.bias(role,prefix,h[1])
     def state(self):
-        return dict(mean=self.simple,inter=self.cross,ns=self.nmain,nf=np.array([self.nflip],np.int64),obs=self.local.obs)
+        return dict(mean=self.simple,inter=self.cross,ns=self.nmain,nf=np.array([self.nflip],np.int64),
+                    gram=self.gram,rhs=self.rhs,obs=self.local.obs)
     @classmethod
     def from_state(cls,d):
         m=cls(d['obs'])
         m.simple=d['mean'].copy();m.cross=d['inter'].copy()
+        m.gram=d['gram'].copy();m.rhs=d['rhs'].copy()
         m.nmain=d['ns'].copy();m.nflip=int(d['nf'][0])
         return m

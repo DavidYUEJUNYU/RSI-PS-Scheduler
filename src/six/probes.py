@@ -21,7 +21,7 @@ def obtain(task,seeds,pairs=False):
             else:storage.append(data[:,:8].copy())
     return np.concatenate(storage)
 def sample(task,seeds,n=PROBES):
-    x=obtain(task,seeds)
+    x=obtain(task,seeds,pairs=True)
     rng=np.random.default_rng(8441)
     return x[rng.choice(len(x),size=n,replace=len(x)<n)].T
 if __name__=='__main__':

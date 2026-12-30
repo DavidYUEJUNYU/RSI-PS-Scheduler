@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from .probes import sample
 from .semantic import uniform,Head,ids
-from .bench import Panel,domain
+from .bench import Panel,domain,utility
 from .evidence import combine,choose,labels,examples,review,panel_stats,START,summary
 from .writer import Writer6,diagnosis,hint,AMP,SCALE,LR,STEPS
 from .io import utc,dump,write,read,arrays,telemetry,sha
@@ -71,7 +71,8 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
             cur_lr=lr*(1.-.72*(j/max(1,rounds-1))**1.5)
             update=w.update(task,train,lr=cur_lr,steps=steps)
             update['lr']=cur_lr
-            h.add(train,flips)
+            if arm in ('stable','plainlive'):h.add(train,[])
+            else:h.add(train,flips,grid,utility(stats))
         else:update={}
         final=adapt_id(w) if learning else None
         stored=None
