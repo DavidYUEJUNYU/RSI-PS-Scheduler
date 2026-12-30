@@ -56,5 +56,9 @@ def main():
     if a.stage in ('ablate','verify-ablate'):
         from src.six.ablate import run
         return run(a.source,a.out,a.tasks,a.workers,a.stage=='verify-ablate')
+    if a.stage in ('report','report-core'):
+        from src.six.stats import overview
+        overview(a.source,a.out,a.tasks,a.stage=='report')
+        return
     p.error('unknown stage')
 if __name__=='__main__':main()

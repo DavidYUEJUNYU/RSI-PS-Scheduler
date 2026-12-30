@@ -32,7 +32,7 @@ def tracker(trace,hazard,prior):
             for j in range(96):profile[i,j]+=a*freq[z,j]
     return profile
 
-@lru_cache(640)
+@lru_cache(1600)  # Six disjoint panels of 256 substreams; no recalculation across programs.
 def forecast(sc,seed,hazard=.02,prior=.1):
     keys=stream(sc,int(seed))[0]
     return tracker(np.asarray(keys,dtype=np.int64),hazard,prior)

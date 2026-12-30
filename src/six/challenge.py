@@ -158,6 +158,7 @@ def raw_model(root,model,tasks,begin=0,end=cfg.REPS,text_only=False):
 
 def actual_pred(root,out,tasks,reproduce=False):
     root,out=Path(root),Path(out)
+    check(out,'challenge_odds_'+'_'.join(tasks))
     for task in tasks:
         loc=out/task/'odds'
         if not reproduce and is_complete(loc):continue

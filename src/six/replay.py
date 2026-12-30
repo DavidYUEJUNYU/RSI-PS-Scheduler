@@ -157,6 +157,8 @@ def audit_rep(root,task,r,workers=4,full=False,arms=None):
     return count
 
 def audit(root,out,tasks,begin=0,end=cfg.REPS,workers=4,full=False,arms=None):
+    from .experiment import check
+    check(out, ('live_replay_' if full else 'ledger_audit_')+'_'.join(tasks))
     z={}
     for task in tasks:
         for r in range(begin,end):
