@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,gzip,argparse
 from src.six import splits as cfg
-from src.six.io import read,sha
+from src.six.io import read,sha,arrays
 from src.six.experiment import is_complete
 from src.six.bench import utility
 from src.six.evidence import choose
@@ -35,7 +35,20 @@ def build(root,out,tasks):
             assert is_complete(f)
             path=f/'history.json.gz'
             z=one(read(path))
+            held=Path(root)/t/'diagnosis_test'
+            assert is_complete(held)
+            saved=held/f'r{i:02}.npz'
+            raw=arrays(saved)
+            check=read(Path(root)/t/'diagnosis'/f'r{i:02}'/'diagnosis.json.gz')
+            assert check['source']==sha(path) and len(check['rounds'])==len(z['rows'])
+            for j,(row,q) in enumerate(zip(z['rows'],check['rounds'])):
+                assert q['step']==j+1 and q['official']==row['after']
+                row['audit']=raw['replay'][j,:,:,:2].transpose(1,0,2).tolist()
+                row['verified']=bool(q['exact_update'] and q['tokens_equal'] and q['exact_codes']==12)
+                row['error']=q['weight_max_error']
+            z['held']=raw['seeds'].tolist()
             z['sha']=sha(path)
+            z['record']=sha(saved)
             records.append(z)
         print(t,len(records),sum(len(a['rows']) for a in records),flush=True)
         data[t]=records
