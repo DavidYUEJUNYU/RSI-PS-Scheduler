@@ -74,6 +74,7 @@ def run(args,folder):
     if args.action in ('quick','full'):
         step('preflight6.py','offline_'+args.action)
         step('audit6.py')
+        step('swap6.py','--summary')
         step('inspect6.py','--out',folder/'inspection','--workers',args.workers)
         step('case6.py','--out',folder/'inspection')
         step('-m','unittest','discover','-s','tests','-p','test_six*.py','-v')

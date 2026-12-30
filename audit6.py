@@ -32,7 +32,7 @@ def data(f,name):
         assert header['fortran_order'] is False
         shape=header['shape']
         assert len(shape)<7 and math.prod(shape)<8_000_000
-        typ={'<f8':'d','<i8':'q','<i4':'i'}[header['descr']]
+        typ={'<f8':'d','<i8':'q','<i4':'i','|b1':'B'}[header['descr']]
         v=array.array(typ)
         v.frombytes(g.read())
         if sys.byteorder!='little':v.byteswap()
