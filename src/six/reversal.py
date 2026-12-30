@@ -33,6 +33,8 @@ def probe_scores(h,grid):
     a,b=[np.stack([features(k,q) for q in codes]) for k,codes in enumerate(grid)]
     main=a@h.simple[0][:,None]+(b@h.simple[1])[None,:]
     r,g=h.responses(grid)
+    from .semantic import normalized
+    main=(r@normalized(h.cross[2])[:,None]+(g@normalized(h.cross[3]))[None,:])/r.shape[1]
     inter=(r*h.weights())@g.T/r.shape[1]
     return main,inter
 

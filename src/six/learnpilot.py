@@ -12,11 +12,11 @@ if __name__=='__main__':
             panels=[st.enter_context(Panel(task,range(s,s+8))) for s in (9632,9650)]
             trial=st.enter_context(Panel(task,range(9690,9706)))
             for r in range(rep):
-                seed=72221+r
+                seed=73331+r
                 def check(j,w,h,parent):
                     if j not in (0,nr//2,nr):return
                     for a,b in ([(amp,scale),(0.,0.),(amp,0.),(0.,scale),(amp*.55,scale*.5),(amp*2.,scale)] if j==nr else [(amp,scale)]):
-                        rows=w.generate(task,24,302774+r,h,note='',amp=a,scale=b)
+                        rows=w.generate(task,24,303111+r,h,note='',amp=a,scale=b)
                         p=list(zip([r['code'] for r in rows[:24]],[r['code'] for r in rows[24:]]))
                         raw,_=trial.run(p+[parent])
                         v=trial.summarize(raw)

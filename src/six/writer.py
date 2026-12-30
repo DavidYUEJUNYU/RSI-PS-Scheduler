@@ -18,7 +18,7 @@ LR=.00265
 STEPS=3
 REPULSE=.76
 IMITATE=.31
-AMP=18.
+AMP=24.
 SCALE=12.
 def ask(task,k,note=''):
     return ABOUT[task]+' '+ROLE_MSG[k]+(' '+note if note else '')+' '+PROMPT

@@ -174,8 +174,8 @@ class Head:
     """Main effects, double-centered interaction and a separate reversal contrast."""
     def __init__(self,obs=None):
         self.simple=np.zeros((2,PROBES))
-        self.cross=np.zeros((2,PROBES))
-        self.gram=np.stack((30.*np.eye(PROBES),30.*np.eye(PROBES)))
+        self.cross=np.zeros((4,PROBES))
+        self.gram=np.stack([30.*np.eye(PROBES) for _ in range(4)])
         self.rhs=np.zeros_like(self.cross)
         self.nmain=np.zeros(2,dtype=np.int64)
         self.nflip=0
@@ -199,6 +199,11 @@ class Head:
             # Double centering eliminates arbitrary additive rank and gate quality.
             x=(a-a.mean(0))[:,None,:]*(b-b.mean(0))[None,:,:]
             u=-np.array(outcome)
+            for k,m in enumerate((a,b)):
+                means=u.mean(2-k)
+                means-=means.mean(1,keepdims=True)
+                reliable=np.where(means[0]*means[1]>0,means.mean(0),0.)
+                self.observe(2+k,m-m.mean(0),reliable)
             if permutation is not None:u=u[:,:,permutation]
             z=u-u.mean(1,keepdims=True)-u.mean(2,keepdims=True)+u.mean((1,2),keepdims=True)
             y=np.where(z[0]*z[1]>0,z.mean(0),0.)
@@ -213,7 +218,7 @@ class Head:
         assert np.isfinite(self.cross).all() and np.isfinite(self.simple).all()
     def weights(self,which=None):
         w=which or self.component
-        a,b=map(normalized,self.cross)
+        a,b=map(normalized,self.cross[:2])
         if w=='both':return normalized(a+b)
         if w=='surface':return a
         if w=='flip':return b
@@ -222,9 +227,12 @@ class Head:
         if w=='mask':return np.zeros(PROBES)
         raise ValueError(w)
     def residual(self,role,partner,amp=1.,scale=1.):
-        return amp*self.simple[role],scale*self.weights()*self.local.response(1-role,partner)
+        # Guidance for a code decision is the additive signal plus a context residual.
+        base=amp*normalized(self.cross[2+role])
+        boost=scale*self.weights()*self.local.response(1-role,partner)
+        return base+boost
     def delta(self,role,prefix,h):
-        return shift(role,prefix,h[0])+self.local.bias(role,prefix,h[1])
+        return self.local.bias(role,prefix,h)
     def state(self):
         return dict(mean=self.simple,inter=self.cross,ns=self.nmain,nf=np.array([self.nflip],np.int64),
                     gram=self.gram,rhs=self.rhs,obs=self.local.obs)

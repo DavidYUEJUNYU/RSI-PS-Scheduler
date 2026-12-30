@@ -119,12 +119,15 @@ def review(previous,main):
     return keep
 
 def panel_stats(panels,grid):
+    import hashlib
     results=[];hashes=[]
     pairs=list(product(*grid));s=(len(grid[0]),len(grid[1]))
     for bench in panels:
         raw,behavior=bench.run(pairs)
         results.append(bench.summarize(raw).reshape(*s,-1))
-        hashes.append(behavior.reshape(*s,-1))
+        # One 64-bit digest of all trajectories in this replay panel, preserving order.
+        ids=[int.from_bytes(hashlib.blake2b(np.asarray(row,dtype='<u8').tobytes(),digest_size=8).digest(),'little') for row in behavior]
+        hashes.append(np.asarray(ids,dtype=np.uint64).reshape(*s,-1))
     return np.stack(results),np.stack(hashes)
 def summary(stats,grid,j):
     best=stats[:,j[0],j[1],:].mean(0)

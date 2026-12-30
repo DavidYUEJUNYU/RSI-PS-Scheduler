@@ -71,8 +71,8 @@ def live(w,path,task,panels,seed,arm='online',rounds=8,n=6,
             cur_lr=lr*(1.-.72*(j/max(1,rounds-1))**1.5)
             update=w.update(task,train,lr=cur_lr,steps=steps)
             update['lr']=cur_lr
-            if arm in ('stable','plainlive'):h.add(train,[])
-            else:h.add(train,flips,grid,utility(stats))
+            h.add(train,flips,grid,utility(stats))
+            if arm in ('stable','plainlive'):h.component='mask'
         else:update={}
         final=adapt_id(w) if learning else None
         stored=None
