@@ -1,4 +1,8 @@
 """Adaptive non-language control and held-out zero-evaluation selection. Protocol 09."""
+import os
+if __name__=='__main__':
+    for k in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS'):
+        os.environ[k]='1'
 from contextlib import ExitStack
 from pathlib import Path
 import numpy as np

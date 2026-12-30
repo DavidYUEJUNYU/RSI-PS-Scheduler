@@ -23,6 +23,10 @@ def run(args,folder):
         if args.action in ('local','pilot'):paths.extend(['--source',str(folder)])
         if args.model:paths.extend(['--model',str(args.model.resolve())])
         step('entry6.py',k,'--tasks',*tasks,*paths,*extra)
+    def flat(k):
+        command=['-m','src.six.nolm',k,'--out',str(folder/'nonlanguage'),'--workers',str(args.workers)]
+        if args.action=='local':command.extend(['--source',str(folder)])
+        step(*command)
     def results():
         stage('report')
         gold=json.loads((HOME/'study6/analysis/results.json').read_text(encoding='utf-8'))
@@ -53,6 +57,7 @@ def run(args,folder):
             for s in ('audit','replay','verify-cal','verify-test','verify-ablate','verify-external',
                       'verify-predict','verify-odds','verify-rect','verify-diagnosis'):
                 stage(s)
+            flat('verify')
         stage('verify-board',['gpu'])
         results()
         return
@@ -94,6 +99,7 @@ def run(args,folder):
     freeze('diagnostics',[folder/t/k for t in TASKS for k in ('predict','teacher','teacher_text','odds')])
     for s in ('confirm','ablate','external','rect','diagnose','diagnosis-test'):stage(s)
     stage('report-core')
+    for phase in ('fit','blind','validate','test','report'):flat(phase)
     if args.measure:
         stage('board-smoke',['gpu'])
         stage('board-plan',['gpu'])
@@ -104,6 +110,8 @@ def run(args,folder):
 
 def main():
     if not __debug__:raise RuntimeError('Keep assertions enabled')
+    for key in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+        os.environ[key]='1'
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=['quick','full','pilot','audit-model','local'])
     p.add_argument('--model',type=Path)
