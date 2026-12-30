@@ -20,8 +20,10 @@ class Sensor:
     def close(self):self.lib.nvmlShutdown()
 class Window:
     """Raw clock and sensor series, returned in the same device and time order."""
-    def __init__(self,meter,seconds=.05):
+    def __init__(self,meter,seconds=.05,auxiliary=False):
         self.meter=meter;self.every=seconds
+        self.auxiliary=auxiliary
+        self.extras=[]
         self.data=[];self.stop=threading.Event()
         self.clock=time.perf_counter()
         self.worker=threading.Thread(target=self.loop,daemon=True)
@@ -30,6 +32,10 @@ class Window:
     def record(self):
         values=self.meter.read()
         self.data.append([time.perf_counter()-self.clock,*values])
+        if self.auxiliary:
+            from .metrology import query
+            z,stamp,rc=query(self.meter)
+            self.extras.append([time.perf_counter()-self.clock,z[2],z[3],z[4],rc[2],rc[3],rc[4]])
     def __enter__(self):
         self.record();self.worker.start()
         return self
@@ -41,7 +47,7 @@ class Window:
         if np.all(np.isfinite(e)) and np.all(np.diff(e)>=0) and e[-1]>e[0]:
             delta=float(e[-1]-e[0])
         integrated=float(np.trapz(w,t)) if np.isfinite(w).all() else None
-        return dict(delta_J=delta,integral_J=integrated,t0=float(t[0]),t1=float(t[-1]),data=self.data)
+        return dict(auxiliary=self.extras,delta_J=delta,integral_J=integrated,t0=float(t[0]),t1=float(t[-1]),data=self.data)
 if __name__=='__main__':
     dev=Sensor()
     with Window(dev) as trace:time.sleep(.6)

@@ -137,6 +137,21 @@ class Language(TestCase):
         g.add([],[],grid,cost2)
         self.assertLess(np.abs(g.cross).max(),1e-10)
 
+class Meter(TestCase):
+    def test_constant_trace(self):
+        from src.six.metrology import window_metrics
+        t=np.linspace(.01,8.01,401)
+        data=[[u,10.+2.*u,2.,40] for u in t]
+        aux=[[u+.005,2.,130.,115.,0,0,0] for u in t]
+        d=dict(tokens=1000,elapsed=8.,power=dict(data=data,auxiliary=aux,integral_J=16.,delta_J=16.))
+        result=window_metrics(d)
+        self.assertEqual(result['above_limit'],0)
+        for name in ('main','aux','counter'):self.assertAlmostEqual(result[name],16.)
+        self.assertAlmostEqual(result['trimmed'],12.)
+        d['power']['delta_J']=None
+        self.assertIsNone(window_metrics(d)['above_limit'])
+        self.assertIsNone(window_metrics(d)['counter'])
+
 class Prefix(TestCase):
     def test_arrival_invariance(self):
         # Two unrelated futures must not alter decisions on an identical prefix.

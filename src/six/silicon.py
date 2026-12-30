@@ -223,7 +223,7 @@ def run(root,model,smoke=False):
                 t.cuda.synchronize()
                 tv=group['tapes'][a]
                 stamp=utc()
-                with Window(meter) as win:
+                with Window(meter,auxiliary=True) as win:
                     s=time.perf_counter()
                     y,pad,n=w.run(tv['cards'],jobs,group['sizes'])
                     t.cuda.synchronize()
@@ -260,6 +260,11 @@ def board_data(root):
             y=tokens[a]
             assert y.shape==(g['n'],128) and hashlib.sha256(y.astype('<i4').tobytes()).hexdigest()==x['output_sha256']
             if p['delta_J'] is not None:assert abs((q[-1,1]-q[0,1])-p['delta_J'])<1.e-6
+            if 'auxiliary' in p:
+                extra=np.array(p['auxiliary'],dtype=float)
+                assert len(extra)==len(q) and np.all(np.diff(extra[:,0])>0)
+            assert x['k']==g['k'] and x['method']==a and x['n']==g['n']
+            assert np.all((y>=0)&(y<151936))
             assert x['idx']==g['tapes'][a]['idx']
             f=1000/x['tokens']
             out[g['rep'],SCENES.index(g['scene']),METHODS.index(a)]=(

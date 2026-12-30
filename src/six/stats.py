@@ -301,10 +301,13 @@ def hardware(root):
                    token_agreement=float((v[...,7]*v[...,3]).sum()/v[...,3].sum()),tdp=float(v[...,8].max()),
                    vram=float(v[...,9].max()),integrated_total=float((v[...,0]*v[...,3]).sum()/1000),
                    series=v.mean(0).tolist())
+        if not np.isfinite(items['counter']):items['counter']=None
+        items['series']=[[value if np.isfinite(value) else None for value in row] for row in items['series']]
         for j,b in enumerate(METHODS):
             ref=values[:,:,j]
             for label,m in [('energy',0),('counter',1),('time',2),('count',4),('predicted',11)]:
-                items[label+'_'+b]=contrast(v[...,m],ref[...,m])
+                good=np.all(np.isfinite(v[...,m])&np.isfinite(ref[...,m]),axis=1)
+                items[label+'_'+b]=contrast(v[good,:,m],ref[good,:,m]) if good.sum()>1 else None
             items['pooled_'+b]=contrast(v[...,0]*v[...,3],ref[...,0]*ref[...,3])
             items['scene_'+b]={name:contrast(v[:,k,0],ref[:,k,0]) for k,name in enumerate(SCENES)}
         result0[a]=items
@@ -334,7 +337,11 @@ def overview(root,out,tasks,extras=False):
         if extras:
             from .diagnostic import digest
             z['diagnosis']=digest(root,t)
-            if t=='gpu':z['hardware']=hardware(root)
+            if t=='gpu':
+                from .metrology import meter_report
+                z['hardware']=hardware(root)
+                z['meter']=meter_report(root)
+                write_csv(out/'hardware.csv',z['meter']['windows'])
         raw[t]=z
     if len(tests)==6:
         for row,p in zip(tests,holm([q['p'] for q in tests])):row.update(holm=p)
