@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>递归调度实验 · 逐轮核验</title>
+<style>
+:root{--ink:#122f46;--gray:#52697a;--blue:#105e99;--teal:#067e78;--orange:#be502c;--border:#cad8df;--paper:#fff;--ice:#edf3f6;--mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:var(--ink);font:15px/1.65 'Microsoft YaHei UI','PingFang SC',sans-serif}button,select{font:inherit;color:inherit;cursor:pointer}button{border:1px solid var(--border);background:#fff;padding:.42rem .86rem;border-radius:6px}button:hover,select:hover{border-color:#105e99}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #efa417;outline-offset:3px;z-index:5}select{border:1px solid #aec4d1;background:white;border-radius:6px;padding:.35rem .7rem;min-height:38px}
+main{max-width:1240px;padding:0 36px 42px;margin:auto}header{background:#122f46;color:#f8fcff}header>div{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 36px}h1,h2,h3,p,blockquote{margin:0}h1{font:700 27px/1.5 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.7px}h2{font-size:18px}h3{font-size:15px}.over{font:13px/1.4 var(--mono);letter-spacing:2px;color:#84dfd1;margin-bottom:4px}.topline{font-size:13px;color:#d4e7ef;text-align:right}.green{color:var(--teal)}.copper{color:var(--orange)}.line,.controls,.mini{display:flex;gap:12px;align-items:center;justify-content:space-between}.controls{padding:19px 0;gap:18px;flex-wrap:wrap}
+nav{display:flex;border:1px solid #b7cbd7;background:#fff;border-radius:7px;padding:3px;gap:2px}nav button{border:0;background:none;padding:5px 18px}button[aria-pressed="true"]{background:var(--blue);color:#fff}.sel{display:flex;gap:12px;align-items:center;color:var(--gray);font-size:14px}.sel select{color:var(--ink);font-size:14px}.hint,small{font-size:13px;color:var(--gray)}.sheet{border:1px solid var(--border);background:#fff;border-radius:12px;box-shadow:0 5px 16px #14364a05}
+#steps{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid #cfdae1;border-radius:9px;background:white;margin-bottom:18px;overflow:hidden}
+#steps button{display:grid;gap:2px;text-align:left;padding:9px 13px 10px;border-radius:0;border:0;border-left:1px solid #dbe5eb;background:white;position:relative}
+#steps button:first-child{border:0}#steps button[aria-pressed="true"]{background:#dfeef8;color:var(--ink);box-shadow:inset 0 -4px var(--blue)}#steps button:focus-visible{outline-offset:-3px}#steps button:hover{background:#eaf7f7}#steps b{font:600 18px/1.2 var(--mono)}#steps span{font-size:12px;color:var(--gray)}
+#steps i{font-style:normal;font-size:12px;color:var(--gray)}#steps .adopt i{color:#00726d;font-weight:600}
+.columns{display:grid;grid-template-columns:minmax(380px,.95fr) minmax(480px,1.17fr);gap:0}
+.left{padding:18px 24px 22px;min-width:0}.right{padding:18px 25px 20px;border-left:1px solid #d5e0e6;min-width:0}.quiet{background:#f0f5f8;border-color:#d5e2e8;color:#21485d}
+#matrix{width:min(100%,437px);margin:9px auto 6px;display:grid;grid-template-columns:repeat(14,1fr);gap:3px;aspect-ratio:1/1}
+#matrix .coord{display:flex;align-items:center;justify-content:center;font:12px/1 var(--mono);color:var(--gray)}#matrix .coord.now{color:#003f66;border-radius:4px;font-weight:bold;background:#dceaf4}#matrix .coord:first-child{font:12px/1 'Microsoft YaHei';color:#105e99}
+#matrix button{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:3px;background:linear-gradient(135deg,var(--a) 0 49%,#fff9 49% 51%,var(--b) 51%);display:flex;align-items:center;justify-content:center;color:var(--ink);font:600 13px/1 var(--mono);aspect-ratio:1}
+#matrix button:hover{outline:2px solid #315775;z-index:2}
+#matrix button.on{outline:2.5px solid var(--ink);outline-offset:0;box-shadow:inset 0 0 0 2px white;z-index:1}
+#matrix button.mark{box-shadow:inset 0 0 0 2px #7352a2;border-radius:4px}#matrix button.pin::after{content:'';position:absolute;border-radius:50%;width:36%;aspect-ratio:1;background:#10334f;border:1.3px solid #fff}
+#matrix button.orig::before{content:'P';font:600 13px/1 var(--mono);color:#10334f}
+#matrix button.pin.orig::before{position:absolute;top:-5px;left:-3px;font-size:10px}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:center;color:#435e70;font-size:12px;margin-top:8px}
+.key span{display:inline-flex;align-items:center;gap:5px}.key i{width:12px;height:12px;display:inline-block;border-radius:2px}.key span:nth-child(1) i{background:#54b8aa}.key span:nth-child(2) i{background:#edac8e}.key span:nth-child(3) i{background:#deeaef}.key span:nth-child(4) i{width:9px;height:9px;border-radius:50%;background:#10334f}.legend{text-align:center;font-size:12.5px;color:#516e81;margin-top:7px}
+.actions{display:flex;gap:7px}.actions button{font-size:13px;padding:.3em .67em}.kicker{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.7px}.code{padding:.25em .7em .3em;border-left:3px solid #468ab9;background:#f2f7fb;margin:4px 0 11px;overflow-wrap:anywhere;white-space:pre-wrap;display:block;font:15px/1.45 var(--mono)}
+.chosen{padding:14px 0 9px}.chosen strong{font-size:23px;line-height:1.4}#why{color:var(--gray);font-size:14px;margin-top:3px}.code.gate{border-color:#168a82;background:#eaf6f3}
+.rowlab{font-size:13px;color:#3b586c}.rowlab span{font:600 13px var(--mono);color:#155877;margin-right:8px}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;margin:7px 0 9px}
+td,th{padding:5px 7px;border-bottom:1px solid #d8e3eb}th{text-align:right;background:#f0f5f8;color:#365367;font-weight:500}
+td:first-child,th:first-child{text-align:left}.explain{padding-top:9px;font-size:13px;color:#465f70}.accent{border:1px solid #c7dacf;padding:8px 10px;background:#edf8f5;border-radius:5px;font-size:13px;color:#135a54}
+.accent.copper{background:#fff1eb;color:#993811;border-color:#edd2bd}.accent.neutral{background:#f0f5f8;color:#365367;border-color:#d5e2e8}.strip{margin-top:18px;padding:18px 24px}.strut{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.strut select{padding:4px 7px;font-size:13px;min-height:34px}
+#quad{display:grid;gap:9px;grid-template-columns:repeat(4,1fr);margin:13px 0 11px}
+#quad button{display:grid;gap:5px;text-align:left;background:#f9fbfc}#quad strong{font:600 17px var(--mono)}#quad button.win{border:1px solid #5dafa8;background:#e9f7f4}#quad button:hover{border-color:#514783}
+#quad button.active{box-shadow:inset 0 0 0 2px var(--ink)}#quad small{display:block}
+#flipnote{font-size:14px}details{border-top:1px solid #d4e2e9;padding:10px 0}details:first-child{border:0}summary{cursor:pointer;font-size:15px;font-weight:600}blockquote{border-left:3px solid #9bb4c7;padding:6px 12px;margin:8px 0;color:#455b6d;font:14px/1.55 Georgia,'Microsoft YaHei',serif}code{font-family:var(--mono);overflow-wrap:anywhere}#fp{white-space:pre-wrap;margin-bottom:0;font:13px/1.7 var(--mono);overflow-wrap:anywhere}
+.titlebar{margin-bottom:8px}.tiny{font-size:12px}footer{padding:20px 0;color:#557083;font-size:13px}
+@media(max-width:1000px){.columns{grid-template-columns:minmax(338px,.85fr) minmax(414px,1.15fr)}.right,.left{padding:15px}.topline{display:none}main,header>div{padding-left:18px;padding-right:18px}#steps button{padding:8px}.code{font-size:14px}#steps b{font-size:15px}#matrix{gap:2px}}
+@media(max-width:820px){.columns{display:block}.right{border-left:0;border-top:1px solid var(--border)}.controls{gap:8px;padding:14px 0}.sel{width:100%}nav{width:100%}nav button{flex:1;padding:6px 4px;font-size:14px}#steps{grid-template-columns:repeat(5,1fr);margin-bottom:12px}#steps button:nth-child(n+6){border-top:1px solid var(--border)}#steps button{padding:7px 5px}#steps span,#steps i{font-size:11px}#steps b{font-size:14px}#matrix{gap:3px}.strip{padding:13px 15px}#quad{grid-template-columns:repeat(2,1fr)}.line{gap:7px;flex-wrap:wrap}main,header>div{padding-left:12px;padding-right:12px}h1{font-size:22px}.chosen strong{font-size:20px}th,td{padding:5px 3px}.sel{font-size:13px}.sel select{font-size:13px}.code{font-size:14px}.hint{font-size:12px}#quad button{padding:8px}.actions button{padding:.34em .5em}}
+@media print{main{padding:0}.columns{display:grid;grid-template-columns:45% 55%}.left,.right{padding:10px}.actions,.sel,footer{display:none}body{font-size:12px;print-color-adjust:exact}.code{font-size:12px}#matrix{gap:2px}.sheet{break-inside:avoid}#steps{grid-template-columns:repeat(10,1fr)}nav button:not([aria-pressed=true]){display:none}header>div{padding:10px}.strip{break-inside:avoid}.sel{display:flex}}
+</style>
+</head>
+<body>
+<header><div><div><p class="over">RSI / 06　·　交叉替换实验</p><h1>一段代码，换个搭档还有效吗？</h1></div><div class="topline">本地训练记录 · 逐轮核验<br>每项任务 16 次独立重复，每次 10 轮</div></div></header>
+<main>
+<section class="controls"><nav aria-label="实验任务" id="domain"></nav><div class="sel"><label for="rep">训练重复</label><select id="rep"></select><span id="tally"></span></div></section>
+<div class="line titlebar"><h2>每轮保留方案</h2><span class="hint">训练代价相对任务参照的降幅</span></div>
+<div id="steps" aria-label="各轮保留方案相对参照的代价降幅"></div>
+<div class="sheet columns">
+<section class="left"><div class="line"><h2>交叉执行矩阵</h2><small>行选排序，列选准入</small></div>
+<div id="matrix" aria-label="候选组合"></div>
+<div class="key"><span><i></i>低于父代</span><span><i></i>高于父代</span><span><i></i>相同</span><span><i></i>保留方案</span></div>
+<p class="legend">左上角为甲批，右下角为乙批。点格子查看原始结果。</p>
+</section>
+<section class="right"><div class="line"><div class="kicker" id="position"></div><div class="actions"><button id="initial">父程序</button><button id="best">保留方案</button><button id="reject">首个未选</button></div></div>
+<div class="chosen"><strong id="outcome"></strong><p id="why"></p></div>
+<div class="rowlab"><span id="rank"></span>排序代码</div><code class="code" id="code1"></code>
+<div class="rowlab"><span id="gate"></span>准入代码</div><code class="code gate" id="code2"></code>
+<table><thead><tr><th>训练指标</th><th>甲批</th><th>乙批</th><th>均值</th></tr></thead><tbody id="values"></tbody></table>
+<div id="difference" class="accent"></div>
+<p class="explain" id="base"></p><p class="explain">两批分别通过场景约束，平均代价与含惩罚的平均目标均下降，才有替换资格。合格项中选目标最低者。</p>
+</section></div>
+<section class="strip sheet" id="witness">
+<div class="line"><h2>搭档改变后的胜负</h2><div class="strut"><label class="hint" for="witnessId">反转记录</label><select id="witnessId"></select><button id="mark" class="quiet">在矩阵中标出</button></div></div>
+<div id="quad"></div><p id="flipnote"></p></section>
+<section class="strip sheet">
+<details open><summary>模型反馈与参数更新</summary><p class="explain" id="grad"></p><blockquote id="raw"></blockquote><p class="hint" id="flag"></p></details>
+<details><summary>训练偏好对</summary><div id="pairs"></div></details>
+<details><summary>随机种子与存档指纹</summary><pre id="fp"></pre></details>
+<details><summary>如何核验</summary>
+<p class="explain">每轮交叉执行矩阵有 169 个位置。编号 0 继承父程序，1 至 6 为模型生成，7 至 12 将对应代码的一侧分支复制到另一侧。每个格子都在甲乙两批输入上独立运行。两批的预算以各自的场景平均值检查。顶部各轮数字是保留方案的平均相对代价降幅。正数表示代价下降，负数表示代价上升。</p>
+<p class="explain">矩阵中显示的是训练表现。最终结果要查独立测试集。点击反转记录的四个格子，可以检查相同两段代码的胜负如何随搭档改变。双批次都超过预设的最小差值才会保留该记录。</p>
+<p class="explain">在仓库根目录运行 <code>python audit6.py</code> 可校验文件摘要及关键数字。需要重新运行仿真时，安装依赖并执行 <code>python reproduce6.py full</code>。本页从完整组的真实存档生成，未调用任何在线服务。</p>
+</details></section><footer>RSI-PS-Scheduler　·　第六版　·　离线查阅页　　所有原始值以对应的归档文件为准。</footer>
+</main>
+<script type="application/json" id="archive">@@DATA@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+const DATA=JSON.parse($('archive').textContent), tasks=Object.keys(DATA)
+const names={gpu:'显卡调度',cache:'缓存置换',pack:'在线装箱'}
+const ref={gpu:'相对代价以最小负载的每千输出词元能耗为 1。预算以首词元延迟和四组感知风险中用量最大的一项计。',cache:'相对代价以最近最少使用策略的平均回源代价为 1。未命中率容许增加一个百分点。',pack:'相对代价以最佳适应策略的箱数为 1。每次放入物品前检查容量。该任务没有可超支的软约束。'}
+const by=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
+const btn=(txt,fn)=>{let b=by('button',txt);b.type='button';b.onclick=fn;return b}
+const opt=(txt,v)=>{const e=by('option',txt);e.value=v;return e}
+const pretty=(v,p=4)=>v.toFixed(p)
+const pct=(v,p=2)=>pretty(100*v,p)+'%'
+const mid=(cell,c=0)=>(cell[0][c]+cell[1][c])/2
+const desc=i=>i===0?'继承':i<=6?'模型生成':'分支折叠'
+const ink=v=>{let factor=Math.min(1,Math.sqrt(Math.abs(v)/.185))
+if(Math.abs(v)<1e-9)return '#deeaef'
+return v>0?'hsl(15 71% '+(92-factor*33)+'%)':'hsl(172 51% '+(89-factor*48)+'%)'}
+let T=tasks[0],R=0,J=0,C=0,U=0,MARK=false
+const archive=()=>DATA[T][R], row=()=>archive().rows[J]
+const index=q=>q.pick[0]*13+q.pick[1]
+const cells=()=>row().cells
+const rc=i=>'R'+Math.floor(i/13)+'  G'+(i%13)
+const stat=(co,cell,i,refcell)=>{
+let m=mid(cell,i),d=m-mid(refcell,i)
+let h=by('tr','')
+h.append(by('td',co))
+for(const a of [cell[0][i],cell[1][i],m])h.append(by('td',i>2?pct(a):pretty(a,5)))
+$('values').append(h)}
+function refresh(){
+ let x=archive(), q=row();C=index(q);U=0;MARK=false
+ for(let b of $('domain').children)b.setAttribute('aria-pressed',b.dataset.key===T)
+ $('rep').value=R
+ put('tally','共采纳 '+x.rows.filter(y=>y.change).length+' 次修改')
+ $('steps').replaceChildren()
+ x.rows.forEach((k,j)=>{
+ let b=btn('',()=>{J=j;refresh()})
+ b.setAttribute('aria-pressed',J===j)
+ b.className=k.change?'adopt':''
+ b.append(by('span','第 '+(j+1)+' 轮'),by('b',pct(1-mid(k.cells[index(k)]))),by('i',k.change?'采纳':'保留父代'))
+ $('steps').append(b)})
+ let grid=$('matrix');grid.replaceChildren()
+ for(let r=-1;r<13;r++){
+  for(let g=-1;g<13;g++){
+   if(r<0||g<0){let e=by('div',r<0?(g<0?'':('G'+g)):('R'+r),'coord');grid.append(e);continue}
+   let i=r*13+g,cell=q.cells[i],a=cell[0][0]-q.cells[0][0][0],b=cell[1][0]-q.cells[0][1][0]
+   let u=btn('',()=>choose(i));u.className=(index(q)===i?'pin ':'')+(i===0?'orig':'')
+   u.setAttribute('aria-label',rc(i)+' 甲批 '+pretty(cell[0][0],5)+' 乙批 '+pretty(cell[1][0],5))
+   u.title=u.getAttribute('aria-label');u.dataset.i=i
+   u.style.setProperty('--a',ink(a));u.style.setProperty('--b',ink(b));grid.append(u)
+   u.onkeydown=e=>{
+    let dir={ArrowLeft:-1,ArrowRight:1,ArrowDown:13,ArrowUp:-13}[e.key]
+    if(!dir)return
+    e.preventDefault()
+    let v=Math.max(0,Math.min(168,i+dir))
+    choose(v);grid.querySelector('[data-i="'+v+'"]').focus()}}
+ }
+ $('witnessId').replaceChildren()
+ q.cross.forEach((_,i)=>$('witnessId').append(opt((i+1)+' / '+q.cross.length,i)))
+ $('witnessId').disabled=!q.cross.length
+ $('mark').disabled=!q.cross.length
+ if(!q.cross.length)$('witnessId').append(opt('本轮无反转',0))
+ put('grad','更新前先生成诊断，模型建议减小 '+q.field+' 的影响。实际用于低秩更新的偏好共 '+q.pair.length+' 对，完成 '+q.norm.length+' 步梯度更新。'+(q.before===q.after?'参数指纹未变。':'参数指纹已改变。'))
+ put('raw','Reduce the influence of '+q.field+' because '+q.prediction)
+ put('flag','以上原文最多保留 24 个续写词元，可能在句中截断。诊断是否成立须用独立执行检验。')
+ $('pairs').replaceChildren()
+ for(let [kind,a,b] of q.pair){
+  let p=by('p',kind?'准入偏好':'排序偏好','explain')
+  $('pairs').append(p,by('code','优　'+a+'\n劣　'+b,'code'))}
+ if(!q.pair.length)$('pairs').append(by('p','本轮没有符合条件的训练对。','explain'))
+ let root='study6/run/'+T+'/r'+String(R).padStart(2,'0')+'/online/'
+ put('fp',['训练种子　'+x.seed+'　　生成种子　'+q.seed,'甲批输入　'+x.panels[0].join('  '),'乙批输入　'+x.panels[1].join('  '),'学习率　'+q.lr,
+ '梯度范数　'+q.norm.map(w=>pretty(w,6)).join('  '),'更新前　'+q.before,'更新后　'+q.after,
+ '日志　'+root+'history.json.gz','日志摘要　'+x.sha,'训练权重　'+root+'step'+String(J+1).padStart(2,'0')+'.npz'].join('\n'))
+ choose(C)
+}
+function choose(i){
+ C=i;let q=row(),a=q.cells[i],p=q.cells[0],r=Math.floor(i/13),g=i%13
+ let tags=$('matrix').children
+ for(let el of tags)el.classList.remove('now')
+ tags[g+1].classList.add('now');tags[(r+1)*14].classList.add('now')
+ let highlights=rect()
+ for(let u of $('matrix').querySelectorAll('button')){
+  let pos=Number(u.dataset.i)
+  u.classList.toggle('on',pos===i)
+  u.classList.toggle('mark',MARK&&highlights.includes(pos))
+  u.setAttribute('aria-pressed',pos===i)
+  u.tabIndex=pos===i?0:-1}
+ put('position','第 '+(J+1)+' 轮　·　'+rc(i))
+ let st,note;let selected=index(q)
+ if(!i){st=selected?'父程序被替换':'本轮保留父程序';note=selected?'被选组合为 '+rc(selected)+'，下轮从该组合继续。':'本轮没有同时达到约束条件并降低两项均值的组合。'}
+ else if(i===selected){st='本轮采纳这一组';note='两批输入分别通过约束，且在合格改写中平均目标最低。'}
+ else if(Math.max(a[0][2],a[1][2])>1+1e-10){st='未通过约束';note='至少一个批次的场景平均预算使用量超过 1。'}
+ else if(mid(a)>=mid(p)-1e-8){st='未降低平均代价';note='即使某个场景表现更好，整组平均代价也须低于父代。'}
+ else if(mid(a,1)>=mid(p,1)-1e-8){st='惩罚后未改善';note='计入轨迹超限的惩罚后，平均目标没有低于父代。'}
+ else{st='达到条件但未入选';note='本轮选择 '+rc(selected)+'，其平均目标更低或同分时排位更早。'}
+ if(J===9&&i===0&&selected)note='最终保留的组合为 '+rc(selected)+'。'
+ put('outcome',st);put('why',note)
+ put('rank','R'+r+'　'+desc(r));put('gate','G'+g+'　'+desc(g))
+ put('code1',q.grid[0][r]);put('code2',q.grid[1][g])
+ $('values').replaceChildren()
+ ;['相对代价','含惩罚目标','最大预算倍数','轨迹超限率','动作改变率'].forEach((name,k)=>{if(T!=='pack'||![2,3].includes(k))stat(name,a,k,p)})
+ let diff=mid(a)/mid(p)-1,delta=mid(a)-mid(p)
+ $('difference').classList.toggle('copper',diff>1.e-8)
+ $('difference').classList.toggle('neutral',Math.abs(delta)<=1.e-8)
+ put('difference',Math.abs(delta)<=1.e-8?'两批合并后，代价与父代相同。':'相对父代，平均代价'+(diff<0?'下降 ':'上升 ')+pct(Math.abs(diff),4)+'。')
+ put('base',ref[T])
+ witness()
+}
+function rect(){const z=row().cross[U];if(!z)return []
+ let [a,b,g,h]=z
+ return [a*13+g,a*13+h,b*13+g,b*13+h]}
+function witness(){
+ $('quad').replaceChildren()
+ put('mark',MARK?'取消标记':'在矩阵中标出')
+ let z=row().cross[U]
+ if(!z){put('flipnote','本轮没有同时满足两批输入检验的反转。系统仍保留其他执行反馈。');return}
+ let [a,b,g,h,k,gap]=z,I=rect()
+ let order=k?[0,1,2,3]:[0,2,1,3]
+ order.forEach(n=>{
+ let j=I[n],y=cells()[j],u=btn('',()=>{MARK=true;choose(j)})
+ u.className=(n===0||n===3?'win ':'')+(C===j?'active':'')
+ u.append(by('strong',rc(j)),by('small','甲 '+pretty(y[0][1],5)+'　乙 '+pretty(y[1][1],5)))
+ $('quad').append(u)})
+ let lead=k?'排序 R'+a+' 配准入 G'+g+' 更好，换成排序 R'+b+' 后，准入 G'+h+' 更好。':'准入 G'+g+' 配排序 R'+a+' 更好，换成准入 G'+h+' 后，排序 R'+b+' 更好。'
+ put('flipnote',lead+'两批输入均支持这次反转，四个胜负差中最小的一项为 '+pretty(gap,6)+'。绿色标示同一搭档下目标较小的一方。')
+}
+for(let t of tasks){
+ let b=btn(names[t],()=>{T=t;refresh()});b.dataset.key=t;$('domain').append(b)}
+for(let i=0;i<16;i++)$('rep').append(opt('第 '+(i+1)+' 组',i))
+$('rep').onchange=e=>{R=+e.target.value;refresh()}
+$('witnessId').onchange=e=>{U=+e.target.value;MARK=true;choose(rect()[0])}
+$('mark').onclick=()=>{MARK=!MARK;choose(MARK?rect()[0]:C)}
+$('initial').onclick=()=>choose(0)
+$('best').onclick=()=>choose(index(row()))
+$('reject').onclick=()=>choose(1===index(row())?2:1)
+refresh()
+</script>
+</body>
+</html>

@@ -44,6 +44,7 @@ def run(args,folder):
             else:assert a==b,(a,b)
         compare(now,gold)
         print('Verified full-precision results.json',flush=True)
+        step('trace6.py','--out',str(folder/'rounds.html'))
         step('paper6.py','--from-dir',str(folder),'--out',str(folder/'figures'))
     if args.action in ('quick','full'):
         step('preflight6.py','offline_'+args.action)
