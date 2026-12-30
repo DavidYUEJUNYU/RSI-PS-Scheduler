@@ -13,6 +13,7 @@ def main():
     p.add_argument('--model',type=Path,default=Path('../Qwen2.5-1.5B-Instruct'))
     p.add_argument('--tasks',nargs='+',choices=cfg.TASKS,default=['gpu','cache'])
     p.add_argument('--arms',nargs='+',choices=cfg.LIVE+cfg.SHARED)
+    p.add_argument('--phase',default='source')
     p.add_argument('--start',type=int,default=0)
     p.add_argument('--end',type=int,default=cfg.REPS)
     p.add_argument('--workers',type=int,default=7)
@@ -22,5 +23,18 @@ def main():
     if a.stage=='train':
         from src.six.experiment import train
         return train(a.out,a.model,a.tasks,a.start,a.end,a.arms,a.workers)
+    if a.stage in ('audit','replay'):
+        from src.six.replay import audit
+        return audit(a.source,a.out,a.tasks,a.start,a.end,a.workers,a.stage=='replay',a.arms)
+    if a.stage=='draw':
+        from src.six.generate import generate
+        return generate(a.out,a.model,a.tasks,a.phase,a.start,a.end)
+    if a.stage in ('validate','confirm','verify-cal','verify-test'):
+        from src.six.evaluation import validate,confirm
+        method=validate if a.stage in ('validate','verify-cal') else confirm
+        return method(a.source,a.out,a.tasks,a.workers,a.stage.startswith('verify'))
+    if a.stage=='few':
+        from src.six.few import adapt
+        return adapt(a.out,a.model,a.start,a.end,a.workers)
     p.error('unknown stage')
 if __name__=='__main__':main()
