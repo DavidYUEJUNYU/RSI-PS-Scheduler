@@ -94,17 +94,17 @@ def summary(rows):
     m=lambda k:mean(x[k] for x in rows)
     return dict(n=len(rows),scenes=dict(Counter(x['scene'] for x in rows)),
                 main=pct(m('main_J_per_1k'),m('ref_J_per_1k')),median=median(x['saving'] for x in rows),
-                cheaper=sum(x['saving']>0 for x in rows),
-                faster=sum(x['clock_saving']>0 for x in rows),fewer_calls=sum(x['calls_saving']>0 for x in rows),
+                cheaper=sum(1 for x in rows if x['saving']>0),
+                faster=sum(1 for x in rows if x['clock_saving']>0),fewer_calls=sum(1 for x in rows if x['calls_saving']>0),
                 mean_start_C=m('temperature'),ref_mean_start_C=m('ref_temperature'),
                 mean_start_delta_C=m('temperature')-m('ref_temperature'),
                 median_clock_saving=median(x['clock_saving'] for x in rows),
                 median_sensor_saving=median(x['sensor_saving'] for x in rows),
                 median_power_saving=median(x['power_saving'] for x in rows),
                 mean_W=m('power_W'),ref_mean_W=m('ref_power_W'),
-                faster_and_higher_watts=sum(x['clock_saving']>0 and x['power_saving']<0 for x in rows),
-                faster_yet_higher_energy=sum(x['clock_saving']>0 and x['saving']<0 for x in rows),
-                fewer_calls_yet_higher_energy=sum(x['calls_saving']>0 and x['saving']<0 for x in rows))
+                faster_and_higher_watts=sum(1 for x in rows if x['clock_saving']>0 and x['power_saving']<0),
+                faster_yet_higher_energy=sum(1 for x in rows if x['clock_saving']>0 and x['saving']<0),
+                fewer_calls_yet_higher_energy=sum(1 for x in rows if x['calls_saving']>0 and x['saving']<0))
 
 
 def summarize(rows):
