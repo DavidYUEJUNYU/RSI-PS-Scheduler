@@ -114,6 +114,9 @@ class Writer6(OnlineWriter):
                     p=np.exp(w-w.max());p/=p.sum()
                     p=p*(1-EPS)+EPS/len(p)
                     if e:p=p*(1-e)+e/len(p)
+                    # Optional protocol 10. All earlier trials use the original probabilities.
+                    if head is not None and hasattr(head,'restrict'):
+                        p=head.restrict(r,q,p,guide[j])
                     r['p'].append(p.tolist())
                     if verbose:r['codeshift'].append(delta.tolist())
                     pick=opts[draw(p,u[step])]
