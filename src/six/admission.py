@@ -81,3 +81,44 @@ def protect(i,b,allowance,joint,reference,now,tick,kv,start,pos,end,ids,ends,siz
     record[4]=int(b!=top)
     record[5:9]=charges[top]
     return top
+@njit(cache=True)
+def certified(i,b,allowance,ref,now,tick,kv,start,pos,end,ids,ends,sizes,groups,recent,t,thr,arrived,
+              committed,record):
+    # A deterministic current-prefix certificate, NOT a promise of future feasibility.
+    n=len(sizes)
+    bound=ref[i]+allowance+1.e-8
+    k0=n+4*i
+    limits=np.empty(4,np.int64)
+    for g in range(4):
+        limits[g]=int(ref[k0+g])+(127*arrived[g])//200
+    chosen=b;winning=(1.e30,10**9,1.e30,10**9,10**9)
+    feasible=False;fast=False;predicted=False;failure=False
+    for j0 in range(5):
+        j=j0-1
+        if j==b:continue
+        if j0==0:j=b
+        delay,_,added=forecast(j,i,now,tick,kv,start,pos,end,ids,ends,sizes,groups,recent,t,thr)
+        extra=0
+        for g in range(4):extra+=max(0,committed[g]+added[g]-limits[g])
+        if j0==0:
+            predicted=delay>bound
+            failure=extra>0
+        if delay<=bound:
+            fast=True
+            if not extra:feasible=True
+        score=(max(delay-bound,0.),extra,delay,end[j]-pos[j],j)
+        if score<winning:
+            chosen=j
+            winning=score
+            record[0]=int(round(delay*1.e6))
+            record[5:9]=added
+        if j0==0 and feasible:break
+    record[1]=int(predicted)
+    record[2]=int(not fast)
+    record[3]=0
+    record[4]=int(b!=chosen)
+    for g in range(4):committed[g]+=record[5+g]
+    record[9]=int(not feasible)
+    record[10]=int(winning[1])
+    record[11]=int(failure)
+    return chosen

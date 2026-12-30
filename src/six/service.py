@@ -61,9 +61,9 @@ def execute(inputs,spec):
     program,m,key,opt=spec
     thr=np.asarray(gpu.ALT[key])
     ref=gpu.simulate6(*inputs,0,gpu.EMPTY,gpu.PARAM,np.empty((1,4),np.int64),thr,gpu.DUMMY)
-    if m==4 and len(opt)==31:
+    if m==4 and len(opt)>=31:
         out=gpu.simulate6(*inputs,m,compile_pair(program),np.asarray(opt),ref[3],thr,gpu.DUMMY,
-                          gpu.reference_times(inputs,ref,key))
+                          gpu.reference_times(inputs,ref,key,len(opt)==32))
     else:
         out=ref if m==0 else gpu.simulate6(*inputs,m,compile_pair(program),
             np.array(opt) if opt else gpu.DEPLOY if m==2 else gpu.PARAM,ref[3],thr,gpu.DUMMY)

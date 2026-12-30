@@ -26,7 +26,7 @@ NAMES=('n','idle','prefill','decode','prefill_seconds','decode_seconds','calls',
 SCENES=gpu.SCENES[:4]
 
 @njit(cache=True,nogil=True)
-def replay(t,length,group,route,threshold):
+def replay(t,length,group,route,threshold,charges=None):
     n=len(route)
     assert n==len(t) and n==len(group) and n==len(length)
     delay=np.zeros(n)
@@ -52,7 +52,9 @@ def replay(t,length,group,route,threshold):
                 gap=ms+(A*(size+1)+B*kv+C)
                 for h in range(first,next_job):
                     i=order[h]
-                    if gap>threshold[group[i]]:stalls[i]+=1
+                    if gap>threshold[group[i]]:
+                        stalls[i]+=1
+                        if charges is not None:charges[req,group[i]]+=1
                 e_p+=W[size+1,total//256]*ms/1000.
                 t_p+=ms/1000.
                 end[next_job]=tick+127

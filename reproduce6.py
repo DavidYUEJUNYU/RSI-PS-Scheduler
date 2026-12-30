@@ -39,8 +39,9 @@ def run(args,folder):
             command.extend(['--source',str(folder),'--examples',str(folder/'composition')])
         if phase in ('train','audit-model'):command.extend(['--model',str(args.model.resolve())])
         step(*command)
-    def request(phase):
-        command=['-m','src.six.request',phase,'--out',str(folder/'request'),'--workers',str(args.workers)]
+    def request(phase,prefix=False):
+        command=['-m','src.six.request',phase,'--out',str(folder/('prefix' if prefix else 'request')),'--workers',str(args.workers)]
+        if prefix:command.append('--prefix')
         if args.action=='local':command.extend(['--source',str(folder)])
         step(*command)
     def accounting(phase):
@@ -88,6 +89,7 @@ def run(args,folder):
             latency('verify')
             accounting('verify')
             request('verify')
+            request('verify',True)
         stage('verify-board',['gpu'])
         results()
         return
@@ -139,6 +141,7 @@ def run(args,folder):
     latency('test')
     accounting('measure')
     request('test')
+    request('test',True)
     compose('test')
     compose('report')
     distill('test')

@@ -6,7 +6,7 @@ import numpy as np
 from numba import njit
 from functools import lru_cache
 from ..sim import ALT,THR,IDLE,D,P,arrivals,power
-from .admission import protect
+from .admission import protect,certified
 from .lang import score,LIM,compile_pair
 SCENES=('low','mid','high','burst','shift','flash')
 LIMITS=np.array(THR)
@@ -178,10 +178,16 @@ def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr,tape,deadline=None):
     # Reference counts before the admission of i. Populated by the least-load pass.
     # In other modes the prefix output is a defined, unused zero placeholder.
     if deadline is not None:
-        assert mode==4 and len(opt)==31 and len(deadline)==n
-        prefix=np.zeros((n,9),np.int64)
+        assert mode==4
+        if len(opt)==32:
+            assert len(deadline)==5*n
+            prefix=np.zeros((n,12),np.int64)
+        else:
+            assert len(opt)==31 and len(deadline)==n
+            prefix=np.zeros((n,9),np.int64)
     else:
         prefix=np.zeros((n if mode==0 else 1,4),np.int64)
+    committed=np.zeros(4,np.int64)
     budget=np.zeros(4)
     bill=np.zeros((4,4))
     life=np.zeros(4)
@@ -336,8 +342,12 @@ def simulate6(tms,sizes,groups,mode,prog,opt,ref,thr,tape,deadline=None):
                             est=wait_est(b,now,tick,kv,start,pos,end,ids,ends,sizes,recent,t)+PA*L+PB
                     if est>opt[24]:long_admissions+=1
         if deadline is not None:
-            b=protect(i,b,opt[29],opt[30]>0.,deadline[i],now,tick,kv,start,pos,end,ids,ends,sizes,
-                      groups,recent,t,thr,stall,ref[i],cnt,prefix[i])
+            if len(opt)==32:
+                b=certified(i,b,opt[29],deadline,now,tick,kv,start,pos,end,ids,ends,sizes,groups,recent,t,thr,
+                            cnt,committed,prefix[i])
+            else:
+                b=protect(i,b,opt[29],opt[30]>0.,deadline[i],now,tick,kv,start,pos,end,ids,ends,sizes,
+                          groups,recent,t,thr,stall,ref[i],cnt,prefix[i])
         dest[i]=b
         ids[b,end[b]]=i
         end[b]+=1
@@ -356,16 +366,20 @@ EMPTY=np.zeros((2,LIM),np.int32)
 @lru_cache(4096)
 def base6(sc,seed,key='main'):
     return simulate6(*input_gpu(sc,seed),0,EMPTY,PARAM,np.empty((1,4),dtype=np.int64),np.array(ALT[key]),DUMMY)
-def reference_times(inputs,base,key):
+def reference_times(inputs,base,key,ledger=False):
     from .accounting import replay
+    if ledger:
+        charges=np.zeros((len(inputs[0]),4),np.int64)
+        service=replay(*inputs,base[2],np.asarray(ALT[key]),charges)
+        return np.r_[service[0],charges.cumsum(0).ravel().astype(float)]
     return replay(*inputs,base[2],np.asarray(ALT[key]))[0]
 @lru_cache(4096)
-def prefix_times(sc,seed,key):
-    return reference_times(input_gpu(sc,seed),base6(sc,seed,key),key)
+def prefix_times(sc,seed,key,ledger=False):
+    return reference_times(input_gpu(sc,seed),base6(sc,seed,key),key,ledger)
 def policy_run(sc,seed,program=HAND,mode=2,opt=None,key='main',tape=DUMMY):
     data=input_gpu(sc,seed);b=base6(sc,seed,key)
     if mode==0:return b
     if mode==4 and (opt is None or len(opt)<24):raise ValueError('Missing protocol 11 parameters')
-    if mode==4 and len(opt)==31:
-        return simulate6(*data,mode,compile_pair(program),opt,b[3],np.array(ALT[key]),tape,prefix_times(sc,seed,key))
+    if mode==4 and len(opt)>=31:
+        return simulate6(*data,mode,compile_pair(program),opt,b[3],np.array(ALT[key]),tape,prefix_times(sc,seed,key,len(opt)==32))
     return simulate6(*data,mode,compile_pair(program),(DEPLOY if mode==2 else PARAM) if opt is None else opt,b[3],np.array(ALT[key]),tape)
