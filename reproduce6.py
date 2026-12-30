@@ -79,7 +79,8 @@ def run(args,folder):
         compare(now,gold)
         print('Verified full-precision results.json',flush=True)
         step('trace6.py','--out',str(folder/'rounds.html'))
-        step('paper6.py','--from-dir',str(folder),'--out',str(folder/'figures'))
+        if not args.no_figures:
+            step('paper6.py','--from-dir',str(folder),'--out',str(folder/'figures'))
     if args.action in ('quick','full'):
         step('preflight6.py','offline_'+args.action)
         step('audit6.py')
@@ -185,6 +186,7 @@ def main():
     p.add_argument('--out',type=Path)
     p.add_argument('--workers',type=int,default=7)
     p.add_argument('--measure',action='store_true')
+    p.add_argument('--no-figures',action='store_true',help='Only skip paper rendering, for systems without a CJK font.')
     a=p.parse_args()
     if a.action in ('local','pilot','audit-model') and not a.model:
         p.error('A local model directory is required, no downloads are performed.')
