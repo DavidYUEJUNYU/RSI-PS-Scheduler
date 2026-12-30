@@ -36,5 +36,15 @@ def main():
     if a.stage=='few':
         from src.six.few import adapt
         return adapt(a.out,a.model,a.start,a.end,a.workers)
+    if a.stage in ('external','verify-external'):
+        from src.six.external import run
+        return run(a.source,a.out,a.tasks,a.workers,a.stage.startswith('verify'))
+    if a.stage in ('predict','verify-predict','odds','verify-odds','rect','verify-rect','teacher','text'):
+        from src.six.challenge import challenge_pred,trial,actual_pred,raw_model
+        stage=a.stage.replace('verify-','')
+        if stage in ('teacher','text'):
+            return raw_model(a.out,a.model,a.tasks,a.start,a.end,stage=='text')
+        if stage=='rect':return trial(a.source,a.out,a.tasks,a.workers,a.stage.startswith('verify'))
+        return (challenge_pred if stage=='predict' else actual_pred)(a.source,a.out,a.tasks,a.stage.startswith('verify'))
     p.error('unknown stage')
 if __name__=='__main__':main()
