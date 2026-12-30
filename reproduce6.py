@@ -49,6 +49,7 @@ def run(args,folder):
             # Re-run the complete first adaptive 10-round search in all three tasks.
             stage('replay',TASKS,'--arms','online','--end','1')
         else:
+            step('-m','src.six.parity',folder)
             for s in ('audit','replay','verify-cal','verify-test','verify-ablate','verify-external',
                       'verify-predict','verify-odds','verify-rect','verify-diagnosis'):
                 stage(s)
