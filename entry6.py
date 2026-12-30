@@ -46,5 +46,12 @@ def main():
             return raw_model(a.out,a.model,a.tasks,a.start,a.end,stage=='text')
         if stage=='rect':return trial(a.source,a.out,a.tasks,a.workers,a.stage.startswith('verify'))
         return (challenge_pred if stage=='predict' else actual_pred)(a.source,a.out,a.tasks,a.stage.startswith('verify'))
+    if a.stage in ('board-plan','board-smoke','board','verify-board'):
+        from src.six.silicon import run,plan,board_data
+        if a.stage=='board-plan':return plan(a.source,a.out)
+        if a.stage=='verify-board':
+            plan(a.source,a.out,True)
+            return print('Paired hardware blocks',board_data(a.source).shape)
+        return run(a.out,a.model,a.stage=='board-smoke')
     p.error('unknown stage')
 if __name__=='__main__':main()
