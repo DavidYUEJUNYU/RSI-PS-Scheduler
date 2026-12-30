@@ -33,6 +33,12 @@ def run(args,folder):
             command.extend(['--source',str(folder)])
             if phase=='draw':command.extend(['--model',str(args.model.resolve())])
         step(*command)
+    def distill(phase):
+        command=['-m','src.six.distill',phase,'--out',str(folder/'distillation'),'--workers',str(args.workers)]
+        if args.action=='local':
+            command.extend(['--source',str(folder),'--examples',str(folder/'composition')])
+        if phase in ('train','audit-model'):command.extend(['--model',str(args.model.resolve())])
+        step(*command)
     def latency(phase):
         command=['-m','src.six.latency',phase,'--out',str(folder/'latency'),'--workers',str(args.workers)]
         if args.action=='local':command.extend(['--source',str(folder)])
@@ -70,6 +76,7 @@ def run(args,folder):
                 stage(s)
             flat('verify')
             compose('verify')
+            distill('verify')
             latency('verify')
         stage('verify-board',['gpu'])
         results()
@@ -78,6 +85,8 @@ def run(args,folder):
     if args.action=='audit-model':
         # Check the complete set of accepted and rejected full-group training rounds.
         stage('diagnose')
+        # This second pass regenerates each of the four 24-step updates per repeat.
+        distill('audit-model')
         return
     if args.action=='pilot':
         stage('train',['gpu'],'--arms','online','--end','1')
@@ -115,9 +124,13 @@ def run(args,folder):
     for phase in ('fit','blind','validate','test','report'):flat(phase)
     compose('draw')
     freeze('behavior',[folder/'composition'])
+    distill('train')
+    freeze('distilled',[folder/'distillation'])
     latency('test')
     compose('test')
     compose('report')
+    distill('test')
+    distill('report')
     if args.measure:
         stage('board-smoke',['gpu'])
         stage('board-plan',['gpu'])

@@ -114,26 +114,26 @@ def draw(root,out,tasks,model,ref=None):
 def fresh(t):
     start=46000+cfg.TASKS.index(t)*400
     return range(start,start+64)
-def table(root,t):
+def table(root,t,modes=MODES,seedfn=fresh):
     db,add=registers(t)
     index=[];stamps=[]
     for r in range(cfg.REPS):
         path=cfg.folders(root,t,r)/'proposal'
         assert is_complete(path)
         rec=read(path/'draw.json.gz')
-        ids={m:[add(p) for p in pack(rec['arms'][m]['rows'])] for m in MODES}
+        ids={m:[add(p) for p in pack(rec['arms'][m]['rows'])] for m in modes}
         ids.update(anchor=[add(rec['anchor'])],expert=[add(domain(t).EXPERT)],base=[0])
         stamps.append(sha(path/'draw.json.gz'))
         index.append(ids)
-    return dict(db=db,index=index,stamps=stamps,seeds=list(fresh(t)))
+    return dict(db=db,index=index,stamps=stamps,seeds=list(seedfn(t)))
 
-def test(out,tasks,workers,ref=None):
-    check(out,'composition_check' if ref else 'composition_test')
+def test(out,tasks,workers,ref=None,modes=MODES,seedfn=fresh,tag='composition'):
+    check(out,tag+('_check' if ref else '_test'))
     src=ref or out
     for t in tasks:
         path=out/t/'confirmation'
         if not ref and is_complete(path):continue
-        book=table(src,t)
+        book=table(src,t,modes,seedfn)
         if ref:
             from .replay import identical
             reference=ref/t/'confirmation'
@@ -142,7 +142,7 @@ def test(out,tasks,workers,ref=None):
             identical(book,old)
         db=policies(book['db'])
         write(path/'registry.json.gz',book)
-        with Panel(t,fresh(t),workers=workers,limit=0) as panel:
+        with Panel(t,seedfn(t),workers=workers,limit=0) as panel:
             for j in range(0,len(db),512):
                 f=f'score{j:05}.npz'
                 payload=score_unique(panel,db,list(range(j,min(j+512,len(db)))),False)
@@ -151,7 +151,7 @@ def test(out,tasks,workers,ref=None):
                 print('TEST',t,min(j+512,len(db)),len(db),flush=True)
         done(path)
 
-def report(out,t):
+def report(out,t,modes=MODES,vs=None):
     path=out/t/'confirmation'
     assert is_complete(path)
     book=read(path/'registry.json.gz')
@@ -177,18 +177,20 @@ def report(out,t):
                   n=int(ix.size),distinct_codes=float(np.mean([len(set(z)) for z in ix])),
                   distinct_actions=float(np.mean([len(set(z)) for z in dig[ix]])),
                   seen_program=int((ix==anchor).sum()),same_actions=int((dig[ix]==dig[anchor]).sum()))
-        if k in MODES:
+        if k in modes:
             missed=np.array([z['arms'][k]['miss'] for z in draws])
             nobs=np.array([z['n'] for z in draws])[:,None]
             stat.update(changed=int((missed>0).sum()),changed_frac=mean_ci((missed>0).mean(1)),
                         miss_rate=mean_ci((missed/nobs).mean(1)),miss=int(missed.sum()),
                         gen_s=float(sum(z['arms'][k]['elapsed'] for z in draws)))
-            if k not in ('direct','frozen'):
+            if 'feasible' in draws[0]['arms'][k]['rows'][0]:
                 f=np.array([[q['feasible'] for q in z['arms'][k]['rows']] for z in draws])
                 stat['median_available']=np.median(f.reshape(cfg.REPS,2,DRAWS),axis=(0,2)).tolist()
         res[k]=stat
-    for a,b in [('joint',m) for m in samples if m!='joint']+[('direct','frozen'),('direct','base'),
-                 ('independent','direct'),('independent','anchor'),('frozen_joint','frozen')]:
+    if vs is None:
+        vs=[('joint',m) for m in samples if m!='joint']+[('direct','frozen'),('direct','base'),
+                 ('independent','direct'),('independent','anchor'),('frozen_joint','frozen')]
+    for a,b in vs:
         ctr[a+'_vs_'+b]=contrast(samples[a],samples[b],both=True)
     return dict(metrics=res,contrast=ctr,decisions=int(sum(z['n'] for z in draws)),training_replays=8*cfg.REPS,
                 setup_s=float(sum(z['setup'] for z in draws)),seeds=book['seeds'])

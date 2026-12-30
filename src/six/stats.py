@@ -118,7 +118,7 @@ def source_metrics(root,t):
            prim_ok=bool(np.all(mean_used[:4]<=1.+1.e-10)))
     groups={}
     for title,method,other in [('direct','raw_online','raw_frozen'),('picked','online_12','frozen_12'),
-            ('raw_lora','raw_lora','raw_frozen'),('team','raw_online','raw_lora'),
+            ('raw_lora','raw_lora','raw_frozen'),('head_only','raw_head','raw_frozen'),('team','raw_online','raw_lora'),
             ('vs_head','raw_online','raw_head'),('vs_random','raw_online','raw_random'),
             ('vs_offline','raw_online','raw_offline'),('vs_plain','raw_online','raw_pooled'),
             ('vs_nodiag','raw_online','raw_nodiag'),('vs_live','raw_online','raw_stable'),
