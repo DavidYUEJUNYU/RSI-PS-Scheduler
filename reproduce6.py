@@ -113,6 +113,8 @@ def run(args,folder):
         stage('diagnose')
         # This second pass regenerates each of the four 24-step updates per repeat.
         distill('audit-model')
+        # Recreate all protocol 17 training paths and compare fresh tensors.
+        step('-m','src.six.relearn','--model',args.model.resolve(),'--out',folder/'rollout_audit')
         return
     if args.action=='pilot':
         stage('train',['gpu'],'--arms','online','--end','1')
