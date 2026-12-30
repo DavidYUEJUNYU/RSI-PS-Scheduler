@@ -53,5 +53,8 @@ def main():
             plan(a.source,a.out,True)
             return print('Paired hardware blocks',board_data(a.source).shape)
         return run(a.out,a.model,a.stage=='board-smoke')
+    if a.stage in ('ablate','verify-ablate'):
+        from src.six.ablate import run
+        return run(a.source,a.out,a.tasks,a.workers,a.stage=='verify-ablate')
     p.error('unknown stage')
 if __name__=='__main__':main()
