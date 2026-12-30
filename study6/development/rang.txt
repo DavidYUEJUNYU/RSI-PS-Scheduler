@@ -1,0 +1,10 @@
+gpu decile, mean best of 12 [-1.25263977  0.04415819  7.97784931 24.46119575 26.80629674] 25.068438956026217
+0.722301620563848 ('gain * room if room > past else room - loss', 'risk / room if gain > room else gain + load')
+0.7224153190490514 ('gain + room if gain > cost else load + gain', 'cost + load if cost > past else past + room')
+0.7226381979973923 ('gain * load if load > room else gain * room', 'value + loss if gain > cost else cost / room')
+0.7230355421247875 ('room + gain if room > cost else cost / value', 'room / load if cost > risk else past + room')
+cache decile, mean best of 12 [-6.88340691 -4.46775062 -0.57069021  2.25282653  6.6665877 ] 3.7445676752449697
+0.8735221277053945 ('value + past if loss > cost else room - loss', 'loss - room if past > room else value / room')
+0.891547324216647 ('room * load if loss > cost else load - loss', 'risk / cost if risk > value else value * cost')
+0.8982017874448153 ('loss - room if loss > cost else room - loss', 'loss / past if loss > value else loss / gain')
+0.9098309464843329 ('load - risk if gain > load else room / loss', 'gain - load if loss > cost else cost / room')
