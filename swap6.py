@@ -4,6 +4,7 @@ Indices, including option numbers, are zero-based, and local to the respective c
 """
 import argparse
 import json
+from pathlib import Path
 from audit6 import ROOT, j, data, hashcheck
 from functools import lru_cache
 
@@ -28,7 +29,7 @@ def arithmetic(code, rows):
         yield min(1e6,max(-1e6,val))
 
 
-def experiment(task, rep):
+def experiment(task, rep, all_choices=False):
     folder=ROOT/'composition'/task/('r%02d'%rep)/'proposal'
     hashcheck(folder/'complete.json')
     q=j(folder/'draw.json.gz')
@@ -80,17 +81,20 @@ def experiment(task, rep):
         assert q['arms']['independent']['miss'][d]==len(misses)
         assert q['arms']['joint']['miss'][d]==0
         if not misses:continue
-        i=misses[0]
-        rows=choices[i]
-        details=[]
-        for a in rows:
-            details.append(dict(option=a-rows.start,default=bool(baseline[a]),values=dict(zip(FIELDS,values[a])),
-                                old_rank=evaluate(old[0])[a],new_rank=evaluate(sep[0])[a],
-                                old_gate=evaluate(old[1])[a],independent_gate=evaluate(sep[1])[a],
-                                joint_gate=evaluate(both[1])[a]))
-        failures.append(dict(rep=rep,draw=d,misses=len(misses),task=task,first_index=i,
-             origin=list(origin[4*i:4*i+4]),programs=codes,options=details,
-             selected={k:vals[i]-rows.start for k,vals in results.items()}))
+        def example(i):
+            rows=choices[i]
+            details=[]
+            for a in rows:
+                details.append(dict(option=a-rows.start,default=bool(baseline[a]),values=dict(zip(FIELDS,values[a])),
+                                    old_rank=evaluate(old[0])[a],new_rank=evaluate(sep[0])[a],
+                                    old_gate=evaluate(old[1])[a],independent_gate=evaluate(sep[1])[a],
+                                    joint_gate=evaluate(both[1])[a]))
+            return dict(idx=i,origin=list(origin[4*i:4*i+4]),options=details,
+                         selected={k:vals[i]-rows.start for k,vals in results.items()})
+        item=dict(rep=rep,draw=d,misses=len(misses),task=task,programs=codes)
+        if all_choices:item['examples']=[example(i) for i in misses]
+        else:item.update(example(misses[0]))
+        failures.append(item)
     return total,failures
 
 
@@ -99,14 +103,20 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--task',nargs='+',choices=TASKS,default=TASKS)
     p.add_argument('--repeat',type=int,choices=range(16))
+    p.add_argument('--sample',type=int,help='Return this local sample index, counting from zero')
     p.add_argument('--draw',type=int,choices=range(64))
     p.add_argument('--summary',action='store_true',help='omit the first mismatching example')
+    p.add_argument('--html',type=Path,help='Build a self-contained interactive reader for all archived mismatches')
     a=p.parse_args()
+    if a.html:
+        if a.task is not TASKS or a.repeat is not None or a.draw is not None or a.sample is not None:p.error('HTML needs the complete archive')
+        if a.html.suffix.lower()!='.html' or ROOT in a.html.resolve().parents:p.error('Choose an HTML path outside study6')
+    records=[]
     totals=j(ROOT/'composition'/'results.json')
     for t in a.task:
         count=0;cases=[]
         for r in range(16) if a.repeat is None else (a.repeat,):
-            n,rows=experiment(t,r)
+            n,rows=experiment(t,r,all_choices=bool(a.html) or a.sample is not None)
             count+=n
             cases.extend(rows)
         total=sum(r['misses'] for r in cases)
@@ -115,7 +125,27 @@ def main():
             assert len(cases)==recorded['changed'] and total==recorded['miss']
             assert count==totals[t]['decisions'] and totals[t]['metrics']['joint']['miss']==0
         print(f'{t}: {count*64} comparisons. Rank alone 0, gate alone 0, independent {total} losses in {len(cases)} pairs, joint 0.')
-        found=next((r for r in cases if a.draw is None or r['draw']==a.draw),None)
+        if a.html:
+            records.extend(cases)
+            continue
+        found=None
+        for row in cases:
+            if a.draw is not None and row['draw']!=a.draw:continue
+            if a.sample is None:
+                found=row
+                break
+            example=next((e for e in row['examples'] if e['idx']==a.sample),None)
+            if example is not None:
+                found=dict(row);del found['examples']
+                found.update(example)
+                break
         if not a.summary and found:print(json.dumps(found,indent=2))
         if not a.summary and not found:print('No independent failure in the selected rows.')
+    if a.html:
+        source=(ROOT.parent/'src/six/swaps.html').read_text(encoding='utf-8')
+        payload=json.dumps(records,ensure_ascii=True,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')
+        assert source.count('@@CASES@@')==1
+        a.html.parent.mkdir(parents=True,exist_ok=True)
+        a.html.write_bytes(source.replace('@@CASES@@',payload).replace('\r\n','\n').encode('utf-8'))
+        print('Verified individual choices',len(records),'program pairs,',sum(len(k['examples']) for k in records),'counterexamples')
 if __name__=='__main__':main()

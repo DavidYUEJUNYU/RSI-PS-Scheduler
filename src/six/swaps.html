@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>组合改写的反例 · 调度实验</title>
+<style>
+:root{--ink:#162e42;--muted:#526774;--light:#fcfefd;--edge:#d4dee1;--blue:#1b5783;--cream:#f3f6f6;--orange:#b4401a;--teal:#006952;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink)}
+main{max-width:1180px;margin:auto;padding:32px 36px 40px}
+h1,h2,p,ol{margin:0}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:.03em;line-height:1.35;margin:6px 0}
+h2{font-size:17px;line-height:1.5}
+code,.num,td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.kicker{color:var(--teal);letter-spacing:.07em;font-weight:700;font-size:13px}
+.muted,header p,footer{color:var(--muted);font-size:14px}
+.headmetric{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.headmetric b{display:block;font:600 24px var(--mono);color:var(--ink)}
+.headmetric span{display:block;font-size:12px;color:var(--muted)}
+button,select{font:inherit;color:var(--ink);cursor:pointer;background:white;border:1px solid #9eafb9;border-radius:6px;min-height:38px}
+button{padding:5px 13px;font-weight:600}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1a70a9;outline-offset:3px}
+button:disabled{opacity:.44;cursor:default}
+select{padding:6px 24px 6px 10px;width:100%;font-size:14px}
+header+section{border-top:2px solid var(--ink);margin:22px 0 18px;padding-top:15px;display:grid;grid-template-columns:1fr 1.1fr 1.65fr auto;gap:15px;align-items:end}
+label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+nav{display:flex;gap:6px}
+#lab{border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:white}
+#context{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 21px;background:#19394f;color:white;flex-wrap:wrap}
+#context span{font-size:13px;color:#dae8ee}
+section.work{padding:18px 22px}
+.segment{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.segment button{font-size:14px;background:#fff;border:1px solid var(--edge);padding:10px;text-align:left;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.segment button span{font-size:12px;color:var(--teal);font-weight:400}
+.segment button[data-mode="independent"] span{color:var(--orange)}
+.segment button[aria-pressed="true"]{background:#e7f6f2;border-color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+.segment button[data-mode="independent"][aria-pressed="true"]{background:#fff0e8;border-color:var(--orange);box-shadow:inset 0 -2px var(--orange)}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.code{min-width:0;border-left:3px solid #7898aa;padding-left:12px}
+.code.changed{border-color:var(--blue)}
+.code h2{font-size:14px;margin-bottom:4px;color:var(--blue)}
+.code code{font-size:14px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#verdict{padding:13px 16px;background:#eaf7f1;color:#045b48;display:flex;gap:15px;align-items:baseline;margin:14px 0 18px;border-radius:7px}
+#verdict.fail{background:#fff0e6;color:#993817}
+#verdict strong{font-size:17px;white-space:nowrap}
+#verdict p{font-size:14px}
+.rule{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;line-height:1.38;font-size:14px}
+td,th{padding:8px 13px;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+thead{color:#425e71;background:#f2f6f8;font-size:13px}
+tbody th{font-weight:500}
+tbody tr.pick{background:#e9f6f3;color:#005846;font-weight:700}
+tbody tr.changedpick{background:#fff2e9;color:#993817;font-weight:700}
+td.word{font-family:inherit}
+.call{padding:13px 0 0;font-size:14px;color:var(--muted)}
+details{margin:15px 0 0}
+summary{color:var(--blue);font-weight:700;cursor:pointer;margin-bottom:10px;font-size:14px}
+.describe{padding:19px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.describe p{font-size:14px;color:var(--muted);margin-top:6px}
+footer{border-top:1px solid var(--edge);padding-top:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:940px){
+ header{align-items:flex-start;flex-direction:column;gap:12px}
+ .headmetric{gap:28px}.headmetric b{font-size:20px}
+ header+section{grid-template-columns:1fr 1fr}nav{justify-content:flex-end}nav button{flex:1}
+ .segment button{display:block}.segment button span{display:block}
+}
+@media(max-width:650px){
+ main{padding:20px 13px}
+ header p{font-size:13px}.headmetric{gap:15px;justify-content:space-between;width:100%}
+ .headmetric b{font-size:18px}.headmetric span{font-size:11px}
+ header+section{grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+ header+section label:nth-child(3),nav{grid-column:span 2} nav button{font-size:13px}
+ #context,section.work{padding:12px}#context{gap:4px}#context h2{font-size:15px}#context span{font-size:12px}
+ .codes,.describe{grid-template-columns:1fr;gap:12px}
+ .codes{margin:14px 0}
+ .segment{grid-template-columns:repeat(6,1fr);gap:6px}
+ .segment button{grid-column:span 2;font-size:13px;padding:7px 4px;text-align:center}
+ .segment button:nth-child(n+4){grid-column:span 3}
+ .code code{font-size:13px}#verdict,.rule{display:block}#verdict p{margin-top:4px}
+ .rule .muted{font-size:12px}
+ table{font-size:12px}td,th{padding:8px 4px}thead{font-size:12px}
+ th .defaultName{display:none}
+ footer{line-height:1.45}
+}
+@media print{
+ main{padding:0}body{background:#fff}button{cursor:default}nav{display:none}
+ section.work{padding:12px}.describe{display:block}
+ #context{color:#000;background:#fff;border-bottom:1px solid #aaa}
+ #context span{color:#333}
+}
+</style>
+</head>
+<body><main>
+<header>
+ <div><div class="kicker">递归调度实验　／　组合改写</div>
+ <h1>单独改写都通过，合用会怎样？</h1>
+ <p>切换代码组合，查看同一组备选动作中，哪一步改变了原来的选择。</p></div>
+ <aside class="headmetric">
+ <div><b id="total">3072</b><span>程序对</span></div>
+ <div><b id="pairs">69</b><span>合用后发生变化</span></div>
+ <div><b id="losses">734</b><span>选择变化次数</span></div></aside>
+</header>
+<section aria-label="定位反例">
+ <label>任务<select id="task"></select></label>
+ <label>发生冲突的程序对<select id="pair"></select></label>
+ <label>保留样本中的反例<select id="item"></select></label>
+ <nav><button id="prev">上一例</button><button id="next">下一例</button></nav>
+</section>
+<article id="lab">
+ <div id="context"><h2 id="scene"></h2><span id="count"></span></div>
+ <section class="work">
+ <div id="variants" class="segment" aria-label="切换组合"></div>
+ <div class="codes">
+  <div class="code" id="rank"><h2></h2><code></code></div>
+  <div class="code" id="gate"><h2></h2><code></code></div>
+ </div>
+ <div role="status" id="verdict"><strong id="out"></strong><p id="why"></p></div>
+ <div class="rule"><h2>动作比较</h2><span class="muted">先看准入，再比较排序分。同分取表中靠前的动作。</span></div>
+ <div class="scroll">
+ <table id="scores"><thead><tr><th>动作</th><th>准入分</th><th>放行</th><th>排序分</th><th>结果</th></tr></thead><tbody></tbody></table>
+ </div>
+ <p class="call">默认动作始终放行，其余动作须满足准入分大于零。显示值取四位小数，实际决策使用原始精度。动作编号仅在当前选择中有效。</p>
+ <details id="attrs"><summary>查看八个输入特征</summary><div class="scroll"><table id="fields"><thead></thead><tbody></tbody></table></div></details>
+ </section>
+</article>
+<section class="describe">
+ <div><h2>如何避免两处修改相互干扰</h2><p>先在旧准入程序下改写排序，保留原选择。再按新排序找出会挤掉原选择的备选动作。写准入程序时，要求放行原选择并挡住这些动作。其他动作仍可自由处理。</p></div>
+ <div><h2>这个检查能保证什么</h2><p id="boundary"></p></div>
+</section>
+<footer><div>协议 10　·　编号从 0 开始　·　全程离线</div><code id="cmd"></code></footer>
+</main>
+<script type="application/json" id="records">@@CASES@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("records").textContent);
+const tasks={gpu:"显卡调度",cache:"缓存置换",pack:"在线装箱"};
+const modes={original:"原程序",rank_only:"仅改排序",gate_only:"仅改准入",independent:"独立改写后合用",joint:"按新排序改写准入"};
+const scenes={gpu:["轻载","中载","高载","突发"],cache:["热点","扫描","切换","混合"],pack:["均匀","集中","双峰","漂移"]};
+const nouns={gpu:"请求",cache:"访问",pack:"物品"};
+const list=db.flatMap((p,i)=>p.examples.map((x,j)=>({p,x,i,j})));
+let active=0,mode='independent';
+const fill=(el,arr)=>el.replaceChildren(...arr.map(([v,s])=>new Option(s,v)));
+const label=i=>'动作 '+i;
+function setText(tag,txt,cls){
+ const node=document.createElement(tag);node.textContent=txt;
+ if(cls)node.className=cls;
+ return node;
+}
+function choose(x,variant){
+ let best=-Infinity,winner=-1,rows=[];
+ for(const opt of x.options){
+ const rank=['original','gate_only'].includes(variant)?opt.old_rank:opt.new_rank;
+ const gate=variant==='joint'?opt.joint_gate:['independent','gate_only'].includes(variant)?opt.independent_gate:opt.old_gate;
+ const allowed=opt.default||gate>0;
+ if(allowed&&rank>best){winner=opt.option;best=rank}
+ rows.push({rank,gate,allowed,id:opt.option,isBase:opt.default});
+ }
+ if(winner!==x.selected[variant])throw new Error('Decision does not match archived evidence');
+ return {winner,rows};
+}
+function render(){
+ const {p,x}=list[active],truth=x.selected.original;
+ const {rows,winner}=choose(x,mode),changed=winner!==truth,old=rows[truth],w=rows[winner];
+ for(const btn of $('variants').children){
+ const k=btn.dataset.mode;
+ btn.setAttribute('aria-pressed',String(mode===k));
+ btn.querySelector('span').textContent=label(x.selected[k]);
+ }
+ ['rank','gate'].forEach((id,j)=>{
+ const block=$(id),text=p.programs[mode][j],updated=text!==p.programs.original[j];
+ block.classList.toggle('changed',updated);
+ block.firstChild.textContent=(j?'准入':'排序')+'　'+(updated?'已改写':'沿用原式');
+ block.lastChild.textContent=text;
+ });
+ $('out').textContent=(changed?'选择改变　':'选择保留　')+label(winner);
+ $('verdict').classList.toggle('fail',changed);
+ const rival=rows[x.selected.independent];
+ const other=label(rival.id);
+ $('why').textContent=changed?
+      other+' 获准参与排序，'+(w.rank>old.rank?'得分高于':'得分相同且次序早于')+'原来的 '+label(truth)+'。':
+      !rival.allowed?other+' 被准入程序拦下，原选择仍在合格动作中排第一。':
+      other+' 可以参与，但'+(rival.rank<old.rank?'排序分较低。':'同分时原选择优先。');
+ const body=$('scores').tBodies[0];body.replaceChildren();
+ for(const a of rows){
+ const tr=body.insertRow();
+ if(a.id===winner)tr.className=changed?'changedpick':'pick';
+ const head=setText('th',label(a.id));
+ if(a.isBase)head.append(setText('span','　默认','defaultName'));
+ tr.append(head,setText('td',a.isBase?'—':a.gate.toFixed(4)),setText('td',a.isBase?'默认':a.allowed?'是':'否','word'),
+           setText('td',a.rank.toFixed(4)),setText('td',winner===a.id?'选中':truth===a.id?'原选择':'','word'));
+ }
+}
+function locate(idx){
+ if(idx<0||idx>=list.length)return;
+ active=idx;
+ const {p,x,i,j}=list[idx],t=p.task;
+ $('task').value=t;
+ fill($('pair'),db.flatMap((q,k)=>q.task===t?[[k,'重复 '+q.rep+' · 程序 '+q.draw]]:[]));
+ $('pair').value=String(i);
+ fill($('item'),p.examples.map((y,k)=>[k,'样本 '+y.idx+' · 种子 '+y.origin[1]+' · '+nouns[t]+' '+y.origin[3]]));
+ $('item').value=String(j);
+ $('scene').textContent=tasks[t]+'　'+scenes[t][x.origin[2]]+' · 种子 '+x.origin[1]+' · '+nouns[t]+' '+x.origin[3];
+ $('count').textContent='本程序对第 '+(j+1)+' 例，共 '+p.misses+' 例　　全部 '+(idx+1)+' / '+list.length;
+ $('prev').disabled=idx===0;$('next').disabled=idx===list.length-1;
+ $('cmd').textContent='python swap6.py --task '+t+' --repeat '+p.rep+' --draw '+p.draw+' --sample '+x.idx;
+ const table=$('fields');table.tHead.replaceChildren();table.tBodies[0].replaceChildren();
+ table.tHead.insertRow().append(setText('th','变量'),...x.options.map(v=>setText('th',label(v.option))));
+ for(const k of Object.keys(x.options[0].values)){
+  table.tBodies[0].insertRow().append(setText('th',k),...x.options.map(v=>setText('td',v.values[k].toFixed(5))));
+ }
+ render();
+}
+for(const [k,name] of Object.entries(modes)){
+ const b=setText('button',name);b.dataset.mode=k;b.append(setText('span',''));
+ b.onclick=()=>{mode=k;render()};$('variants').append(b);
+}
+$('pairs').textContent=db.length;$('losses').textContent=list.length;
+$('boundary').textContent='三项任务各 16 次重复，每次改写 64 套程序，每套检查 192 个历史决定。联合改写在这些样本上未改变原选择。本页只展示独立改写发生冲突的案例。保留原选择不保证它在新输入上最优。';
+fill($('task'),Object.entries(tasks));
+$('task').onchange=e=>locate(list.findIndex(d=>d.p.task===e.target.value));
+$('pair').onchange=e=>locate(list.findIndex(d=>d.i===Number(e.target.value)));
+$('item').onchange=e=>locate(list.findIndex(d=>d.i===list[active].i&&d.j===Number(e.target.value)));
+$('prev').onclick=()=>locate(active-1);$('next').onclick=()=>locate(active+1);
+locate(0);
+</script>
+</body></html>
