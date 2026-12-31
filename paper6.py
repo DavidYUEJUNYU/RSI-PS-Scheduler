@@ -236,7 +236,10 @@ def board(z):
             panel.plot([l,h],[y]*2,color=c,lw=1.6)
             panel.plot([l,h],[y]*2,'|',color=c,ms=6)
             panel.scatter([x],[y],s=26,c=c,marker='s' if i==5 else 'o')
-            panel.text(h+.03*w,y,f'{x:.1f}',size=10,color=c,va='center')
+            # Move labels past the zero rule if they would straddle it.
+            label_x=(0. if -.23*w<h<0 else h)+.03*w
+            panel.text(label_x,y,f'{x:.1f}',size=10,color=c,va='center',
+                       bbox=dict(facecolor='white',edgecolor='none',pad=.45))
     f.text(.56,.015,'单卡串行回放的相对降幅及配对区间（%）',ha='center',fontsize=10.4,color=ink)
     save(f,8)
 def tables(z):
