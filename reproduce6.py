@@ -79,6 +79,7 @@ def run(args,folder):
         compare(now,gold)
         print('Verified full-precision results.json',flush=True)
         step('meter6.py','--verify','--out',folder)
+        step('evidence6.py','--verify','--out',folder/'evidence.csv')
         step('trace6.py','--out',str(folder/'rounds.html'))
         if not args.no_figures:
             step('paper6.py','--from-dir',str(folder),'--out',str(folder/'figures'))
